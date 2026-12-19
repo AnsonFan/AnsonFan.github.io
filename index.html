@@ -1,1 +1,111 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Hancen Fan — Columbia AI master's student. Language models, computer-use agents, and reliable evaluation. Explore projects, experience, and resume."><meta name="theme-color" content="#f5f4fc"><title>Hancen Fan | AI & ML Portfolio</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='20' fill='%236b4eff'/%3E%3Ctext x='40' y='53' text-anchor='middle' font-family='Arial' font-weight='bold' font-size='36' fill='white'%3EHF%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css?v=20261024b"><script defer src="/app.js?v=20261024b"></script></head><body><a class="skip" href="#main">Skip to content / 跳至正文</a><header><a href="/" class="wordmark" aria-label="Hancen Fan home"><span class="brand-name">Hancen Fan</span><span class="brand-dot" aria-hidden="true">.</span></a><nav id="nav" aria-label="Main navigation"></nav><div class="controls"><button id="language" aria-label="Switch language">中文</button><button id="theme" aria-label="Switch color theme">☾</button><button id="menu" aria-label="Open menu" aria-expanded="false">☰</button></div></header><main id="main" tabindex="-1"></main><footer id="footer"></footer><button id="top" aria-label="Back to top">↑</button></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hancen Fan — Applied AI</title>
+  <meta name="description" content="Hancen Fan, Columbia University AI graduate student. Selected work in applied AI, computer vision, model evaluation and time-series forecasting.">
+  <meta name="theme-color" content="#131310">
+  <link rel="stylesheet" href="./style.css?v=field1">
+  <script defer src="./app.js?v=field1"></script>
+  <script type="module" src="./scene.js?v=field1"></script>
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+  <header>
+    <a class="brand" href="#home">Hancen Fan<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#work"><span lang="en">Work</span><span lang="zh-CN">项目</span></a>
+      <a href="#general"><span lang="en">Index</span><span lang="zh-CN">履历</span></a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="zh-CN">联系</span></a>
+    </nav>
+    <div class="controls">
+      <button id="theme" type="button" aria-label="Switch color theme" title="Switch color theme">☀</button>
+      <button id="language" type="button" aria-label="切换到中文" title="切换到中文">中文</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="kicker"><span lang="en">Applied AI · New York</span><span lang="zh-CN">AI 应用 · 纽约</span></p>
+        <h1>Hancen<br>Fan<span>.</span></h1>
+        <p class="intro"><span lang="en">I’m an AI graduate student at Columbia University exploring how models can solve practical problems and how to measure when they work.</span><span lang="zh-CN">我在哥伦比亚大学攻读人工智能硕士，关注如何用模型解决实际问题，以及如何验证它们真的有效。</span></p>
+        <div class="links">
+          <a class="primary" href="#work"><span lang="en">View selected work</span><span lang="zh-CN">查看精选项目</span> ↓</a>
+          <a href="./resume.pdf" target="_blank" rel="noopener"><span lang="en">Résumé</span><span lang="zh-CN">简历</span> ↗</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="stage-fallback"></div>
+        <canvas id="field"></canvas>
+        <span class="axis axis-x"></span><span class="axis axis-y"></span>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <p class="kicker"><span lang="en">Portfolio</span><span lang="zh-CN">作品集</span></p>
+        <h2 id="work-title"><span lang="en">Selected work<span>.</span></span><span lang="zh-CN">精选项目<span>。</span></span></h2>
+      </div>
+      <div class="cards">
+        <article class="feature">
+          <p class="kicker"><span lang="en">Computer vision</span><span lang="zh-CN">计算机视觉</span></p>
+          <h3>Dinomaly Heatmap Refinement</h3>
+          <p><span lang="en">An industrial inspection project that combines anomaly heatmaps and DINOv2 features to estimate defect area. The team compared thresholding, regression and CNN mask refinement on MVTec AD.</span><span lang="zh-CN">工业质检项目，结合异常热图与 DINOv2 特征估计缺陷面积。团队在 MVTec AD 上比较了阈值法、回归与 CNN 掩膜细化。</span></p>
+          <div class="metric">2.857 → 1.319 <small>pp</small></div>
+          <p class="metric-note"><span lang="en">Area MAE, heatmap-only CNN vs. CNN with DINOv2 on 63 held-out images</span><span lang="zh-CN">63 张留出图像上的面积平均绝对误差：仅热图 CNN 与加入 DINOv2 后的对比（百分点）</span></p>
+          <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">GitHub ↗</a>
+        </article>
+        <article class="feature">
+          <p class="kicker"><span lang="en">Time series</span><span lang="zh-CN">时间序列</span></p>
+          <h3><span lang="en">Intraday Volatility Forecasting</span><span lang="zh-CN">日内波动率预测</span></h3>
+          <p><span lang="en">A team study comparing Ridge, Lasso and XGBoost for short-horizon volatility prediction, using walk-forward validation and a held-out asset experiment.</span><span lang="zh-CN">团队项目，使用滚动时间验证和留一资产实验，对比 Ridge、Lasso 与 XGBoost 的短周期波动率预测表现。</span></p>
+          <div class="metric">17 <small><span lang="en">assets</span><span lang="zh-CN">只股票</span></small></div>
+          <p class="metric-note"><span lang="en">U.S. equities, with 5-, 15- and 30-minute prediction horizons</span><span lang="zh-CN">覆盖 17 只美国股票，预测窗口为 5、15 和 30 分钟</span></p>
+          <a href="https://github.com/TeyeHanC/intraday-vol-forecast">GitHub ↗</a>
+        </article>
+      </div>
+      <div class="recent">
+        <article>
+          <p class="kicker"><span lang="en">Model evaluation</span><span lang="zh-CN">模型评测</span></p>
+          <h3>GRPO Pass@k</h3>
+          <a href="https://github.com/X0X0X00/grpo-passk">GitHub ↗</a>
+        </article>
+        <article>
+          <p class="kicker"><span lang="en">Research</span><span lang="zh-CN">研究</span></p>
+          <h3><span lang="en">Research manuscript</span><span lang="zh-CN">研究论文</span></h3>
+          <a href="https://openreview.net/forum?id=vuvblinoH8">OpenReview ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="index" id="general" aria-labelledby="index-title">
+      <div class="section-head">
+        <p class="kicker"><span lang="en">Curriculum vitae</span><span lang="zh-CN">履历</span></p>
+        <h2 id="index-title"><span lang="en">The index<span>.</span></span><span lang="zh-CN">履历索引<span>。</span></span></h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filter entries">
+        <button data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="zh-CN">全部</span></button>
+        <button data-filter="projects" aria-pressed="false"><span lang="en">Projects</span><span lang="zh-CN">项目</span></button>
+        <button data-filter="research" aria-pressed="false"><span lang="en">Research</span><span lang="zh-CN">研究</span></button>
+        <button data-filter="education" aria-pressed="false"><span lang="en">Education</span><span lang="zh-CN">教育</span></button>
+        <button data-filter="experience" aria-pressed="false"><span lang="en">Experience</span><span lang="zh-CN">经历</span></button>
+      </div>
+      <div class="entries" id="entries"></div>
+      <noscript><p><a href="./resume.pdf">Download résumé / 下载简历 ↗</a></p></noscript>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="kicker"><span lang="en">Contact</span><span lang="zh-CN">联系</span></p>
+      <h2><span lang="en">Let’s talk<span>.</span></span><span lang="zh-CN">聊一聊<span>。</span></span></h2>
+      <p><span lang="en">I’m interested in applied AI roles and research collaborations, especially in computer vision, model evaluation and time-series ML.</span><span lang="zh-CN">欢迎交流 AI 应用岗位与研究合作，尤其是计算机视觉、模型评测和时间序列机器学习。</span></p>
+      <div class="links">
+        <a class="primary" href="mailto:f13122475926@hotmail.com"><span lang="en">Email me</span><span lang="zh-CN">发邮件</span> ↗</a>
+        <a href="https://github.com/AnsonFan">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© Hancen Fan</span><a href="#home"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
+</body>
+</html>
