@@ -1,117 +1,1342 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hancen Fan — Applied AI</title>
-  <meta name="description" content="Hancen Fan, Columbia University AI graduate student. Selected work in applied AI, computer vision, model evaluation and time-series forecasting.">
-  <meta name="theme-color" content="#f5f0e7">
-  <link rel="stylesheet" href="./style.css?v=atlas1">
-  <script defer src="./app.js?v=atlas1"></script>
-  <script type="module" src="./scene.js?v=atlas1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hancen Fan</title>
+<meta name="description" content="Hancen Fan. AI applications: industrial vision, computer-use agents and financial time series. M.S. in Artificial Intelligence at Columbia University.">
+<link rel="canonical" href="https://ansonfan.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hancen Fan">
+<meta property="og:description" content="AI applications: industrial vision, computer-use agents and financial time series.">
+<meta property="og:url" content="https://ansonfan.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+:root{color-scheme:light dark;--cob:light-dark(#2236C8,#1B2899);--paper:light-dark(#FFFFFF,#0B0D22);--ink:light-dark(#0D1035,#ECEEFF);--mute:light-dark(#575C7E,#A2A8D2);--line:light-dark(rgba(13,16,53,.14),rgba(236,238,255,.16));--heat:#FF5B37;--on:#FFFFFF;--on-mute:rgba(255,255,255,.76);--on-line:rgba(255,255,255,.24);--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--nav:56px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.cob{background:var(--cob);color:var(--on);--mute:var(--on-mute);--line:var(--on-line)}
+:focus-visible{outline:2px solid var(--heat);outline-offset:3px;border-radius:4px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.scr{position:relative}.copy,.over{position:relative;z-index:2}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;font-weight:780;font-stretch:108%;letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:17px;max-width:62ch;color:var(--mute);text-wrap:pretty}
+.meta{font-size:14px;color:var(--mute)}.meta a{color:var(--ink);text-underline-offset:3px}.cob .meta a{color:var(--on)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
-  <header>
-    <a class="brand" href="#home">Hancen Fan<span>.</span></a>
-    <nav aria-label="Sections">
-      <a href="#work"><span lang="en">Vision</span><span lang="zh-CN">视觉</span></a>
-      <a href="#forecast"><span lang="en">Forecasting</span><span lang="zh-CN">预测</span></a>
-      <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究</span></a>
-      <a href="#general"><span lang="en">Index</span><span lang="zh-CN">履历</span></a>
-      <a href="#contact"><span lang="en">Contact</span><span lang="zh-CN">联系</span></a>
-    </nav>
-    <div class="controls">
-      <button id="theme" type="button" aria-label="Switch color theme" title="Switch color theme">☀</button>
-      <button id="language" type="button" aria-label="切换到中文" title="切换到中文">中文</button>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">
-    <div class="story">
-      <div class="stage" aria-hidden="true">
-        <div class="stage-fallback"></div>
-        <canvas id="field"></canvas>
-        <span class="stage-axis"></span>
-        <div class="stage-caption"><span class="scene-name"></span><span class="scene-position"></span></div>
-      </div>
-      <div class="chapters">
-        <section class="hero chapter" id="home" data-scene="0">
-          <div class="chapter-copy">
-            <p class="kicker"><span lang="en">Applied AI · New York</span><span lang="zh-CN">AI 应用 · 纽约</span></p>
-            <h1>Hancen<br>Fan<span>.</span></h1>
-            <p class="intro"><span lang="en">I study AI at Columbia University. I’m interested in how models can support real decisions, and in the experiments that show where they help.</span><span lang="zh-CN">我在哥伦比亚大学攻读人工智能硕士，关注模型如何辅助实际决策，以及如何用实验验证它们在哪些场景有效。</span></p>
-            <div class="links">
-              <a class="primary" href="#work"><span lang="en">Explore work</span><span lang="zh-CN">浏览项目</span> ↓</a>
-              <a href="./resume.pdf" target="_blank" rel="noopener"><span lang="en">Résumé</span><span lang="zh-CN">简历</span> ↗</a>
-            </div>
-          </div>
-        </section>
-        <section class="chapter" id="work" data-scene="1">
-          <div class="chapter-copy">
-            <p class="kicker"><span lang="en">Computer vision</span><span lang="zh-CN">计算机视觉</span></p>
-            <h2><span lang="en">Measuring <em>defects.</em></span><span lang="zh-CN">量化<em>缺陷。</em></span></h2>
-            <p><span lang="en">Dinomaly heatmaps and DINOv2 features help refine defect masks and estimate their area for industrial inspection.</span><span lang="zh-CN">利用 Dinomaly 热图与 DINOv2 特征细化缺陷掩膜，为工业质检估计缺陷面积。</span></p>
-            <div class="evidence"><strong>2.857 → 1.319</strong><span lang="en">Area MAE in percentage points · 63 held-out images</span><span lang="zh-CN">面积平均绝对误差（百分点）· 63 张留出测试图像</span></div>
-            <a class="project-link" href="#detail-dinomaly"><span>Dinomaly Heatmap Refinement</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-        <section class="chapter" id="forecast" data-scene="2">
-          <div class="chapter-copy">
-            <p class="kicker"><span lang="en">Time series</span><span lang="zh-CN">时间序列</span></p>
-            <h2><span lang="en">Forecasting <em>volatility.</em></span><span lang="zh-CN">预测<em>波动率。</em></span></h2>
-            <p><span lang="en">A study of short-horizon realized volatility comparing regularized regression and boosted trees, with validation that moves forward in time.</span><span lang="zh-CN">对比正则化回归与梯度提升树的短期已实现波动率预测表现，并按时间顺序滚动验证。</span></p>
-            <div class="evidence"><strong><span lang="en">17 U.S. stocks</span><span lang="zh-CN">17 只美国股票</span></strong><span lang="en">5-, 15- and 30-minute forecast horizons</span><span lang="zh-CN">5、15 和 30 分钟预测窗口</span></div>
-            <a class="project-link" href="#detail-volatility"><span lang="en">Intraday Volatility Forecasting</span><span lang="zh-CN">日内波动率预测</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-        <section class="chapter" id="research" data-scene="3">
-          <div class="chapter-copy">
-            <p class="kicker"><span lang="en">Evaluation & research</span><span lang="zh-CN">评测与研究</span></p>
-            <h2><span lang="en">Testing <em>models.</em></span><span lang="zh-CN">检验<em>模型。</em></span></h2>
-            <p><span lang="en">I’m interested in how evaluation design shapes what we learn about model performance. Browse my recent projects and research.</span><span lang="zh-CN">我关注评测设计如何影响我们对模型表现的判断。这里是我近期的项目与研究。</span></p>
-            <a class="project-link" href="#detail-grpo"><span>GRPO Pass@k</span><span aria-hidden="true">↗</span></a>
-            <a class="project-link" href="#detail-paper"><span lang="en">Research manuscript</span><span lang="zh-CN">研究论文</span><span aria-hidden="true">↗</span></a>
-            <a class="project-link" href="#detail-captcha"><span>CaptchaArena</span><span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-      </div>
-    </div>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-    <section class="index" id="general" aria-labelledby="index-title">
-      <div class="section-head">
-        <p class="kicker"><span lang="en">Curriculum vitae</span><span lang="zh-CN">履历</span></p>
-        <h2 id="index-title"><span lang="en">The index<span>.</span></span><span lang="zh-CN">履历索引<span>。</span></span></h2>
-      </div>
-      <div class="filters" role="group" aria-label="Filter entries">
-        <button data-filter="all" aria-pressed="true"><span lang="en">All</span><span lang="zh-CN">全部</span></button>
-        <button data-filter="projects" aria-pressed="false"><span lang="en">Projects</span><span lang="zh-CN">项目</span></button>
-        <button data-filter="research" aria-pressed="false"><span lang="en">Research</span><span lang="zh-CN">研究</span></button>
-        <button data-filter="education" aria-pressed="false"><span lang="en">Education</span><span lang="zh-CN">教育</span></button>
-        <button data-filter="experience" aria-pressed="false"><span lang="en">Experience</span><span lang="zh-CN">经历</span></button>
-      </div>
-      <label class="search"><span lang="en">Search the index</span><span lang="zh-CN">搜索履历</span><input type="search" id="entry-search"></label>
-      <p id="entry-status" role="status"></p>
-      <div class="entries" id="entries"></div>
-      <noscript><p><a href="./resume.pdf">Download résumé / 下载简历 ↗</a></p></noscript>
-    </section>
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:20;height:var(--nav);display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);background:var(--navbg,var(--cob));color:var(--navfg,#fff);transition:background .35s,color .35s}
+nav[data-on=paper]{--navbg:var(--paper);--navfg:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav .me{font-weight:800;font-stretch:112%;font-size:17px;text-decoration:none;white-space:nowrap}
+nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:15px;padding:10px 10px;border-radius:999px;opacity:.78}
+nav .links a:hover,nav .links a[aria-current=true]{opacity:1}
+nav .links a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--heat);border-radius:0}
+#prog{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--heat);transform-origin:0 0;transform:scaleX(var(--p,0))}
+nav .me{flex:none}
+@media(max-width:700px){nav .links a.opt{display:none}nav{gap:8px}}
+@media(max-width:600px){nav .links a.sec{display:none}nav .links a.opt[data-sec=index]{display:block}}
+</style>
+<nav id="nav" data-on="cob" aria-label="Sections">
+  <a class="me" href="#home">Hancen Fan</a>
+  <div class="links">
+    <a href="#vision" data-sec="vision" class="sec">Vision</a>
+    <a href="#agents" data-sec="agents" class="sec">Agents</a>
+    <a href="#forecasting" data-sec="forecasting" class="sec">Forecasting</a>
+    <a href="#index" data-sec="index" class="opt">Index</a>
+    <a href="#contact" data-sec="contact" class="opt">Contact</a>
+    <a href="resume.pdf">Resume ↗</a>
+  </div>
+  <i id="prog"></i>
+</nav>
 
-    <section class="contact" id="contact">
-      <p class="kicker"><span lang="en">Contact</span><span lang="zh-CN">联系</span></p>
-      <h2><span lang="en">Let’s talk<span>.</span></span><span lang="zh-CN">聊一聊<span>。</span></span></h2>
-      <p><span lang="en">I’m interested in applied AI roles and research collaborations, especially in computer vision, model evaluation and time-series ML.</span><span lang="zh-CN">欢迎交流 AI 应用岗位与研究合作，尤其是计算机视觉、模型评测和时间序列机器学习。</span></p>
-      <div class="links">
-        <a class="primary" href="mailto:f13122475926@hotmail.com"><span lang="en">Email me</span><span lang="zh-CN">发邮件</span> ↗</a>
-        <a href="https://github.com/AnsonFan">GitHub ↗</a>
+<style>
+.split{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding-top:var(--nav)}
+.split.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.split.flip .stage{order:-1}
+.split .copy{padding:48px 24px 48px max(5vw,16px);display:flex;flex-direction:column;gap:22px}
+.split.flip .copy{padding:48px max(5vw,16px) 48px 24px}
+.stage{position:relative;height:calc(100svh - var(--nav));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage .over{position:absolute;z-index:2}
+.view{position:absolute;inset:0}
+.nogl{display:none;left:0;right:0;top:46%;text-align:center;color:var(--mute);font-size:14px}
+html[data-nogl] .nogl{display:block}
+html[data-nogl] .needgl{display:none!important}
+.ctl{left:max(16px,4%);right:max(16px,4%);bottom:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:color-mix(in srgb,currentColor 4%,transparent)}
+.seg button{min-height:40px;padding:0 15px;border:0;border-radius:999px;background:none;font-size:15px;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--heat);color:#fff}
+.read{font-size:15px;font-variant-numeric:tabular-nums}.read b{font-weight:700}
+input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;font-size:16px}
+.hint{font-size:14px;color:var(--mute)}
+@media(max-width:860px){
+  .split,.split.flip{grid-template-columns:minmax(0,1fr);align-items:start}
+  .split .stage{order:-1;height:auto;display:flex;flex-direction:column}
+  .view{position:relative;height:56svh}
+  .stage .over.ctl,.stage .over#exif{position:static;padding:4px 16px 0}
+  .split .copy,.split.flip .copy{padding:24px 16px 48px}
+  .seg{flex-wrap:wrap;border-radius:24px}.seg button{padding:0 12px;font-size:14px}
+}
+</style>
+
+<style>
+#home .copy{gap:26px}
+#home h1{font-size:clamp(56px,8.4vw,124px);line-height:.92;font-weight:820;font-stretch:118%;letter-spacing:-.03em}
+#home .lede{color:var(--on);font-size:clamp(17px,1.45vw,20px);max-width:34ch}
+.facts{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts b{font-weight:650}.facts span{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line)}
+.btn.hot{background:var(--heat);border-color:var(--heat);color:#fff}
+.af{width:132px;height:84px;margin:-42px 0 0 -66px;left:0;top:0;border:0;background:none;color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:600;font-stretch:108%;will-change:transform}
+.af::before{content:"";position:absolute;inset:0;border:2px solid currentColor;opacity:.7;transition:inset .25s,opacity .25s;clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 30%,0 30%,0 70%,2px 70%,2px calc(100% - 2px),22% calc(100% - 2px),22% 100%,0 100%,0 0,100% 0,100% 30%,calc(100% - 2px) 30%,calc(100% - 2px) 2px,78% 2px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 70%,100% 70%,100% 100%)}
+.af:hover,.af:focus-visible,.af.on{color:var(--heat)}
+.af:hover::before,.af:focus-visible::before,.af.on::before{inset:8px 12px;opacity:1}
+.af span{background:color-mix(in srgb,var(--cob) 70%,transparent);padding:2px 8px;border-radius:4px}
+#exif{left:0;right:0;bottom:22px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;color:var(--on)}
+#exif .hint{display:block;margin-top:2px;color:var(--on-mute)}
+@media(max-width:860px){#home .view{height:50svh}.af{width:104px;height:66px;margin:-33px 0 0 -52px;font-size:14px}#exif .hint{display:none}}
+</style>
+<section class="scr split cob" id="home" data-ground="cob">
+  <div class="copy">
+    <h1>Hancen Fan</h1>
+    <p class="lede">I put models to work on real tasks, from spotting defects in factory images to operating interfaces and forecasting markets, and I run the experiments that show when they hold up.</p>
+    <ul class="facts">
+      <li><b>Columbia University</b><span>M.S. in Artificial Intelligence, in progress</span></li>
+      <li><b>University of Wisconsin–Madison</b><span>B.S. in Computer Science</span></li>
+      <li><b>CaptchaArena</b><span>Co-author, computer-use agent dataset</span></li>
+    </ul>
+    <div class="cta"><a class="btn hot" href="#vision">See the work</a><a class="btn" href="resume.pdf">Resume (PDF) ↗</a></div>
+  </div>
+  <div class="stage" id="st-home" aria-label="A camera lens. Its aperture opens as the pointer moves toward it.">
+    <div class="view"></div>
+    <button class="over af needgl" data-go="vision" aria-label="Go to Vision"><span>Vision</span></button>
+    <button class="over af needgl" data-go="agents" aria-label="Go to Agents"><span>Agents</span></button>
+    <button class="over af needgl" data-go="forecasting" aria-label="Go to Forecasting"><span>Forecasting</span></button>
+    <p class="over needgl" id="exif"><b id="fstop">ƒ/2.8</b> · <span id="shut">1/250 s</span> · ISO 100<span class="hint">Move toward the lens to open the aperture. Pick a focus point to jump.</span></p>
+    <p class="over nogl">The interactive lens needs WebGL, which this browser has turned off.</p>
+  </div>
+</section>
+
+<style>
+.figs{display:grid;gap:16px}
+.fig{display:grid;gap:6px}
+.fig h3{font-size:15px;font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.bar i{display:block;height:24px;width:var(--w);background:color-mix(in srgb,var(--ink) 16%,transparent);border-radius:3px;position:relative}
+.bar i span{position:absolute;left:8px;top:50%;transform:translateY(-50%);white-space:nowrap;color:var(--ink);font-style:normal;font-size:13px}
+.bar.now i{background:var(--heat)}.bar.now i span{color:#fff}
+.bar b{color:var(--ink);font-size:17px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#vision .ctl{flex-direction:column;align-items:flex-start;gap:6px}
+#vision .ctl .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+</style>
+<section class="scr split" id="vision" data-ground="paper">
+  <div class="copy">
+    <h2>Measuring defects, not just finding them</h2>
+    <p class="lede">Dinomaly Heatmap Refinement asks whether an industrial anomaly detector can also say how large a defect is. Using frozen Dinomaly-B heatmaps and DINOv2 features on three MVTec AD categories (wood, tile and metal nut), the team compared threshold segmentation, area regression and CNN mask refinement.</p>
+    <div class="figs">
+      <div class="fig">
+        <h3>Area error on 63 held-out images, mean absolute, percentage points</h3>
+        <div class="bar"><i style="--w:100%"><span>CNN without DINOv2 features</span></i><b>2.857</b></div>
+        <div class="bar now"><i style="--w:46.2%"><span>With DINOv2</span></i><b>1.319</b></div>
       </div>
-    </section>
-  </main>
-  <footer><span>© Hancen Fan</span><a href="#home"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
-  <dialog id="detail" aria-labelledby="detail-title">
-    <div class="detail-top">
-      <form method="dialog"><button id="detail-close" autofocus><span lang="en">← Back</span><span lang="zh-CN">← 返回</span></button></form>
-      <p class="kicker" id="detail-type"></p>
+      <div class="fig">
+        <h3>Mean Dice on the 48 defect images</h3>
+        <div class="bar"><i style="--w:65.3%"><span>Without DINOv2 features</span></i><b>0.653</b></div>
+        <div class="bar now"><i style="--w:82.3%"><span>With DINOv2</span></i><b>0.823</b></div>
+      </div>
     </div>
-    <div class="detail-content"><h2 id="detail-title"></h2><div id="detail-body"></div></div>
-  </dialog>
+    <p class="meta">Team project and team results · COMS 4995 Deep Learning for Computer Vision, Columbia · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">Code and demo ↗</a></p>
+  </div>
+  <div class="stage" id="st-vision" aria-label="A 3D anomaly heatmap with a threshold plane cutting through it.">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="row">
+        <div class="seg" role="group" aria-label="Sample category">
+          <button id="cat-wood" data-cat="0" aria-pressed="true">Wood</button>
+          <button id="cat-tile" data-cat="1" aria-pressed="false">Tile</button>
+          <button id="cat-nut" data-cat="2" aria-pressed="false">Metal nut</button>
+        </div>
+        <label class="read" for="tau">Threshold <b id="tau-v">0.50</b></label>
+        <input type="range" id="tau" min="0.05" max="0.95" step="0.01" value="0.5">
+      </div>
+      <p class="read" id="v-read">Mask <b>–</b> of image · reference <b>–</b> · Dice <b>–</b></p>
+      <p class="note">Drag up or down on the surface to move the threshold. Sample surface generated in the browser, not MVTec AD data.</p>
+    </div>
+    <p class="over nogl">The interactive heatmap needs WebGL.</p>
+  </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.nums b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.nums div:first-child b{color:var(--heat)}
+.nums span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+#a-count{font-size:17px}
+</style>
+<section class="scr split flip cob" id="agents" data-ground="cob">
+  <div class="copy">
+    <h2>Training agents to get through interactive CAPTCHAs</h2>
+    <p class="lede">CaptchaArena is a large, fine-grained dataset for training computer-use agents: 50,000 interactive tasks across 20 categories and 5 interaction types, with reasoning annotations on 46,000 screenshot-and-action trajectories. As a co-author I worked on benchmark data and annotation analysis, including pixel- and mask-level grounding, and on per-category analysis of pass@k, submission behaviour and failure modes.</p>
+    <div class="nums">
+      <div><b>70.5</b><span>macro pass@1, unified 9B policy</span></div>
+      <div><b>86.0</b><span>pass@5, same policy</span></div>
+      <div><b>11.4</b><span>pass@1, untrained backbone</span></div>
+    </div>
+    <p class="meta">Team results on the fixed 4,000-task test set. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage. <a href="https://arxiv.org/abs/2609.31957">Read the preprint ↗</a></p>
+  </div>
+  <div class="stage" id="st-agents" aria-label="A field of 4,000 dots, one per test task. Solved tasks rise and turn orange.">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="seg" role="group" aria-label="Model and metric">
+        <button id="m-base" data-m="0" aria-pressed="false">Backbone pass@1</button>
+        <button id="m-p1" data-m="1" aria-pressed="true">9B pass@1</button>
+        <button id="m-p5" data-m="2" aria-pressed="false">9B pass@5</button>
+      </div>
+      <p class="read" id="a-count"><b>2,820</b> of 4,000 tasks solved</p>
+      <p class="note">Each dot is one test task in 20 category rows. Shares follow the reported macro scores; which dot is solved is illustrative.</p>
+    </div>
+    <p class="over nogl">The interactive task field needs WebGL.</p>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps li{border-top:3px solid var(--ink);padding-top:10px;font-size:15px;line-height:1.4}
+.steps li:nth-child(2){border-color:var(--mute)}.steps li:nth-child(3){border-color:var(--heat)}
+.steps b{display:block;font-size:16px;margin-bottom:2px}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="scr split" id="forecasting" data-ground="paper">
+  <div class="copy">
+    <h2>Forecasting the next 5, 15 and 30 minutes of volatility</h2>
+    <p class="lede">One-minute trades and bid–ask quotes for 17 US stocks. A historical-volatility baseline goes up against Ridge, Lasso and XGBoost, trained per stock and pooled across stocks, alongside a classifier that flags when volatility will enter the top decile of its training-period distribution.</p>
+    <ol class="steps">
+      <li><b>Walk forward</b>Validation always comes after training in time.</li>
+      <li><b>Leave a gap</b>A buffer between training and validation keeps the target from leaking.</li>
+      <li><b>Hold out a stock</b>Leave-one-asset-out runs test new tickers.</li>
+    </ol>
+    <p class="meta">Team project · IEOR E4525, Fall 2026 · Data processing, features, training, evaluation and tests in one repository · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">Code and replication notes ↗</a></p>
+  </div>
+  <div class="stage" id="st-forecasting" aria-label="Seventeen ridgeline curves of intraday volatility with a sliding walk-forward window.">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="seg" role="group" aria-label="Forecast horizon">
+        <button id="h-5" data-h="5" aria-pressed="false">5 min</button>
+        <button id="h-15" data-h="15" aria-pressed="true">15 min</button>
+        <button id="h-30" data-h="30" aria-pressed="false">30 min</button>
+      </div>
+      <p class="read" id="f-read">Train <b>9:30–11:30</b> · gap <b>15 min</b> · validate <b>11:45–12:45</b></p>
+      <p class="note" id="f-note">Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.</p>
+    </div>
+    <p class="over nogl">The interactive forecast view needs WebGL.</p>
+  </div>
+</section>
+
+<style>
+#index{padding:clamp(72px,9vw,120px) max(5vw,16px) clamp(56px,7vw,96px)}
+#index .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 48px}
+#index .head{display:flex;flex-direction:column;gap:14px;align-self:start;position:sticky;top:calc(var(--nav) + 24px)}
+.grp{margin-bottom:34px}
+.grp h3{font-size:15px;font-weight:650;color:var(--mute);padding-bottom:8px;display:flex;gap:8px}
+.grp h3 b{color:var(--heat);font-weight:650}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:14px 0;font-size:16px;color:var(--ink)}
+.row time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.row span i{font-style:normal;color:var(--mute);margin-left:8px}
+.row em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap}
+.row:hover{color:var(--heat)}
+.skill{border-top:1px solid var(--line);padding:12px 0;font-size:15px;color:var(--mute)}.skill b{color:var(--ink);font-weight:600}
+@media(max-width:860px){#index .wrap{grid-template-columns:minmax(0,1fr)}#index .head{position:static}.row{grid-template-columns:minmax(0,1fr)}.row em{display:none}.row span i{display:block;margin-left:0}}
+</style>
+<section class="scr" id="index" data-ground="paper">
+  <span id="general" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="head">
+      <h2>Research, projects, work and school</h2>
+      <p class="lede">Everything in one list. Open a row for the details and links.</p>
+    </div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<style>
+#contact{min-height:88svh;padding:clamp(80px,10vw,140px) max(5vw,16px) 32px;display:flex;flex-direction:column}
+#contact .wrap{max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px 48px;flex:1}
+.c-row{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:6px 16px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+.c-row:last-child{border-bottom:1px solid var(--line)}
+.c-row span{font-size:14px;color:var(--mute)}
+.c-row a{font-size:clamp(18px,2.1vw,26px);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.c-row a:hover{color:var(--heat)}
+.c-row button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px}
+footer{max-width:1240px;width:100%;margin:56px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--mute)}
+footer a{color:var(--on)}
+@media(max-width:860px){#contact .wrap{grid-template-columns:minmax(0,1fr)}.c-row{grid-template-columns:minmax(0,1fr) auto}.c-row span{grid-column:1/-1}}
+</style>
+<section class="scr cob" id="contact" data-ground="cob">
+  <div class="wrap">
+    <div class="copy" style="display:flex;flex-direction:column;gap:14px">
+      <h2>Get in touch</h2>
+      <p class="lede">About roles, research or anything on this page. Based in New York.</p>
+    </div>
+    <div id="crows">
+      <div class="c-row"><span>GitHub</span><a href="https://github.com/AnsonFan">github.com/AnsonFan</a><button data-copy="https://github.com/AnsonFan">Copy</button></div>
+      <div class="c-row"><span>Resume</span><a href="resume.pdf">ansonfan.github.io/resume.pdf</a></div>
+      <div class="c-row"><span>Website</span><a href="https://ansonfan.github.io/">ansonfan.github.io</a></div>
+    </div>
+  </div>
+  <footer><span>© 2026 Hancen Fan · New York, NY</span><a href="#home">Back to top ↑</a></footer>
+</section>
+
+<style>
+#scrim{position:fixed;inset:0;z-index:30;background:rgba(5,8,30,.36);opacity:0;pointer-events:none;transition:opacity .3s}
+#scrim.open{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;right:0;bottom:0;z-index:31;width:min(100vw,560px);background:var(--paper);color:var(--ink);box-shadow:-24px 0 60px -30px rgba(0,0,0,.5);transform:translateX(104%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s;display:flex;flex-direction:column}
+#drawer.open{transform:none;visibility:visible;transition-delay:0s}
+#drawer .bar2{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+#dclose{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
+#dbody{overflow-y:auto;padding:24px 26px 40px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+#dbody h3{font-size:24px;line-height:1.2;font-weight:720;font-stretch:106%}
+#dbody .m{font-size:14px;color:var(--mute)}
+#dbody ul{padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px}
+#dbody li::marker{color:var(--heat)}
+#dbody .links{display:flex;flex-wrap:wrap;gap:10px}
+#dbody .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--heat);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div id="scrim"></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="bar2"><button id="dclose">← Back</button><span id="dcrumb"></span></div>
+  <div id="dbody"></div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+  // ---------- Content: index rows and their details ----------
+  const L = {
+    arxiv: ['arXiv preprint', 'https://arxiv.org/abs/2609.31957'],
+    dino: ['Code, results and demo', 'https://github.com/Young0109/Dinomaly-Heatmap-Refinement'],
+    vol: ['Code and replication notes', 'https://github.com/TeyeHanC/intraday-vol-forecast'],
+    grpo: ['Repository', 'https://github.com/X0X0X00/grpo-passk'],
+    orev: ['OpenReview page', 'https://openreview.net/forum?id=vuvblinoH8'],
+    mini: ['MiniMind upstream project', 'https://github.com/jingyaogong/minimind'],
+    ysyx: ['One Student One Chip project', 'https://github.com/OSCPU/ysyx'],
+    radiant: ['Radiant repository', 'https://github.com/radiant-rstats/radiant'],
+    seer: ['SEER program', 'https://seer.cancer.gov/']
+  };
+  const GROUPS = [
+    { name: 'Research and projects', rows: [
+      { id: 'captcha', when: '2026 – now', title: 'CaptchaArena', note: 'Dataset for computer-use agents · co-author', where: 'Research',
+        sub: 'CaptchaArena: A Large-Scale, Fine-Grained Dataset for Training Computer-Use Agents on Interactive CAPTCHAs',
+        items: ['Contributed to benchmark development and the analysis of model performance. The dataset holds 50,000 interactive tasks across 20 categories and 5 interaction types; 46,000 screenshot-and-action trajectories carry reasoning annotations.',
+          'Worked on benchmark data and annotation analysis, including pixel-level and mask-level grounding.',
+          'On a fixed 4,000-task test set, analysed pass@k, submission behaviour and failure modes by category, comparing fine-tuned models, the untrained backbone and a human reference.',
+          'Team results: a unified 9B policy reaches 70.5 macro pass@1 and 86.0 pass@5; the untrained backbone scores 11.4 pass@1. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage.'],
+        links: ['arxiv'] },
+      { id: 'dino', when: '2026', title: 'Dinomaly Heatmap Refinement', note: 'Defect detection and area estimation', where: 'Columbia',
+        sub: 'Team project · COMS 4995 Deep Learning for Computer Vision',
+        items: ['Asks whether an industrial anomaly-detection system can also quantify defect area. Using frozen Dinomaly-B anomaly heatmaps and DINOv2 features on the wood, tile and metal nut categories of MVTec AD, the team compared threshold segmentation, area regression and CNN mask refinement.',
+          'On 63 held-out test images, adding DINOv2 features lowered the CNN\u2019s mean absolute area error from 2.857 to 1.319 percentage points. On the 48 defect images among them, mean Dice rose from 0.653 to 0.823.',
+          'Includes an interactive inspection panel: adjust the pixel threshold, view defect regions, compare predicted masks, export measurements and review samples by confidence.'],
+        links: ['dino'] },
+      { id: 'vol', when: 'Fall 2026', title: 'Intraday Volatility Forecasting', note: 'Financial time series', where: 'Columbia',
+        sub: 'Team project · IEOR E4525',
+        items: ['Uses one-minute trades and bid–ask quotes for 17 US stocks to forecast realized volatility over the next 5, 15 and 30 minutes.',
+          'Compares a historical-volatility baseline with Ridge, Lasso and XGBoost, trained per asset and pooled across assets. A separate classification task predicts whether future volatility will enter the top decile of the training-period distribution.',
+          'Validated walk-forward in time with a gap between training and validation; leave-one-asset-out runs test generalization across stocks.',
+          'The repository covers data processing, feature construction, model training, evaluation, experiment scripts and tests.'],
+        links: ['vol'] },
+      { id: 'grpo', when: 'Recent', title: 'GRPO Pass@k', note: 'Model evaluation', where: 'Evaluation',
+        sub: 'Model evaluation project', items: ['Code and details are in the repository.'], links: ['grpo'] },
+      { id: 'orev', when: 'Recent', title: 'Paper on OpenReview', note: 'Research paper', where: 'Research',
+        sub: 'Research paper', items: ['The paper and its discussion are on OpenReview.'], links: ['orev'] },
+      { id: 'mini', when: 'Feb – Sep 2026', title: 'MiniMind', note: 'Small language model, training to inference', where: 'Personal',
+        sub: 'Individual reproduction project',
+        items: ['Reproduced the end-to-end pipeline of a decoder-only language model in Python, PyTorch and Transformers: tokenization, data preparation, pretraining, supervised fine-tuning, evaluation and local inference.',
+          'Set up next-token-prediction and full supervised fine-tuning runs with assistant-response loss masking, checkpoints, gradient accumulation and controlled decoding settings.',
+          'Studied attention, RoPE, GQA, RMSNorm and SwiGLU, and documented training and deployment on Apple MPS and NVIDIA hardware.',
+          'Designed an evaluation comparing base, pretrained and SFT checkpoints on knowledge, instruction following, format control, hallucination, repetition and inference speed.'],
+        links: ['mini'] },
+      { id: 'soc', when: 'Jul 2025 – now', title: 'RISC-V microcontroller SoC', note: 'One Student One Chip', where: 'Hardware',
+        sub: 'Hardware design and verification · One Student One Chip (一生一芯)',
+        items: ['Designing and verifying a RISC-V microcontroller SoC in Verilog and SystemVerilog: a pipelined processor core, CSR and interrupt logic, timers, and UART and GPIO peripherals.',
+          'Verified the prototype on an FPGA, analysing timing, waveforms and I/O in GTKWave. Wrote the microarchitecture notes, verification plan and bring-up guide, and presented results to mentors.'],
+        links: ['ysyx'] }
+    ]},
+    { name: 'Experience', rows: [
+      { id: 'sict', when: 'Jul – Sep 2025', title: 'Shanghai Institute of Computing Technology', note: 'Software engineering intern', where: 'Shanghai',
+        sub: 'Software engineering intern · Shanghai, China',
+        items: ['Built Chinese and English localization for the Radiant visual analytics tool with R/Shiny and shiny.i18n.',
+          'Cleaned, analysed and visualized SEER cancer registry data, producing charts and summary tables for researchers.',
+          'Supported an early gastric-cancer modelling prototype: prepared features, ran baseline models and recorded hypotheses and results.'],
+        links: ['radiant', 'seer'] },
+      { id: 'zy', when: 'May – Sep 2024', title: 'Zhi Yuan Certified Accounting Firm', note: 'Technical intern', where: 'Shanghai',
+        sub: 'Technical intern · Shanghai, China',
+        items: ['Managed databases with SQL and worked with the IT team to maintain the ERP system.',
+          'Took user requirements to two software vendors, followed issues through to resolution, and kept day-to-day operations documentation up to date.'] },
+      { id: 'dch', when: 'May – Sep 2023', title: 'Shanghai Dacanghai Xinmin Law Firm', note: 'Technical intern', where: 'Shanghai',
+        sub: 'Technical intern · Shanghai, China',
+        items: ['Organized client retention and acquisition metrics with Power BI and SQL to support improvements to client service.',
+          'Helped with day-to-day maintenance and documentation of the CRM.'] }
+    ]},
+    { name: 'Education', rows: [
+      { id: 'cu', when: 'Sep 2026 – now', title: 'Columbia University', note: 'M.S. in Artificial Intelligence', where: 'New York, NY',
+        sub: 'M.S. in Artificial Intelligence, in progress',
+        items: ['Coursework: High Performance Machine Learning, Deep Learning in Computer Vision, Scaling Large Language Models.'] },
+      { id: 'uw', when: 'Sep 2024 – May 2026', title: 'University of Wisconsin–Madison', note: 'B.S. in Computer Science', where: 'Madison, WI',
+        sub: 'B.S. in Computer Science',
+        items: ['Coursework: Big Data Systems, Artificial Intelligence, Algorithms.'] },
+      { id: 'psu', when: 'Sep 2022 – May 2024', title: 'Pennsylvania State University', note: 'Computer Science', where: 'Pennsylvania',
+        sub: 'Computer Science coursework',
+        items: ['Coursework: Object-Oriented Programming, Data Structures.', 'Dean\u2019s List, December 2023 and May 2024.'] }
+    ]}
+  ];
+  const SKILLS = [
+    ['AI and machine learning', 'PyTorch, Hugging Face Transformers, LLM pretraining, supervised fine-tuning, evaluation of multimodal and computer-use agents'],
+    ['Methods in recent projects', 'DINOv2, anomaly heatmaps, CNN mask refinement, Ridge, Lasso, XGBoost, walk-forward validation for time series'],
+    ['Programming and tools', 'Python, C++, Java, SQL, R/Shiny, Git, Docker, Linux'],
+    ['Hardware and verification', 'Verilog, SystemVerilog, FPGA, GTKWave'],
+    ['Languages', 'Chinese (native), English (fluent)'],
+    ['Outside work', 'Photography, swimming, chess']
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = {};
+  const list = document.getElementById('list');
+  list.innerHTML = GROUPS.map(g => `<div class="grp"><h3>${esc(g.name)}<b>${g.rows.length}</b></h3>` +
+    g.rows.map(r => { byId[r.id] = r; return `<button class="row" data-ent="${r.id}"><time>${esc(r.when)}</time><span>${esc(r.title)}<i>${esc(r.note)}</i></span><em>${esc(r.where)}</em></button>`; }).join('') + '</div>').join('') +
+    `<div class="grp"><h3>Skills<b>${SKILLS.length}</b></h3>${SKILLS.map(([k, v]) => `<div class="skill"><b>${esc(k)}.</b> ${esc(v)}</div>`).join('')}</div>`;
+
+  addEventListener('claude:export', e => e.detail.setRows('#list', GROUPS.flatMap(g => g.rows.map(r => ({
+    Group: g.name, When: r.when, Title: r.title, Role: r.sub, Details: r.items.join(' '), Links: (r.links || []).map(k => L[k][1]).join(' ')
+  })))));
+
+  // ---------- Drawer ----------
+  const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim'), dbody = document.getElementById('dbody');
+  let opener = null;
+  const inertBits = () => [document.getElementById('nav'), ...document.querySelectorAll('section')];
+  function openEnt(id, from) {
+    const r = byId[id]; if (!r) return;
+    document.getElementById('dcrumb').textContent = r.when;
+    dbody.innerHTML = `<h3 id="dtitle">${esc(r.title)}</h3><p class="m">${esc(r.sub)}</p><ul>${r.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` +
+      (r.links ? `<div class="links">${r.links.map(k => `<a href="${esc(L[k][1])}" target="_blank" rel="noopener">${esc(L[k][0])} ↗</a>`).join('')}</div>` : '');
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); scrim.classList.add('open');
+    inertBits().forEach(el => el.inert = true);
+    opener = from || null;
+    document.getElementById('dclose').focus({ preventScroll: true });
+  }
+  function closeEnt() {
+    if (!drawer.classList.contains('open')) return;
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); scrim.classList.remove('open');
+    inertBits().forEach(el => el.inert = false);
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  // ---------- Toast and copy ----------
+  const toast = document.getElementById('toast'); let tt = 0;
+  function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2400); }
+  async function copy(text) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-99px;opacity:0'; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+    }
+    say(ok ? 'Copied · ' + text : text);
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-ent],[data-copy],#dclose,#scrim,[data-go]');
+    if (!t) return;
+    if (t.id === 'dclose' || t.id === 'scrim') return closeEnt();
+    if (t.dataset.copy) return copy(t.dataset.copy);
+    if (t.dataset.ent) return openEnt(t.dataset.ent, t);
+    if (t.dataset.go) document.getElementById(t.dataset.go).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeEnt(); });
+
+  // ---------- Nav: current section, ground under the bar, progress ----------
+  const nav = document.getElementById('nav'), secs = [...document.querySelectorAll('section')], links = [...nav.querySelectorAll('[data-sec]')];
+  function navTick() {
+    const y = 66; let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= y + 1) cur = s;
+    if (scrollY >= document.documentElement.scrollHeight - innerHeight - 2) cur = secs[secs.length - 1];
+    nav.dataset.on = cur.dataset.ground;
+    links.forEach(a => a.setAttribute('aria-current', String(a.dataset.sec === cur.id)));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    nav.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+  }
+  addEventListener('scroll', navTick, { passive: true }); addEventListener('resize', navTick); navTick();
+}
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const root = document.documentElement;
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('gl');
+let R = null;
+try {
+  const t = document.createElement('canvas');
+  if (!(t.getContext('webgl2') || t.getContext('webgl'))) throw new Error('no webgl');
+  R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) { root.dataset.nogl = ''; }
+if (R) {
+  try { await Promise.race([document.fonts.load('700 64px Archivo'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  try { start(); } catch (e) { console.error(e); root.dataset.nogl = ''; }
+}
+
+function start() {
+  // ===================== shared helpers =====================
+  const $ = id => document.getElementById(id);
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (dt, k) => 1 - Math.exp(-dt * k);
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+  const fbm = (x, y) => { let s = 0, a = .5, f = 1; for (let i = 0; i < 4; i++) { s += a * vnoise(x * f, y * f); f *= 2; a *= .5; } return s; };
+
+  // Resolve CSS colour tokens (they use light-dark(), so read them through a probe)
+  const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;width:0;height:0;visibility:hidden';
+  const PAL = {};
+  function readPalette() {
+    document.body.append(probe);
+    for (const [k, v] of Object.entries({ cob: '--cob', paper: '--paper', ink: '--ink', mute: '--mute', heat: '--heat' })) {
+      probe.style.color = `var(${v})`;
+      const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number);
+      PAL[k] = new THREE.Color().setRGB(m[0] / 255, m[1] / 255, m[2] / 255, THREE.SRGBColorSpace);
+    }
+    PAL.white = new THREE.Color('#ffffff');
+    PAL.gold = new THREE.Color('#FFC83D');
+    PAL.wine = new THREE.Color('#9B1D45');
+    PAL.body = new THREE.Color('#17181E');
+  }
+  readPalette();
+
+  R.setClearColor(0x000000, 0);
+  R.autoClear = false;
+  R.outputColorSpace = THREE.SRGBColorSpace;
+  R.toneMapping = THREE.ACESFilmicToneMapping;
+  R.toneMappingExposure = 1.05;
+  const pmrem = new THREE.PMREMGenerator(R);
+  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  // Full-stage quad in the ground colour: fades a scene into its own background
+  const coverScene = new THREE.Scene(), coverCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const coverMat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+  coverScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), coverMat));
+
+  // ===================== pointer =====================
+  const G = { cx: -1e4, cy: -1e4, owner: null, lx: 0, ly: 0, dx: 0, dy: 0, moved: 0, click: null, inWin: false };
+  addEventListener('pointermove', e => {
+    G.cx = e.clientX; G.cy = e.clientY; G.inWin = true;
+    if (G.owner) { const ddx = e.clientX - G.lx, ddy = e.clientY - G.ly; G.dx += ddx; G.dy += ddy; G.moved += Math.abs(ddx) + Math.abs(ddy); G.lx = e.clientX; G.ly = e.clientY; }
+  }, { passive: true });
+  addEventListener('pointerup', () => { if (G.owner && G.moved < 6) G.click = G.owner; G.owner = null; });
+  addEventListener('pointercancel', () => { G.owner = null; });
+  document.addEventListener('pointerleave', () => { G.inWin = false; });
+  addEventListener('blur', () => { G.inWin = false; G.owner = null; });
+
+  // ===================== scene registry =====================
+  const scenes = [];
+  function addScene(s) {
+    s.alpha = 1; s.w = 0; s.h = 0; s.view = s.stage.querySelector('.view') || s.stage;
+    s.ptr = { inside: false, x: .5, y: .5, nx: 0, ny: 0, down: false, dx: 0, dy: 0, click: false };
+    s.stage.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.target.closest('button,input,a,label')) return;
+      G.owner = s; G.lx = e.clientX; G.ly = e.clientY; G.moved = 0; G.cx = e.clientX; G.cy = e.clientY; G.inWin = true;
+    });
+    scenes.push(s); return s;
+  }
+  function fitPersp(cam, rect, radius, dir, target, minFill = 1) {
+    // place the camera along dir so a sphere of `radius` fits the stage
+    cam.aspect = rect.width / rect.height;
+    const t = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    const d = Math.max(radius / t, radius / (t * cam.aspect)) * minFill;
+    cam.position.copy(dir).normalize().multiplyScalar(d).add(target);
+    cam.lookAt(target); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  }
+  function canvasTex(w, h, draw) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData.canvas = c; return t;
+  }
+
+  // ======================================================================
+  // HERO — a lens with a 9-blade iris. Pointer distance sets the aperture.
+  // ======================================================================
+  const hero = (() => {
+    const stage = $('st-home');
+    const scene = new THREE.Scene(); scene.environment = envTex;
+    const cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 5, 6); scene.add(key);
+    const rig = new THREE.Group(); scene.add(rig);
+    const lens = new THREE.Group(); rig.add(lens);
+    const BASE = { x: -0.2, y: 0.62 };
+    lens.rotation.set(BASE.x, BASE.y, 0);
+    lens.position.set(0.18, 0.05, 0);
+
+    const mBody = new THREE.MeshStandardMaterial({ color: 0x17181e, metalness: .55, roughness: .38 });
+    const mRubber = new THREE.MeshStandardMaterial({ color: 0x0f1014, metalness: 0, roughness: .82 });
+    const mChrome = new THREE.MeshStandardMaterial({ color: 0xc8cbd6, metalness: 1, roughness: .2 });
+    const mInner = new THREE.MeshStandardMaterial({ color: 0x08090c, metalness: .2, roughness: .9, side: THREE.DoubleSide });
+    const mAccent = new THREE.MeshStandardMaterial({ color: 0xff5b37, metalness: .2, roughness: .45 });
+    const mBlade = new THREE.MeshStandardMaterial({ color: 0x0d0e13, metalness: .5, roughness: .36, side: THREE.DoubleSide, flatShading: true });
+
+    const tube = (r0, r1, z0, z1, mat, seg = 180) => {
+      const g = new THREE.CylinderGeometry(r1, r0, Math.max(1e-3, z0 - z1), seg, 1, true); g.rotateX(Math.PI / 2);
+      const m = new THREE.Mesh(g, mat); m.position.z = (z0 + z1) / 2; lens.add(m); return m;
+    };
+
+    // Front ring with an engraved inscription (RingGeometry UVs are planar, so a square canvas maps straight on)
+    const inscription = canvasTex(2048, 2048, (g, w) => {
+      g.fillStyle = '#17181e'; g.fillRect(0, 0, w, w);
+      g.translate(w / 2, w / 2);
+      const text = 'HANCEN FAN  ·  AI APPLICATIONS  ·  VISION  ·  AGENTS  ·  FORECASTING  ·  50 mm  1:1.4  ·  NEW YORK  ·  ';
+      g.font = '600 74px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const rad = 0.9 * 1024; let a = -Math.PI * 0.62;
+      for (const ch of text) {
+        const cw = g.measureText(ch).width * 1.06;
+        a += cw / 2 / rad;
+        g.save(); g.rotate(a); g.translate(0, -rad); g.fillStyle = ch === '·' ? '#ff5b37' : '#e9ebf2'; g.fillText(ch, 0, 0); g.restore();
+        a += cw / 2 / rad;
+      }
+    });
+    const front = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.0, 160, 1), new THREE.MeshStandardMaterial({ map: inscription, metalness: .35, roughness: .5 }));
+    front.position.z = 0.02; lens.add(front);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.03, 12, 160), mBody); lip.position.z = 0.02; lens.add(lip);
+    const lipIn = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.012, 8, 160), mChrome); lipIn.position.z = 0.02; lens.add(lipIn);
+    tube(0.8, 0.8, 0.02, -0.62, mInner);                              // inner wall
+
+    // Barrel sections, front to back
+    const scaleTex = canvasTex(2048, 256, (g, w, h) => {
+      g.fillStyle = '#17181e'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#e9ebf2'; g.font = '600 60px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const marks = ['∞', '10', '5', '3', '2', '1.5', '1', '0.7', '0.5 m'];
+      marks.forEach((m, i) => { const x = w * (0.08 + i * 0.105); g.fillText(m, x, h * 0.58); g.fillRect(x - 2, 14, 4, 44); });
+      for (let i = 0; i < 60; i++) { const x = w * (0.08 + i * 0.014); g.fillRect(x - 1, 14, 2, 22); }
+    });
+    scaleTex.wrapS = THREE.RepeatWrapping; scaleTex.repeat.x = 1; scaleTex.offset.x = 0.38;
+    tube(1.0, 1.0, 0.0, -0.3, new THREE.MeshStandardMaterial({ map: scaleTex, metalness: .45, roughness: .45 }));
+
+    const focusGeo = new THREE.CylinderGeometry(1.045, 1.045, 0.5, 240, 1, true);
+    { const p = focusGeo.attributes.position; for (let i = 0; i < p.count; i++) { const seg = i % 241, k = seg % 2 ? 1.0 : 0.985; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } focusGeo.computeVertexNormals(); }
+    focusGeo.rotateX(Math.PI / 2);
+    const focus = new THREE.Mesh(focusGeo, mRubber); focus.position.z = -0.57; lens.add(focus);
+    const step1 = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.045, 160), mBody); step1.position.z = -0.32; lens.add(step1);
+    tube(1.0, 1.0, -0.82, -0.88, mAccent);
+
+    // Aperture ring: f-numbers, the current one in the accent colour
+    const STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
+    const SHUT = ['1/1000 s', '1/500 s', '1/250 s', '1/125 s', '1/60 s', '1/30 s', '1/15 s', '1/8 s'];
+    let shownStop = -1;
+    const apTex = canvasTex(2048, 256, () => {});
+    apTex.wrapS = THREE.RepeatWrapping; apTex.repeat.x = 1; apTex.offset.x = 0.38;
+    function drawStops(cur) {
+      const c = apTex.userData.canvas, g = c.getContext('2d'), w = c.width, h = c.height;
+      g.fillStyle = '#121318'; g.fillRect(0, 0, w, h);
+      g.font = '650 64px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      STOPS.slice().reverse().forEach((s, j) => {
+        const i = STOPS.length - 1 - j, x = w * (0.1 + j * 0.105);
+        g.fillStyle = i === cur ? '#ff5b37' : '#c9ccd6'; g.fillText(String(s), x, h * 0.5);
+      });
+      apTex.needsUpdate = true;
+    }
+    drawStops(2);
+    tube(0.985, 0.985, -0.9, -1.24, new THREE.MeshStandardMaterial({ map: apTex, metalness: .4, roughness: .5 }));
+    tube(0.92, 0.985, -1.24, -1.56, mBody);
+    const mount = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.035, 10, 120), mChrome); mount.position.z = -1.58; lens.add(mount);
+    const back = new THREE.Mesh(new THREE.CircleGeometry(0.92, 64), mBody); back.rotation.y = Math.PI; back.position.z = -1.58; lens.add(back);
+
+    // Iris: 9 blades. Each blade is the circular segment of the opening beyond a chord at distance r,
+    // tilted along its chord so neighbours overlap like shingles.
+    const NB = 9, RB = 0.8, M = 28, ZB = -0.2;
+    const blades = [];
+    for (let i = 0; i < NB; i++) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((M + 2) * 3), 3));
+      const idx = []; for (let j = 1; j <= M; j++) idx.push(0, j, j + 1); g.setIndex(idx);
+      const m = new THREE.Mesh(g, mBlade); lens.add(m); blades.push(m);
+    }
+    const edge = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(NB * 3), 3)),
+      new THREE.LineBasicMaterial({ color: 0x9aa0b8, transparent: true, opacity: .55, toneMapped: false }));
+    lens.add(edge);
+    let irisR = -1;
+    function setIris(r) {
+      if (Math.abs(r - irisR) < 1e-4) return; irisR = r;
+      const twist = (1 - r / RB) * 0.55, al = Math.acos(clamp(r / RB, 0, 1));
+      for (let i = 0; i < NB; i++) {
+        const ph = i / NB * Math.PI * 2 + twist, c = Math.cos(ph), s = Math.sin(ph);
+        const p = blades[i].geometry.attributes.position;
+        const put = (j, x, y) => p.setXYZ(j, x * c - y * s, x * s + y * c, ZB + 0.045 * (y / RB) + 0.001 * i);
+        put(0, r, 0);
+        for (let j = 0; j <= M; j++) { const a = -al + 2 * al * j / M; put(j + 1, RB * Math.cos(a), RB * Math.sin(a)); }
+        p.needsUpdate = true; blades[i].geometry.computeVertexNormals(); blades[i].geometry.computeBoundingSphere();
+        // polygon vertex between this edge and the next
+        const ph2 = ph + Math.PI * 2 / NB, k = r / (1 + Math.cos(Math.PI * 2 / NB));
+        edge.geometry.attributes.position.setXYZ(i, k * (c + Math.cos(ph2)), k * (s + Math.sin(ph2)), ZB + 0.05);
+      }
+      edge.geometry.attributes.position.needsUpdate = true;
+    }
+
+    // Sensor behind the iris: an RGGB photosite grid, lit through the opening
+    const sp = [], sc = [], sr = [];
+    const bayer = [new THREE.Color('#ff6a5a'), new THREE.Color('#7dff9a'), new THREE.Color('#7dff9a'), new THREE.Color('#6a8dff')];
+    for (let y = -0.78; y <= 0.78; y += 0.034) for (let x = -0.78; x <= 0.78; x += 0.034) {
+      if (x * x + y * y > 0.6) continue;
+      const ix = Math.round(x / 0.034) & 1, iy = Math.round(y / 0.034) & 1, col = bayer[iy * 2 + ix];
+      sp.push(x, y, -0.5); sc.push(col.r, col.g, col.b); sr.push(Math.random());
+    }
+    const sensorGeo = new THREE.BufferGeometry();
+    sensorGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    sensorGeo.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+    sensorGeo.setAttribute('aR', new THREE.Float32BufferAttribute(sr, 1));
+    const sensorU = { uLight: { value: .5 }, uTime: { value: 0 }, uSize: { value: 4 } };
+    const sensor = new THREE.Points(sensorGeo, new THREE.ShaderMaterial({
+      uniforms: sensorU, vertexColors: true,
+      vertexShader: `attribute float aR; uniform float uLight,uTime,uSize; varying vec3 vC; varying float vA;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv;
+          float flick = .65 + .35*sin(uTime*1.7 + aR*40.);
+          vA = (.18 + .82*uLight*flick); vC = color; gl_PointSize = uSize*(.7+.3*uLight); }`,
+      fragmentShader: `varying vec3 vC; varying float vA;
+        void main(){ vec2 q = gl_PointCoord-.5; if (max(abs(q.x),abs(q.y))>.42) discard; gl_FragColor = vec4(vC*vA, 1.);
+        #include <colorspace_fragment>
+        }`
+    }));
+    lens.add(sensor);
+
+    // Coated front element: additive, so only its reflections and coating tint show
+    const capA = Math.asin(0.8 / 1.25);
+    const domeGeo = new THREE.SphereGeometry(1.25, 64, 24, 0, Math.PI * 2, 0, capA); domeGeo.rotateX(Math.PI / 2);
+    const dome = new THREE.Mesh(domeGeo, new THREE.MeshPhysicalMaterial({
+      color: 0x000000, metalness: 0, roughness: .03, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6,
+      iridescenceThicknessRange: [180, 620], envMapIntensity: 1.6, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    dome.position.z = -1.25 * Math.cos(capA); lens.add(dome);
+
+    // Soft shadow under the lens
+    const shadowTex = canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(0,0,0,.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.1), new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x0a1466, transparent: true, opacity: .55, depthWrite: false, toneMapped: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.1, -1.32, -0.3); rig.add(shadow);
+
+    // Focus points (DOM buttons) sit on a ring around the lens
+    const afs = [...stage.querySelectorAll('.af')];
+    const afAng = [2.45, 0.32, -0.5];
+    const tmp = new THREE.Vector3();
+    let afHot = -1;
+    afs.forEach((b, i) => {
+      b.addEventListener('pointerenter', () => afHot = i); b.addEventListener('pointerleave', () => { if (afHot === i) afHot = -1; });
+      b.addEventListener('focus', () => afHot = i); b.addEventListener('blur', () => { if (afHot === i) afHot = -1; });
+    });
+
+    const st = { f: 2.8, ry: 0, vy: 0, aimX: 0, aimY: 0 };
+    const fEl = $('fstop'), sEl = $('shut');
+    setIris(0.765 * 1.4 / 2.8);
+    return addScene({
+      key: 'home', stage, scene, cam, ground: 'cob', size: 2.4,
+      fit(r) { fitPersp(cam, r, 1.6, new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, 0)); },
+      tick(dt, T) {
+        const P = this.ptr;
+        tmp.set(0, 0, 0); lens.localToWorld(tmp); tmp.project(cam);
+        const lx = (tmp.x + 1) / 2, ly = (1 - tmp.y) / 2;
+        let fT;
+        if (afHot >= 0) fT = 8;
+        else if (P.inside && !P.down) { const d = Math.hypot((P.x - lx) * cam.aspect, P.y - ly); fT = Math.exp(lerp(Math.log(1.4), Math.log(16), sstep(0.1, 0.62, d))); }
+        else fT = REDUCE ? 2.8 : 2.8 * Math.pow(2, Math.sin(T * 0.5) * 0.9);
+        st.f = Math.exp(lerp(Math.log(st.f), Math.log(fT), ease(dt, 6)));
+        setIris(0.765 * 1.4 / st.f);
+        sensorU.uLight.value = clamp(1.4 / st.f * 1.15, 0.08, 1); sensorU.uTime.value = T; sensorU.uSize.value = 3.6 * R.getPixelRatio() * (this.h / 700);
+        let si = 0; for (let i = 0; i < STOPS.length; i++) if (Math.abs(Math.log(STOPS[i] / st.f)) < Math.abs(Math.log(STOPS[si] / st.f))) si = i;
+        if (si !== shownStop) { shownStop = si; drawStops(si); fEl.textContent = 'ƒ/' + STOPS[si]; sEl.textContent = SHUT[si]; }
+        if (P.down) { st.vy = .012 * P.dx / Math.max(dt, .008); st.ry += .012 * P.dx; }
+        else { st.vy += (14 * -st.ry - 5 * st.vy) * dt; st.ry += st.vy * dt; }
+        let ax = 0, ay = 0;
+        if (afHot >= 0) { ax = -Math.sin(afAng[afHot]) * 0.28; ay = Math.cos(afAng[afHot]) * 0.36; }
+        else if (P.inside && !P.down) { ax = P.ny * 0.14; ay = P.nx * 0.2; }
+        st.aimX = lerp(st.aimX, ax, ease(dt, 5)); st.aimY = lerp(st.aimY, ay, ease(dt, 5));
+        lens.rotation.set(BASE.x + st.aimX, BASE.y + st.aimY + st.ry, 0);
+        lens.position.y = 0.05 + (REDUCE ? 0 : Math.sin(T * 0.8) * 0.03);
+        focus.rotation.z = -st.f * 0.02;
+        lens.updateMatrixWorld(true);
+        afs.forEach((b, i) => {
+          tmp.set(Math.cos(afAng[i]) * 1.42, Math.sin(afAng[i]) * 1.42, 0.05); lens.localToWorld(tmp); tmp.project(cam);
+          const hw = b.offsetWidth / 2 + 4, hh = b.offsetHeight / 2 + 4;
+          b.style.transform = `translate(${clamp((tmp.x + 1) / 2 * this.w, hw, this.w - hw).toFixed(1)}px,${clamp((1 - tmp.y) / 2 * this.h, hh, this.h - hh).toFixed(1)}px)`;
+          b.classList.toggle('on', i === afHot);
+        });
+        stage.style.cursor = P.inside ? 'grab' : '';
+      },
+      sample(n) {
+        lens.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(7);
+        const col = new THREE.Color();
+        for (let i = 0; i < n; i++) {
+          const u = rnd(), a = rnd() * Math.PI * 2;
+          if (u < .4) { const rr = lerp(0.8, 1.0, rnd()); v.set(Math.cos(a) * rr, Math.sin(a) * rr, 0.02); col.copy(rnd() < .3 ? PAL.white : PAL.body); }
+          else if (u < .68) { v.set(Math.cos(a) * 1.02, Math.sin(a) * 1.02, -rnd() * 1.56); col.copy(rnd() < .15 ? PAL.heat : PAL.body); }
+          else if (u < .9) { const rr = lerp(Math.max(irisR, .1), .8, Math.sqrt(rnd())); v.set(Math.cos(a) * rr, Math.sin(a) * rr, ZB); col.copy(PAL.body); }
+          else { const rr = Math.max(irisR, .1) * Math.sqrt(rnd()); v.set(Math.cos(a) * rr, Math.sin(a) * rr, -0.5); col.copy(bayer[i & 3]); }
+          lens.localToWorld(v); p.set([v.x, v.y, v.z], i * 3); c.set([col.r, col.g, col.b], i * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
+  // VISION — anomaly heat surface. A threshold plane slices it into a mask.
+  // ======================================================================
+  const vision = (() => {
+    const stage = $('st-vision');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+    const grp = new THREE.Group(); scene.add(grp);
+    const GN = 120, S = 3.0, HGT = 1.05, N = GN * GN;
+    const pos = new Float32Array(N * 3), aT = new Float32Array(N), aS = new Float32Array(N), aIn = new Float32Array(N), ref = new Float32Array(N);
+    for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) { const k = j * GN + i; pos[k * 3] = (i / (GN - 1) - .5) * S; pos[k * 3 + 2] = (j / (GN - 1) - .5) * S; }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aT', new THREE.BufferAttribute(aT, 1));
+    geo.setAttribute('aS', new THREE.BufferAttribute(aS, 1));
+    geo.setAttribute('aIn', new THREE.BufferAttribute(aIn, 1));
+    const U = {
+      uTau: { value: .5 }, uH: { value: HGT }, uSize: { value: 4 }, uPaper: { value: new THREE.Color() }, uInk: { value: new THREE.Color() },
+      uGold: { value: PAL.gold }, uHeat: { value: new THREE.Color() }, uWine: { value: PAL.wine }
+    };
+    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: U,
+      vertexShader: `attribute float aT,aS,aIn; uniform float uTau,uH,uSize; uniform vec3 uPaper,uInk,uGold,uHeat,uWine;
+        varying vec3 vC; varying float vA;
+        vec3 ramp(float s){ return s<.5 ? mix(uGold,uHeat,s*2.) : mix(uHeat,uWine,(s-.5)*2.); }
+        void main(){
+          vec3 p = position; p.y = aS*uH;
+          float above = step(uTau,aS), edge = (1.-smoothstep(0.,.022,abs(aS-uTau)))*step(.06,aS);
+          vec3 base = mix(uPaper, uInk, .14 + .62*aT);
+          vC = mix(mix(base, ramp(aS), above), uInk, edge*.85);
+          vA = aIn;
+          vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;
+          gl_PointSize = aIn>.5 ? uSize*(1. + .35*above + .5*edge)/-mv.z : 0.;
+        }`,
+      fragmentShader: `varying vec3 vC; varying float vA;
+        void main(){ vec2 q = gl_PointCoord-.5; if (dot(q,q)>.25 || vA<.5) discard; gl_FragColor = vec4(vC,1.);
+        #include <colorspace_fragment>
+        }`
+    }));
+    pts.frustumCulled = false; grp.add(pts);
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, opacity: .055, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+    const frameGeo = new THREE.BufferGeometry().setFromPoints([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => new THREE.Vector3(x * S / 2, 0, z * S / 2)));
+    const frame = new THREE.LineLoop(frameGeo, new THREE.LineBasicMaterial({ transparent: true, opacity: .9, toneMapped: false }));
+    grp.add(plane, frame);
+    const base = new THREE.LineLoop(frameGeo, new THREE.LineBasicMaterial({ transparent: true, opacity: .3, toneMapped: false })); grp.add(base);
+
+    // Three sample categories, generated procedurally: tone (texture), reference defect, anomaly score
+    function generate(cat) {
+      const r = rng(11 + cat * 97);
+      const seg = (px, py, ax, ay, bx, by) => { const vx = bx - ax, vy = by - ay, t = clamp(((px - ax) * vx + (py - ay) * vy) / (vx * vx + vy * vy), 0, 1); return Math.hypot(px - ax - vx * t, py - ay - vy * t); };
+      const crack = [];
+      if (cat === 1) { let x = .3 + r() * .1, y = .25 + r() * .1; crack.push([x, y]); for (let i = 0; i < 9; i++) { x += .045 + r() * .03; y += (r() - .35) * .09; crack.push([x, y]); } }
+      const blob = [.3 + r() * .4, .55 + r() * .2], dentA = r() * Math.PI * 2;
+      for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) {
+        const k = j * GN + i, u = i / (GN - 1), v = j / (GN - 1);
+        let tone = 0, d = 0, inside = 1;
+        if (cat === 0) {
+          const g = Math.sin((v * 9 + fbm(u * 2.5, v * 2.5) * 2.2 + .25 * Math.sin(u * 5)) * 6.283);
+          tone = .3 + .35 * (.5 + .5 * g) + .2 * fbm(u * 30, v * 3);
+          const dd = seg(u, v, .24, .66, .7, .38) + (fbm(u * 18, v * 18) - .5) * .012;
+          d = Math.exp(-((dd / .016) ** 2)) * (.75 + .3 * fbm(u * 9, v * 9));
+        } else if (cat === 1) {
+          const fx = (u * 4) % 1, fy = (v * 4) % 1, gr = Math.min(fx, 1 - fx, fy, 1 - fy) < .035;
+          tone = gr ? .85 : .18 + .25 * fbm(u * 14, v * 14);
+          let dc = 9; for (let q = 0; q + 1 < crack.length; q++) dc = Math.min(dc, seg(u, v, crack[q][0], crack[q][1], crack[q + 1][0], crack[q + 1][1]));
+          const stn = Math.exp(-(((u - blob[0]) ** 2 + (v - blob[1]) ** 2) / .0028));
+          d = Math.max(Math.exp(-((dc / .01) ** 2)), stn * .9);
+        } else {
+          const x = u - .5, y = v - .5, rr = Math.hypot(x, y), ang = Math.atan2(y, x);
+          const hex = Math.max(Math.abs(x), Math.abs(x * .5 + y * .866), Math.abs(x * .5 - y * .866));
+          inside = hex < .38 && rr > .15 ? 1 : 0;
+          tone = .3 + .25 * (.5 + .5 * Math.sin(ang * 60 + fbm(u * 6, v * 6) * 4)) + .25 * (rr - .15);
+          const dx = x - Math.cos(dentA) * .29, dy = y - Math.sin(dentA) * .29;
+          d = Math.exp(-((dx * dx + dy * dy) / .0032)) * inside;
+        }
+        const noise = (.05 + .24 * fbm(u * 9 + cat, v * 9) ** 2) * inside;
+        aT[k] = clamp(tone, 0, 1); aIn[k] = inside; ref[k] = d;
+        aS[k] = clamp(d * (.82 + .2 * fbm(u * 7, v * 7)) + noise, 0, 1) * inside;
+      }
+      geo.attributes.aT.needsUpdate = geo.attributes.aS.needsUpdate = geo.attributes.aIn.needsUpdate = true;
+    }
+    const readEl = $('v-read'), tauEl = $('tau'), tauV = $('tau-v');
+    function measure() {
+      const t = U.uTau.value; let a = 0, b = 0, ab = 0;
+      for (let k = 0; k < N; k++) { const A = aS[k] > t && aIn[k] > .5, B = ref[k] > .5; if (A) a++; if (B) b++; if (A && B) ab++; }
+      const pct = x => (x / N * 100).toFixed(1) + '%';
+      readEl.innerHTML = `Mask <b>${pct(a)}</b> of image · reference <b>${pct(b)}</b> · Dice <b>${(a + b ? 2 * ab / (a + b) : 1).toFixed(2)}</b>`;
+      tauV.textContent = t.toFixed(2);
+    }
+    generate(0);
+    let rebuildSoon = 0;
+    function setTau(t) { U.uTau.value = clamp(t, .05, .95); tauEl.value = U.uTau.value.toFixed(2); measure(); }
+    tauEl.addEventListener('input', () => setTau(+tauEl.value));
+    stage.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+      stage.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      generate(+b.dataset.cat); measure(); rebuildSoon = 1;
+    }));
+    measure();
+    const st = { yaw: 0 };
+    return addScene({
+      key: 'vision', stage, scene, cam, ground: 'paper', size: 3.0,
+      get dirty() { const d = rebuildSoon; rebuildSoon = 0; return d; },
+      fit(r) { fitPersp(cam, r, 2.15, new THREE.Vector3(0, .78, 1), new THREE.Vector3(0, -.05, 0)); },
+      tick(dt, T) {
+        const P = this.ptr;
+        if (P.down) { st.yaw += .006 * P.dx; if (P.dy) setTau(U.uTau.value - P.dy * .004); }
+        const sway = REDUCE ? 0 : Math.sin(T * .25) * .22;
+        grp.rotation.y = lerp(grp.rotation.y, sway + st.yaw + (P.inside && !P.down ? P.nx * .12 : 0), ease(dt, 4));
+        const y = U.uTau.value * HGT; plane.position.y = y; frame.position.y = y;
+        U.uSize.value = 34 * R.getPixelRatio() * (this.h / 760);
+        stage.style.cursor = P.inside ? 'ns-resize' : '';
+      },
+      colors() {
+        U.uPaper.value.copy(PAL.paper); U.uInk.value.copy(PAL.ink); U.uHeat.value.copy(PAL.heat);
+        plane.material.color.copy(PAL.heat); frame.material.color.copy(PAL.heat); base.material.color.copy(PAL.ink);
+      },
+      sample(n) {
+        grp.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(3), col = new THREE.Color();
+        for (let i = 0; i < n; i++) {
+          let k; do { k = rnd() * N | 0; } while (aIn[k] < .5);
+          v.set(pos[k * 3], aS[k] * HGT, pos[k * 3 + 2]); grp.localToWorld(v); p.set([v.x, v.y, v.z], i * 3);
+          if (aS[k] > U.uTau.value) col.copy(PAL.heat); else col.copy(PAL.ink).lerp(PAL.paper, .5 - .4 * aT[k]);
+          c.set([col.r, col.g, col.b], i * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
+  // AGENTS — 4,000 tasks. Switch model and k; solved tasks rise.
+  // ======================================================================
+  const agents = (() => {
+    const stage = $('st-agents');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+    const grp = new THREE.Group(); scene.add(grp);
+    const ROWS = 20, COLS = 200, N = ROWS * COLS, W = 5.4, D = 2.3;
+    const pos = new Float32Array(N * 3), aD = new Float32Array(N), aRow = new Float32Array(N), aIdx = new Float32Array(N);
+    const r = rng(5), score = [];
+    for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++) {
+      const k = j * COLS + i;
+      pos[k * 3] = (i / (COLS - 1) - .5) * W; pos[k * 3 + 2] = (j / (ROWS - 1) - .5) * D;
+      aRow[k] = j; aIdx[k] = k; score.push([i / (COLS - 1) * .72 + r() * .28, k]);
+    }
+    // rank → threshold, so step(aD, rate) solves exactly round(rate × 4000) tasks
+    score.sort((a, b) => a[0] - b[0]).forEach(([, k], rank) => aD[k] = (rank + .5) / N);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aD', new THREE.BufferAttribute(aD, 1));
+    geo.setAttribute('aRow', new THREE.BufferAttribute(aRow, 1));
+    geo.setAttribute('aIdx', new THREE.BufferAttribute(aIdx, 1));
+    const U = { uRate: { value: .705 }, uRow: { value: -1 }, uSize: { value: 5 }, uFlash: { value: -1 }, uFlashT: { value: 9 }, uDim: { value: new THREE.Color() }, uHeat: { value: new THREE.Color() } };
+    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: U, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aD,aRow,aIdx; uniform float uRate,uRow,uSize,uFlash,uFlashT; uniform vec3 uDim,uHeat;
+        varying vec3 vC; varying float vA;
+        void main(){
+          float s = smoothstep(aD-.006, aD+.006, uRate);
+          float row = 1.-step(.5, abs(aRow-uRow));
+          float fl = (1.-step(.5, abs(aIdx-uFlash))) * exp(-uFlashT*4.);
+          vec3 p = position; p.y = s*.2 + fl*.25;
+          vC = mix(uDim, uHeat, s); vA = mix(.34 + .36*row, 1., s);
+          vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;
+          gl_PointSize = uSize*(1. + .3*s + 1.5*fl + .25*row)/-mv.z;
+        }`,
+      fragmentShader: `varying vec3 vC; varying float vA;
+        void main(){ vec2 q = gl_PointCoord-.5; float d = dot(q,q); if (d>.25) discard; gl_FragColor = vec4(vC, vA*(1.-smoothstep(.17,.25,d)));
+        #include <colorspace_fragment>
+        }`
+    }));
+    pts.frustumCulled = false; grp.add(pts);
+
+    // An agent cursor that visits tasks and clicks them
+    const arrow = new THREE.Shape([[0, 0], [0, -1], [.27, -.74], [.46, -1.14], [.6, -1.07], [.42, -.68], [.76, -.68]].map(([x, y]) => new THREE.Vector2(x, y)));
+    const cursor = new THREE.Group();
+    const cMesh = new THREE.Mesh(new THREE.ShapeGeometry(arrow), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, side: THREE.DoubleSide }));
+    const cLine = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(arrow.getPoints()), new THREE.LineBasicMaterial({ color: 0x0d1035, toneMapped: false }));
+    cMesh.add(cLine); cMesh.rotation.x = -Math.PI / 2 + .55; cMesh.scale.setScalar(.2); cMesh.position.y = .32;
+    cursor.add(cMesh); grp.add(cursor);
+    const ripple = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false }));
+    grp.add(ripple);
+    const ag = { from: new THREE.Vector3(), to: new THREE.Vector3(), t: 1, dur: 1, wait: 0, idx: -1, rip: 9 };
+    function pick() {
+      const k = Math.floor(r() * N); ag.idx = k;
+      ag.from.copy(cursor.position); ag.to.set(pos[k * 3], 0, pos[k * 3 + 2]);
+      ag.t = 0; ag.dur = .7 + ag.from.distanceTo(ag.to) * .18; ag.wait = .5 + r() * .6;
+    }
+    const RATES = [.114, .705, .86];
+    let target = .705;
+    const countEl = $('a-count');
+    function setMode(m) {
+      target = RATES[m];
+      stage.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
+      countEl.innerHTML = `<b>${Math.round(target * N).toLocaleString('en-US')}</b> of 4,000 tasks solved`;
+      if (REDUCE) U.uRate.value = target;
+    }
+    stage.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setMode(+b.dataset.m)));
+    setMode(1);
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = new THREE.Vector3(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), inv = new THREE.Matrix4();
+    return addScene({
+      key: 'agents', stage, scene, cam, ground: 'cob', size: 3.6,
+      fit(rc) { fitPersp(cam, rc, rc.width < rc.height * .8 ? 2.85 : 3.3, new THREE.Vector3(0, .95, 1), new THREE.Vector3(0, -.35, 0), .95); },
+      tick(dt, T) {
+        const P = this.ptr;
+        U.uRate.value = lerp(U.uRate.value, target, ease(dt, 2.2));
+        grp.rotation.y = lerp(grp.rotation.y, (REDUCE ? 0 : Math.sin(T * .2) * .05) + (P.inside ? P.nx * .05 : 0), ease(dt, 3));
+        grp.updateMatrixWorld(true);
+        U.uRow.value = -1;
+        if (P.inside) {
+          ndc.set(P.nx, -P.ny); ray.setFromCamera(ndc, cam); inv.copy(grp.matrixWorld).invert();
+          if (ray.ray.intersectPlane(ground, hit)) { hit.applyMatrix4(inv); if (Math.abs(hit.x) < W / 2 + .1 && Math.abs(hit.z) < D / 2 + .1) U.uRow.value = Math.round((hit.z / D + .5) * (ROWS - 1)); }
+        }
+        if (!REDUCE) {
+          if (ag.t >= 1) { ag.wait -= dt; if (ag.wait <= 0) pick(); }
+          else {
+            ag.t = Math.min(1, ag.t + dt / ag.dur);
+            const e = ag.t < .5 ? 4 * ag.t ** 3 : 1 - (-2 * ag.t + 2) ** 3 / 2;
+            cursor.position.lerpVectors(ag.from, ag.to, e); cursor.position.y = Math.sin(e * Math.PI) * .25;
+            if (ag.t >= 1) { ag.rip = 0; ripple.position.copy(ag.to); U.uFlash.value = ag.idx; U.uFlashT.value = 0; }
+          }
+        }
+        ag.rip += dt; U.uFlashT.value += dt;
+        const k = clamp(ag.rip / .7, 0, 1); ripple.scale.setScalar(.04 + .3 * k); ripple.material.opacity = (1 - k) * .9; ripple.visible = k < 1;
+        U.uSize.value = 46 * R.getPixelRatio() * (this.h / 760);
+      },
+      colors() { U.uDim.value.copy(PAL.white); U.uHeat.value.copy(PAL.heat); ripple.material.color.copy(PAL.heat); cLine.material.color.copy(PAL.cob); },
+      sample(n) {
+        grp.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(9);
+        for (let i = 0; i < n; i++) {
+          const k = rnd() * N | 0, s = aD[k] < target;
+          v.set(pos[k * 3], s ? .2 : 0, pos[k * 3 + 2]); grp.localToWorld(v); p.set([v.x, v.y, v.z], i * 3);
+          const col = s ? PAL.heat : PAL.white; c.set([col.r, col.g, col.b], i * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
+  // FORECASTING — 17 ridgelines; a walk-forward window slides across them.
+  // ======================================================================
+  const forecast = (() => {
+    const stage = $('st-forecasting');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 60);
+    const grp = new THREE.Group(); scene.add(grp);
+    const LANES = 17, T = 390, X0 = -3, X1 = 3, HH = .95, Z0 = -2.6, DZ = .23;
+    const xOf = i => X0 + (X1 - X0) * i / (T - 1);
+    const vals = [];
+    const r = rng(23);
+    const gauss = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r());
+    for (let l = 0; l < LANES; l++) {
+      const s = [], scale = .55 + r() * .45; let ar = 0, spike = 0;
+      for (let t = 0; t < T; t++) {
+        ar = .93 * ar + .16 * gauss();
+        if (r() < .006) spike += .5 + r() * .7; spike *= .92;
+        const u = .3 + .62 * Math.exp(-t / 38) + .3 * Math.exp(-(T - 1 - t) / 30);
+        s.push(u * scale * Math.exp(ar * .55) + spike * .6);
+      }
+      const mx = Math.max(...s); vals.push(s.map(x => x / mx));
+    }
+    const U = {
+      uA: { value: 0 }, uB: { value: 0 }, uC: { value: 0 }, uD: { value: 0 }, uHold: { value: -1 }, uP90: { value: new Array(LANES).fill(1) },
+      uPaper: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uMute: { value: new THREE.Color() }, uHeat: { value: new THREE.Color() }, uSize: { value: 6 }
+    };
+    const region = `uniform float uA,uB,uC,uD,uHold; uniform vec3 uPaper,uInk,uMute,uHeat;
+      float inR(float x,float a,float b){ return step(a,x)*step(x,b); }`;
+    const fillMat = new THREE.ShaderMaterial({
+      uniforms: U, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+      vertexShader: `attribute float aX,aLane; varying float vX,vL; void main(){ vX=aX; vL=aLane; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `${region} varying float vX,vL;
+        void main(){ float held = 1.-step(.5,abs(vL-uHold));
+          vec3 c = uPaper; c = mix(c, uInk, .05*inR(vX,uA,uB)*(1.-held)); c = mix(c, uHeat, .1*inR(vX,uC,uD)*(1.-held));
+          gl_FragColor = vec4(c,1.);
+          #include <colorspace_fragment>
+        }`
+    });
+    const lineMat = new THREE.ShaderMaterial({
+      uniforms: U, transparent: true,
+      vertexShader: `attribute float aX,aLane; varying float vX,vL; void main(){ vX=aX; vL=aLane; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `${region} varying float vX,vL;
+        void main(){ float held = 1.-step(.5,abs(vL-uHold));
+          float tr = inR(vX,uA,uB), gp = inR(vX,uB,uC), va = inR(vX,uC,uD);
+          vec3 c = mix(uMute, uInk, tr); c = mix(c, uHeat, va);
+          float a = mix(.45, 1., max(tr,va)) * (1.-.6*gp);
+          if (held>.5){ c = uMute; a = .9; if (fract(vX*14.)>.55) discard; }
+          gl_FragColor = vec4(c,a);
+          #include <colorspace_fragment>
+        }`
+    });
+    const evPos = [], evX = [], evL = [], evV = [];
+    for (let l = 0; l < LANES; l++) {
+      const z = Z0 + l * DZ, fp = [], fx = [], fl = [], idx = [], lp = [], lx = [], ll = [];
+      for (let t = 0; t < T; t++) {
+        const x = xOf(t), y = vals[l][t] * HH;
+        fp.push(x, 0, z, x, y, z); fx.push(x, x); fl.push(l, l);
+        lp.push(x, y + .004, z); lx.push(x); ll.push(l);
+        evPos.push(x, y + .02, z); evX.push(x); evL.push(l); evV.push(vals[l][t]);
+        if (t) { const b = (t - 1) * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+      }
+      const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); fg.setAttribute('aX', new THREE.Float32BufferAttribute(fx, 1)); fg.setAttribute('aLane', new THREE.Float32BufferAttribute(fl, 1)); fg.setIndex(idx);
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.setAttribute('aX', new THREE.Float32BufferAttribute(lx, 1)); lg.setAttribute('aLane', new THREE.Float32BufferAttribute(ll, 1));
+      const fm = new THREE.Mesh(fg, fillMat); fm.renderOrder = l * 2; const lm = new THREE.Line(lg, lineMat); lm.renderOrder = l * 2 + 1;
+      grp.add(fm, lm);
+    }
+    const evGeo = new THREE.BufferGeometry();
+    evGeo.setAttribute('position', new THREE.Float32BufferAttribute(evPos, 3)); evGeo.setAttribute('aX', new THREE.Float32BufferAttribute(evX, 1));
+    evGeo.setAttribute('aLane', new THREE.Float32BufferAttribute(evL, 1)); evGeo.setAttribute('aV', new THREE.Float32BufferAttribute(evV, 1));
+    const ev = new THREE.Points(evGeo, new THREE.ShaderMaterial({
+      uniforms: U, transparent: true, depthTest: false,
+      vertexShader: `attribute float aX,aLane,aV; uniform float uP90[${LANES}]; uniform float uA,uB,uC,uD,uHold,uSize; varying float vOn;
+        void main(){ int li = int(aLane+.5); float p90 = 1.; for (int i=0;i<${LANES};i++) if (i==li) p90 = uP90[i];
+          vOn = step(uC,aX)*step(aX,uD)*step(p90,aV)*step(.5,abs(aLane-uHold));
+          vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv; gl_PointSize = vOn>.5 ? uSize/-mv.z : 0.; }`,
+      fragmentShader: `uniform vec3 uHeat; varying float vOn; void main(){ vec2 q = gl_PointCoord-.5; if (dot(q,q)>.25 || vOn<.5) discard; gl_FragColor = vec4(uHeat,1.);
+        #include <colorspace_fragment>
+        }`
+    }));
+    ev.frustumCulled = false; ev.renderOrder = 99; grp.add(ev);
+    const marks = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(8 * 3), 3)),
+      new THREE.LineBasicMaterial({ transparent: true, opacity: .8, toneMapped: false }));
+    marks.frustumCulled = false; grp.add(marks);
+
+    const TRAIN = 120, VAL = 60;
+    let horizon = 15, start = 0, autoT = 0;
+    const readEl = $('f-read'), noteEl = $('f-note');
+    const clock = m => { const t = 570 + Math.round(m); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
+    const maxStart = () => T - 1 - (TRAIN + horizon + VAL);
+    let shown = '';
+    function applyWindow(s) {
+      const a = Math.round(clamp(s, 0, maxStart())), b = a + TRAIN, c = b + horizon, d = c + VAL;
+      U.uA.value = xOf(a); U.uB.value = xOf(b); U.uC.value = xOf(c); U.uD.value = xOf(d);
+      for (let l = 0; l < LANES; l++) { const w = vals[l].slice(a, b).sort((p, q) => p - q); U.uP90.value[l] = w[Math.floor(w.length * .9)]; }
+      const p = marks.geometry.attributes.position, zF = Z0 + (LANES - 1) * DZ + .25, zB = Z0 - .15;
+      [U.uA.value, U.uB.value, U.uC.value, U.uD.value].forEach((x, i) => { p.setXYZ(i * 2, x, 0, zB); p.setXYZ(i * 2 + 1, x, 0, zF); });
+      p.needsUpdate = true;
+      const txt = `Train <b>${clock(a)}–${clock(b)}</b> · gap <b>${horizon} min</b> · validate <b>${clock(c)}–${clock(d)}</b>`;
+      if (txt !== shown) { shown = txt; readEl.innerHTML = txt; }
+    }
+    function setH(h) { horizon = h; stage.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.h === h))); start = Math.min(start, maxStart()); applyWindow(start); }
+    stage.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => setH(+b.dataset.h)));
+    setH(15);
+    const v3 = new THREE.Vector3();
+    return addScene({
+      key: 'forecasting', stage, scene, cam, ground: 'paper', size: 2.2,
+      fit(rc) { fitPersp(cam, rc, rc.width < rc.height * .8 ? 3.2 : 3.75, new THREE.Vector3(0, .62, 1), new THREE.Vector3(0, -.05, -.9), 1); },
+      tick(dt, Tm) {
+        const P = this.ptr;
+        grp.rotation.y = lerp(grp.rotation.y, REDUCE ? 0 : Math.sin(Tm * .18) * .06, ease(dt, 2));
+        grp.updateMatrixWorld(true);
+        if (P.inside) {
+          v3.set(X0, 0, 0); grp.localToWorld(v3); v3.project(cam); const sx0 = (v3.x + 1) / 2;
+          v3.set(X1, 0, 0); grp.localToWorld(v3); v3.project(cam); const sx1 = (v3.x + 1) / 2;
+          const tIdx = (P.x - sx0) / (sx1 - sx0) * (T - 1) - (TRAIN + horizon + VAL) / 2;
+          start = lerp(start, clamp(tIdx, 0, maxStart()), ease(dt, 8)); autoT = 0;
+        } else if (!REDUCE) {
+          autoT += dt; const stepTo = Math.min(Math.floor(autoT / 2.2) * VAL % (maxStart() + VAL), maxStart());
+          if (stepTo < start - 1) start = stepTo; else start = lerp(start, stepTo, ease(dt, 3));
+        }
+        applyWindow(start);
+        if (P.click) {
+          let best = -1, bd = 1e9;
+          for (let l = 0; l < LANES; l++) { v3.set(0, vals[l][195] * HH * .5, Z0 + l * DZ); grp.localToWorld(v3); v3.project(cam); const d = Math.abs((1 - v3.y) / 2 - P.y); if (d < bd) { bd = d; best = l; } }
+          U.uHold.value = U.uHold.value === best ? -1 : best;
+          noteEl.textContent = U.uHold.value < 0 ? 'Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.'
+            : `Stock ${U.uHold.value + 1} is held out; the model trains on the other 16. Click it again to put it back. Illustrative series, not project data.`;
+        }
+        U.uSize.value = 52 * R.getPixelRatio() * (this.h / 760);
+        stage.style.cursor = P.inside ? 'pointer' : '';
+      },
+      colors() { U.uPaper.value.copy(PAL.paper); U.uInk.value.copy(PAL.ink); U.uMute.value.copy(PAL.mute); U.uHeat.value.copy(PAL.heat); marks.material.color.copy(PAL.mute); },
+      sample(n) {
+        grp.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), rnd = rng(13);
+        for (let i = 0; i < n; i++) {
+          const l = rnd() * LANES | 0, t = rnd() * T | 0;
+          v3.set(xOf(t), vals[l][t] * HH * (rnd() < .3 ? rnd() : 1), Z0 + l * DZ); grp.localToWorld(v3); p.set([v3.x, v3.y, v3.z], i * 3);
+          const col = xOf(t) >= U.uC.value && xOf(t) <= U.uD.value ? PAL.heat : PAL.ink; c.set([col.r, col.g, col.b], i * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
+  // TRANSITIONS — particles lift off one scene's object and land on the next.
+  // Each pair has its own idea: image → patches, screen → cursor paths, tasks → time lanes.
+  // ======================================================================
+  const TN = 7000;
+  const tScene = new THREE.Scene(), tCam = new THREE.Camera();
+  const PAIRS = [[hero, vision, 0, 'image → 14 px patches'], [vision, agents, 1, 'screenshot → actions'], [agents, forecast, 2, 'tasks → time series']];
+  const capEl = document.createElement('p');
+  capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 14px/1.3 var(--f);pointer-events:none;opacity:0;white-space:nowrap';
+  capEl.setAttribute('aria-hidden', 'true'); document.body.append(capEl);
+  const trans = PAIRS.map(([A, B, mode, cap]) => {
+    const geo = new THREE.BufferGeometry();
+    for (const [n, k] of [['position', 3], ['aB', 3], ['aCA', 3], ['aCB', 3], ['aK', 4]]) geo.setAttribute(n, new THREE.BufferAttribute(new Float32Array(TN * k), k));
+    const U = {
+      uVPA: { value: new THREE.Matrix4() }, uVPB: { value: new THREE.Matrix4() }, uRA: { value: new THREE.Vector4() }, uRB: { value: new THREE.Vector4() },
+      uView: { value: new THREE.Vector2(1, 1) }, uU: { value: 0 }, uTime: { value: 0 }, uMode: { value: mode }, uPx: { value: 1 }, uSA: { value: A.size }, uSB: { value: B.size },
+      uHeat: { value: new THREE.Color() }
+    };
+    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: U, transparent: true, depthTest: false, depthWrite: false,
+      vertexShader: `attribute vec3 aB,aCA,aCB; attribute vec4 aK;
+        uniform mat4 uVPA,uVPB; uniform vec4 uRA,uRB; uniform vec2 uView; uniform float uU,uTime,uMode,uPx,uSA,uSB; uniform vec3 uHeat;
+        varying vec3 vC; varying float vA,vSq;
+        vec2 toPx(vec3 p, mat4 vp, vec4 r){ vec4 c = vp*vec4(p,1.); vec2 n = c.xy/max(c.w,1e-4); return vec2(r.x + (n.x*.5+.5)*r.z, r.y + (.5-n.y*.5)*r.w); }
+        float sm(float k){ return k*k*k*(k*(k*6.-15.)+10.); }
+        void main(){
+          vec2 a = toPx(position,uVPA,uRA), b = toPx(aB,uVPB,uRB);
+          float k = clamp((uU - aK.x*.4)/.6, 0., 1.), e = sm(k), arc = sin(3.14159*k);
+          vec2 p = mix(a,b,e); float sq = 0.;
+          if (uMode < .5) {
+            float g = 14., on = smoothstep(.2,.65,arc);
+            vec2 q = (floor(p/g)+.5)*g; p = mix(p,q,on); sq = on;
+          } else if (uMode < 1.5) {
+            vec2 c = aK.y < .5 ? vec2(b.x,a.y) : vec2(a.x,b.y);
+            float k1 = clamp(k*2.,0.,1.), k2 = clamp(k*2.-1.,0.,1.);
+            p = mix(mix(a,c,sm(k1)), b, sm(k2));
+            p += (aK.zw-.5)*8.*arc;
+          } else {
+            float lane = uView.y/18., on = smoothstep(.15,.6,arc);
+            float yl = (floor(p.y/lane)+.5)*lane + sin(p.x*.02 + uTime*2.4 + floor(p.y/lane))*lane*.3;
+            p.y = mix(p.y, yl, on); p.x += on*(aK.w-.5)*60.;
+          }
+          gl_Position = vec4(p.x/uView.x*2.-1., 1.-p.y/uView.y*2., 0., 1.);
+          float size = mix(uSA,uSB,e)*(1.+.5*arc); size = mix(size, 11., sq);
+          gl_PointSize = size*uPx;
+          vC = mix(mix(aCA,aCB,e), uHeat, .7*arc);
+          vA = smoothstep(0.,.03,uU)*(1.-smoothstep(.97,1.,uU)); vSq = sq;
+        }`,
+      fragmentShader: `varying vec3 vC; varying float vA,vSq;
+        void main(){ vec2 q = gl_PointCoord-.5; float rnd = 1.-smoothstep(.19,.25,dot(q,q)); float a = mix(rnd, 1., vSq);
+          if (a*vA < .02) discard; gl_FragColor = vec4(vC, a*vA);
+          #include <colorspace_fragment>
+        }`
+    }));
+    pts.frustumCulled = false; pts.visible = false; tScene.add(pts);
+    return { A, B, U, pts, geo, t: 0, on: false, cap, secA: A.stage.closest('section'), secB: B.stage.closest('section') };
+  });
+  function rebuildTransitions() {
+    for (const tr of trans) {
+      const a = tr.A.sample(TN), b = tr.B.sample(TN), g = tr.geo, r = rng(41), kk = g.attributes.aK.array;
+      const order = Array.from({ length: TN }, (_, i) => i).sort((i, j) => a.p[i * 3] - a.p[j * 3]);
+      order.forEach((i, rank) => { kk[i * 4] = (rank + r()) / TN; kk[i * 4 + 1] = r(); kk[i * 4 + 2] = r(); kk[i * 4 + 3] = r(); });
+      g.attributes.position.array.set(a.p); g.attributes.aCA.array.set(a.c); g.attributes.aB.array.set(b.p); g.attributes.aCB.array.set(b.c);
+      for (const n of ['position', 'aB', 'aCA', 'aCB', 'aK']) g.attributes[n].needsUpdate = true;
+      tr.U.uHeat.value.copy(PAL.heat);
+    }
+  }
+
+  function applyColors() { readPalette(); scenes.forEach(s => s.colors && s.colors()); rebuildTransitions(); }
+  new MutationObserver(applyColors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyColors);
+
+  // ===================== frame loop =====================
+  let W = 0, H = 0, last = performance.now(), Tm = 0, built = false;
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight, pr = Math.min(devicePixelRatio || 1, 2);
+    if (w === W && h === H && pr === R.getPixelRatio()) return; W = w; H = h;
+    R.setPixelRatio(pr); R.setSize(W, H, false);
+  }
+  function ptrFor(s, r) {
+    const P = s.ptr, owner = G.owner === s;
+    P.x = (G.cx - r.left) / r.width; P.y = (G.cy - r.top) / r.height;
+    P.nx = P.x * 2 - 1; P.ny = P.y * 2 - 1;
+    P.inside = G.inWin && P.x >= 0 && P.x <= 1 && P.y >= 0 && P.y <= 1 && !document.querySelector('#drawer.open');
+    P.down = owner; P.dx = owner ? G.dx : 0; P.dy = owner ? G.dy : 0;
+    P.click = G.click === s;
+  }
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    if (document.hidden) return;
+    Tm += dt;
+    resize();
+    for (const s of scenes) {
+      const r = s.view.getBoundingClientRect(); s.rect = r; s.alpha = 1;
+      if (r.width !== s.w || r.height !== s.h) { s.w = r.width; s.h = r.height; if (s.w > 2 && s.h > 2) s.fit(r); }
+    }
+    if (!built) { scenes.forEach(s => s.colors && s.colors()); rebuildTransitions(); built = true; }
+    if (vision.dirty) rebuildTransitions();
+    let capText = '', capA = 0;
+    for (const tr of trans) {
+      const ta = tr.secA.getBoundingClientRect().top, tb = tr.secB.getBoundingClientRect().top;
+      const target = clamp(-ta / Math.max(1, tb - ta), 0, 1);
+      tr.t += (target - tr.t) * ease(dt, 9); if (Math.abs(target - tr.t) < 1e-3) tr.t = target;
+      const u = clamp((tr.t - .12) / .76, 0, 1), on = !REDUCE && u > 0 && u < 1;
+      tr.on = on; tr.pts.visible = on; tr.U.uU.value = u;
+      if (on) {
+        tr.A.alpha = Math.min(tr.A.alpha, 1 - sstep(0, .22, u));
+        tr.B.alpha = Math.min(tr.B.alpha, sstep(.8, 1, u));
+        const ca = sstep(.08, .2, u) * (1 - sstep(.8, .92, u)); if (ca > capA) { capA = ca; capText = tr.cap; }
+      }
+    }
+    capEl.style.opacity = capA.toFixed(2); if (capText && capEl.textContent !== capText) capEl.textContent = capText;
+    R.setScissorTest(false); R.setViewport(0, 0, W, H); R.clear(); R.setScissorTest(true);
+    for (const s of scenes) {
+      const r = s.rect;
+      if (!(r.bottom > 0 && r.top < H && s.w > 2 && s.h > 2)) continue;
+      ptrFor(s, r);
+      s.tick(dt, Tm);
+      s.cam.updateMatrixWorld();
+      if (s.alpha <= .005) continue;
+      const glB = H - Math.min(H, r.bottom), glT = H - Math.max(0, r.top);
+      R.setViewport(r.left, H - r.bottom, r.width, r.height);
+      R.setScissor(r.left, glB, r.width, Math.max(1, glT - glB));
+      R.render(s.scene, s.cam);
+      if (s.alpha < .995) { coverMat.color.copy(PAL[s.ground]); coverMat.opacity = 1 - s.alpha; R.render(coverScene, coverCam); }
+    }
+    G.dx = 0; G.dy = 0; G.click = null;
+    if (trans.some(t => t.on)) {
+      for (const tr of trans) {
+        if (!tr.on) continue;
+        const U = tr.U, a = tr.A, b = tr.B;
+        U.uVPA.value.multiplyMatrices(a.cam.projectionMatrix, a.cam.matrixWorldInverse);
+        U.uVPB.value.multiplyMatrices(b.cam.projectionMatrix, b.cam.matrixWorldInverse);
+        U.uRA.value.set(a.rect.left, a.rect.top, a.rect.width, a.rect.height);
+        U.uRB.value.set(b.rect.left, b.rect.top, b.rect.width, b.rect.height);
+        U.uView.value.set(W, H); U.uTime.value = Tm; U.uPx.value = R.getPixelRatio();
+      }
+      R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H);
+      R.render(tScene, tCam);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+</script>
 </body>
 </html>
