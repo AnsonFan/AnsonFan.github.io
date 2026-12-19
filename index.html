@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
-:root{color-scheme:light dark;--cob:light-dark(#2236C8,#1B2899);--paper:light-dark(#FFFFFF,#0B0D22);--ink:light-dark(#0D1035,#ECEEFF);--mute:light-dark(#575C7E,#A2A8D2);--line:light-dark(rgba(13,16,53,.14),rgba(236,238,255,.16));--heat:#FF5B37;--on:#FFFFFF;--on-mute:rgba(255,255,255,.76);--on-line:rgba(255,255,255,.24);--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;--nav:56px}
+:root{color-scheme:light dark;--cob:light-dark(#2236C8,#1B2899);--paper:light-dark(#FFFFFF,#0B0D22);--ink:light-dark(#0D1035,#ECEEFF);--mute:light-dark(#575C7E,#A2A8D2);--line:light-dark(rgba(13,16,53,.14),rgba(236,238,255,.16));--heat:#FF5B37;--on:#FFFFFF;--on-mute:rgba(255,255,255,.76);--on-line:rgba(255,255,255,.24);--f:"Archivo",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--nav:56px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
@@ -44,19 +44,23 @@ nav .links a:hover,nav .links a[aria-current=true]{opacity:1}
 nav .links a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--heat);border-radius:0}
 #prog{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--heat);transform-origin:0 0;transform:scaleX(var(--p,0))}
 nav .me{flex:none}
+#lang{flex:none;min-height:36px;min-width:44px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:none;font-size:14px;font-weight:600}
+#lang:hover{border-color:var(--heat);color:var(--heat)}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0}:lang(zh) .lede{line-height:1.7}:lang(zh) .row{grid-template-columns:12em minmax(0,1fr) auto}
 @media(max-width:700px){nav .links a.opt{display:none}nav{gap:8px}}
 @media(max-width:600px){nav .links a.sec{display:none}nav .links a.opt[data-sec=index]{display:block}}
 </style>
 <nav id="nav" data-on="cob" aria-label="Sections">
   <a class="me" href="#home">Hancen Fan</a>
   <div class="links">
-    <a href="#vision" data-sec="vision" class="sec">Vision</a>
-    <a href="#agents" data-sec="agents" class="sec">Agents</a>
-    <a href="#forecasting" data-sec="forecasting" class="sec">Forecasting</a>
-    <a href="#index" data-sec="index" class="opt">Index</a>
-    <a href="#contact" data-sec="contact" class="opt">Contact</a>
-    <a href="resume.pdf">Resume ↗</a>
+    <a href="#vision" data-sec="vision" data-i18n="nav.vision" class="sec">Vision</a>
+    <a href="#agents" data-sec="agents" data-i18n="nav.agents" class="sec">Agents</a>
+    <a href="#forecasting" data-sec="forecasting" data-i18n="nav.forecasting" class="sec">Forecasting</a>
+    <a href="#index" data-sec="index" data-i18n="nav.index" class="opt">Index</a>
+    <a href="#contact" data-sec="contact" data-i18n="nav.contact" class="opt">Contact</a>
+    <a href="resume.pdf" data-i18n="nav.resume">Resume ↗</a>
   </div>
+  <button id="lang" type="button" aria-label="切换到中文" lang="zh-CN">中文</button>
   <i id="prog"></i>
 </nav>
 
@@ -110,21 +114,21 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 <section class="scr split cob" id="home" data-ground="cob">
   <div class="copy">
     <h1>Hancen Fan</h1>
-    <p class="lede">I put models to work on real tasks, from spotting defects in factory images to operating interfaces and forecasting markets, and I run the experiments that show when they hold up.</p>
+    <p class="lede" data-i18n="home.lede">I put models to work on real tasks, from spotting defects in factory images to operating interfaces and forecasting markets, and I run the experiments that show when they hold up.</p>
     <ul class="facts">
-      <li><b>Columbia University</b><span>M.S. in Artificial Intelligence, in progress</span></li>
-      <li><b>University of Wisconsin–Madison</b><span>B.S. in Computer Science</span></li>
-      <li><b>CaptchaArena</b><span>Co-author, computer-use agent dataset</span></li>
+      <li data-i18n="home.f1"><b>Columbia University</b><span>M.S. in Artificial Intelligence, in progress</span></li>
+      <li data-i18n="home.f2"><b>University of Wisconsin–Madison</b><span>B.S. in Computer Science</span></li>
+      <li data-i18n="home.f3"><b>CaptchaArena</b><span>Co-author, computer-use agent dataset</span></li>
     </ul>
-    <div class="cta"><a class="btn hot" href="#vision">See the work</a><a class="btn" href="resume.pdf">Resume (PDF) ↗</a></div>
+    <div class="cta"><a class="btn hot" href="#vision" data-i18n="home.cta">See the work</a><a class="btn" href="resume.pdf" data-i18n="home.cv">Resume (PDF) ↗</a></div>
   </div>
-  <div class="stage" id="st-home" aria-label="A camera lens. Its aperture opens as the pointer moves toward it.">
+  <div class="stage" id="st-home" aria-label="A camera lens. Its aperture opens as the pointer moves toward it." data-i18n-aria="home.stage">
     <div class="view"></div>
-    <button class="over af needgl" data-go="vision" aria-label="Go to Vision"><span>Vision</span></button>
-    <button class="over af needgl" data-go="agents" aria-label="Go to Agents"><span>Agents</span></button>
-    <button class="over af needgl" data-go="forecasting" aria-label="Go to Forecasting"><span>Forecasting</span></button>
-    <p class="over needgl" id="exif"><b id="fstop">ƒ/2.8</b> · <span id="shut">1/250 s</span> · ISO 100<span class="hint">Move toward the lens to open the aperture. Pick a focus point to jump.</span></p>
-    <p class="over nogl">The interactive lens needs WebGL, which this browser has turned off.</p>
+    <button class="over af needgl" data-go="vision" aria-label="Go to Vision" data-i18n-aria="af.vision"><span data-i18n="nav.vision">Vision</span></button>
+    <button class="over af needgl" data-go="agents" aria-label="Go to Agents" data-i18n-aria="af.agents"><span data-i18n="nav.agents">Agents</span></button>
+    <button class="over af needgl" data-go="forecasting" aria-label="Go to Forecasting" data-i18n-aria="af.forecasting"><span data-i18n="nav.forecasting">Forecasting</span></button>
+    <p class="over needgl" id="exif"><b id="fstop">ƒ/2.8</b> · <span id="shut">1/250 s</span> · ISO 100<span class="hint" data-i18n="home.hint">Move toward the lens to open the aperture. Pick a focus point to jump.</span></p>
+    <p class="over nogl" data-i18n="nogl.home">The interactive lens needs WebGL, which this browser has turned off.</p>
   </div>
 </section>
 
@@ -142,38 +146,38 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 </style>
 <section class="scr split" id="vision" data-ground="paper">
   <div class="copy">
-    <h2>Measuring defects, not just finding them</h2>
-    <p class="lede">Dinomaly Heatmap Refinement asks whether an industrial anomaly detector can also say how large a defect is. Using frozen Dinomaly-B heatmaps and DINOv2 features on three MVTec AD categories (wood, tile and metal nut), the team compared threshold segmentation, area regression and CNN mask refinement.</p>
+    <h2 data-i18n="v.h">Measuring defects, not just finding them</h2>
+    <p class="lede" data-i18n="v.lede">Dinomaly Heatmap Refinement asks whether an industrial anomaly detector can also say how large a defect is. Using frozen Dinomaly-B heatmaps and DINOv2 features on three MVTec AD categories (wood, tile and metal nut), the team compared threshold segmentation, area regression and CNN mask refinement.</p>
     <div class="figs">
       <div class="fig">
-        <h3>Area error on 63 held-out images, mean absolute, percentage points</h3>
-        <div class="bar"><i style="--w:100%"><span>CNN without DINOv2 features</span></i><b>2.857</b></div>
-        <div class="bar now"><i style="--w:46.2%"><span>With DINOv2</span></i><b>1.319</b></div>
+        <h3 data-i18n="v.f1">Area error on 63 held-out images, mean absolute, percentage points</h3>
+        <div class="bar"><i style="--w:100%"><span data-i18n="v.b1">CNN without DINOv2 features</span></i><b>2.857</b></div>
+        <div class="bar now"><i style="--w:46.2%"><span data-i18n="v.b2">With DINOv2</span></i><b>1.319</b></div>
       </div>
       <div class="fig">
-        <h3>Mean Dice on the 48 defect images</h3>
-        <div class="bar"><i style="--w:65.3%"><span>Without DINOv2 features</span></i><b>0.653</b></div>
-        <div class="bar now"><i style="--w:82.3%"><span>With DINOv2</span></i><b>0.823</b></div>
+        <h3 data-i18n="v.f2">Mean Dice on the 48 defect images</h3>
+        <div class="bar"><i style="--w:65.3%"><span data-i18n="v.b3">Without DINOv2 features</span></i><b>0.653</b></div>
+        <div class="bar now"><i style="--w:82.3%"><span data-i18n="v.b2">With DINOv2</span></i><b>0.823</b></div>
       </div>
     </div>
-    <p class="meta">Team project and team results · COMS 4995 Deep Learning for Computer Vision, Columbia · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">Code and demo ↗</a></p>
+    <p class="meta" data-i18n="v.meta">Team project and team results · COMS 4995 Deep Learning for Computer Vision, Columbia · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">Code and demo ↗</a></p>
   </div>
-  <div class="stage" id="st-vision" aria-label="A 3D anomaly heatmap with a threshold plane cutting through it.">
+  <div class="stage" id="st-vision" aria-label="A 3D anomaly heatmap with a threshold plane cutting through it." data-i18n-aria="v.stage">
     <div class="view"></div>
     <div class="over ctl needgl">
       <div class="row">
-        <div class="seg" role="group" aria-label="Sample category">
-          <button id="cat-wood" data-cat="0" aria-pressed="true">Wood</button>
-          <button id="cat-tile" data-cat="1" aria-pressed="false">Tile</button>
-          <button id="cat-nut" data-cat="2" aria-pressed="false">Metal nut</button>
+        <div class="seg" role="group" aria-label="Sample category" data-i18n-aria="v.cat">
+          <button id="cat-wood" data-cat="0" aria-pressed="true" data-i18n="v.wood">Wood</button>
+          <button id="cat-tile" data-cat="1" aria-pressed="false" data-i18n="v.tile">Tile</button>
+          <button id="cat-nut" data-cat="2" aria-pressed="false" data-i18n="v.nut">Metal nut</button>
         </div>
-        <label class="read" for="tau">Threshold <b id="tau-v">0.50</b></label>
+        <label class="read" for="tau"><span data-i18n="v.tau">Threshold</span> <b id="tau-v">0.50</b></label>
         <input type="range" id="tau" min="0.05" max="0.95" step="0.01" value="0.5">
       </div>
       <p class="read" id="v-read">Mask <b>–</b> of image · reference <b>–</b> · Dice <b>–</b></p>
-      <p class="note">Drag up or down on the surface to move the threshold. Sample surface generated in the browser, not MVTec AD data.</p>
+      <p class="note" data-i18n="v.note">Drag up or down on the surface to move the threshold. Sample surface generated in the browser, not MVTec AD data.</p>
     </div>
-    <p class="over nogl">The interactive heatmap needs WebGL.</p>
+    <p class="over nogl" data-i18n="nogl.v">The interactive heatmap needs WebGL.</p>
   </div>
 </section>
 
@@ -186,27 +190,27 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 </style>
 <section class="scr split flip cob" id="agents" data-ground="cob">
   <div class="copy">
-    <h2>Training agents to get through interactive CAPTCHAs</h2>
-    <p class="lede">CaptchaArena is a large, fine-grained dataset for training computer-use agents: 50,000 interactive tasks across 20 categories and 5 interaction types, with reasoning annotations on 46,000 screenshot-and-action trajectories. As a co-author I worked on benchmark data and annotation analysis, including pixel- and mask-level grounding, and on per-category analysis of pass@k, submission behaviour and failure modes.</p>
+    <h2 data-i18n="a.h">Training agents to get through interactive CAPTCHAs</h2>
+    <p class="lede" data-i18n="a.lede">CaptchaArena is a large, fine-grained dataset for training computer-use agents: 50,000 interactive tasks across 20 categories and 5 interaction types, with reasoning annotations on 46,000 screenshot-and-action trajectories. As a co-author I worked on benchmark data and annotation analysis, including pixel- and mask-level grounding, and on per-category analysis of pass@k, submission behaviour and failure modes.</p>
     <div class="nums">
-      <div><b>70.5</b><span>macro pass@1, unified 9B policy</span></div>
-      <div><b>86.0</b><span>pass@5, same policy</span></div>
-      <div><b>11.4</b><span>pass@1, untrained backbone</span></div>
+      <div><b>70.5</b><span data-i18n="a.n1">macro pass@1, unified 9B policy</span></div>
+      <div><b>86.0</b><span data-i18n="a.n2">pass@5, same policy</span></div>
+      <div><b>11.4</b><span data-i18n="a.n3">pass@1, untrained backbone</span></div>
     </div>
-    <p class="meta">Team results on the fixed 4,000-task test set. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage. <a href="https://arxiv.org/abs/2609.31957">Read the preprint ↗</a></p>
+    <p class="meta" data-i18n="a.meta">Team results on the fixed 4,000-task test set. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage. <a href="https://arxiv.org/abs/2609.31957">Read the preprint ↗</a></p>
   </div>
-  <div class="stage" id="st-agents" aria-label="A field of 4,000 dots, one per test task. Solved tasks rise and turn orange.">
+  <div class="stage" id="st-agents" aria-label="A field of 4,000 dots, one per test task. Solved tasks rise and turn orange." data-i18n-aria="a.stage">
     <div class="view"></div>
     <div class="over ctl needgl">
-      <div class="seg" role="group" aria-label="Model and metric">
-        <button id="m-base" data-m="0" aria-pressed="false">Backbone pass@1</button>
+      <div class="seg" role="group" aria-label="Model and metric" data-i18n-aria="a.mode">
+        <button id="m-base" data-m="0" aria-pressed="false" data-i18n="a.m0">Backbone pass@1</button>
         <button id="m-p1" data-m="1" aria-pressed="true">9B pass@1</button>
         <button id="m-p5" data-m="2" aria-pressed="false">9B pass@5</button>
       </div>
       <p class="read" id="a-count"><b>2,820</b> of 4,000 tasks solved</p>
-      <p class="note">Each dot is one test task in 20 category rows. Shares follow the reported macro scores; which dot is solved is illustrative.</p>
+      <p class="note" data-i18n="a.note">Each dot is one test task in 20 category rows. Shares follow the reported macro scores; which dot is solved is illustrative.</p>
     </div>
-    <p class="over nogl">The interactive task field needs WebGL.</p>
+    <p class="over nogl" data-i18n="nogl.a">The interactive task field needs WebGL.</p>
   </div>
 </section>
 
@@ -219,27 +223,27 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 </style>
 <section class="scr split" id="forecasting" data-ground="paper">
   <div class="copy">
-    <h2>Forecasting the next 5, 15 and 30 minutes of volatility</h2>
-    <p class="lede">One-minute trades and bid–ask quotes for 17 US stocks. A historical-volatility baseline goes up against Ridge, Lasso and XGBoost, trained per stock and pooled across stocks, alongside a classifier that flags when volatility will enter the top decile of its training-period distribution.</p>
+    <h2 data-i18n="f.h">Forecasting the next 5, 15 and 30 minutes of volatility</h2>
+    <p class="lede" data-i18n="f.lede">One-minute trades and bid–ask quotes for 17 US stocks. A historical-volatility baseline goes up against Ridge, Lasso and XGBoost, trained per stock and pooled across stocks, alongside a classifier that flags when volatility will enter the top decile of its training-period distribution.</p>
     <ol class="steps">
-      <li><b>Walk forward</b>Validation always comes after training in time.</li>
-      <li><b>Leave a gap</b>A buffer between training and validation keeps the target from leaking.</li>
-      <li><b>Hold out a stock</b>Leave-one-asset-out runs test new tickers.</li>
+      <li data-i18n="f.s1"><b>Walk forward</b>Validation always comes after training in time.</li>
+      <li data-i18n="f.s2"><b>Leave a gap</b>A buffer between training and validation keeps the target from leaking.</li>
+      <li data-i18n="f.s3"><b>Hold out a stock</b>Leave-one-asset-out runs test new tickers.</li>
     </ol>
-    <p class="meta">Team project · IEOR E4525, Fall 2026 · Data processing, features, training, evaluation and tests in one repository · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">Code and replication notes ↗</a></p>
+    <p class="meta" data-i18n="f.meta">Team project · IEOR E4525, Fall 2026 · Data processing, features, training, evaluation and tests in one repository · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">Code and replication notes ↗</a></p>
   </div>
-  <div class="stage" id="st-forecasting" aria-label="Seventeen ridgeline curves of intraday volatility with a sliding walk-forward window.">
+  <div class="stage" id="st-forecasting" aria-label="Seventeen ridgeline curves of intraday volatility with a sliding walk-forward window." data-i18n-aria="f.stage">
     <div class="view"></div>
     <div class="over ctl needgl">
-      <div class="seg" role="group" aria-label="Forecast horizon">
-        <button id="h-5" data-h="5" aria-pressed="false">5 min</button>
-        <button id="h-15" data-h="15" aria-pressed="true">15 min</button>
-        <button id="h-30" data-h="30" aria-pressed="false">30 min</button>
+      <div class="seg" role="group" aria-label="Forecast horizon" data-i18n-aria="f.hz">
+        <button id="h-5" data-h="5" data-i18n="f.h5" aria-pressed="false">5 min</button>
+        <button id="h-15" data-h="15" data-i18n="f.h15" aria-pressed="true">15 min</button>
+        <button id="h-30" data-h="30" data-i18n="f.h30" aria-pressed="false">30 min</button>
       </div>
       <p class="read" id="f-read">Train <b>9:30–11:30</b> · gap <b>15 min</b> · validate <b>11:45–12:45</b></p>
       <p class="note" id="f-note">Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.</p>
     </div>
-    <p class="over nogl">The interactive forecast view needs WebGL.</p>
+    <p class="over nogl" data-i18n="nogl.f">The interactive forecast view needs WebGL.</p>
   </div>
 </section>
 
@@ -262,8 +266,8 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
   <span id="general" aria-hidden="true"></span>
   <div class="wrap">
     <div class="head">
-      <h2>Research, projects, work and school</h2>
-      <p class="lede">Everything in one list. Open a row for the details and links.</p>
+      <h2 data-i18n="i.h">Research, projects, work and school</h2>
+      <p class="lede" data-i18n="i.lede">Everything in one list. Open a row for the details and links.</p>
     </div>
     <div id="list"></div>
   </div>
@@ -285,16 +289,16 @@ footer a{color:var(--on)}
 <section class="scr cob" id="contact" data-ground="cob">
   <div class="wrap">
     <div class="copy" style="display:flex;flex-direction:column;gap:14px">
-      <h2>Get in touch</h2>
-      <p class="lede">About roles, research or anything on this page. Based in New York.</p>
+      <h2 data-i18n="c.h">Get in touch</h2>
+      <p class="lede" data-i18n="c.lede">About roles, research or anything on this page. Based in New York.</p>
     </div>
     <div id="crows">
-      <div class="c-row"><span>GitHub</span><a href="https://github.com/AnsonFan">github.com/AnsonFan</a><button data-copy="https://github.com/AnsonFan">Copy</button></div>
-      <div class="c-row"><span>Resume</span><a href="resume.pdf">ansonfan.github.io/resume.pdf</a></div>
-      <div class="c-row"><span>Website</span><a href="https://ansonfan.github.io/">ansonfan.github.io</a></div>
+      <div class="c-row"><span>GitHub</span><a href="https://github.com/AnsonFan">github.com/AnsonFan</a><button data-copy="https://github.com/AnsonFan" data-i18n="c.copy">Copy</button></div>
+      <div class="c-row"><span data-i18n="c.cv">Resume</span><a href="resume.pdf">ansonfan.github.io/resume.pdf</a></div>
+      <div class="c-row"><span data-i18n="c.web">Website</span><a href="https://ansonfan.github.io/">ansonfan.github.io</a></div>
     </div>
   </div>
-  <footer><span>© 2026 Hancen Fan · New York, NY</span><a href="#home">Back to top ↑</a></footer>
+  <footer><span data-i18n="c.foot">© 2026 Hancen Fan · New York, NY</span><a href="#home" data-i18n="c.top">Back to top ↑</a></footer>
 </section>
 
 <style>
@@ -316,121 +320,220 @@ footer a{color:var(--on)}
 </style>
 <div id="scrim"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
-  <div class="bar2"><button id="dclose">← Back</button><span id="dcrumb"></span></div>
+  <div class="bar2"><button id="dclose" data-i18n="d.back">← Back</button><span id="dcrumb"></span></div>
   <div id="dbody"></div>
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
-  // ---------- Content: index rows and their details ----------
+  // ---------- Language ----------
+  const root = document.documentElement;
+  let LANG = 'en';
+  try { LANG = localStorage.getItem('hf-lang') || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'); } catch (e) {}
+  if (LANG !== 'zh') LANG = 'en';
+  window.HF = { get lang() { return LANG; }, t: (en, zh) => LANG === 'zh' ? zh : en };
+
+  const ZH = {
+    'nav.vision': '视觉', 'nav.agents': '智能体', 'nav.forecasting': '预测', 'nav.index': '履历', 'nav.contact': '联系', 'nav.resume': '简历 ↗',
+    'home.lede': '我关注如何把模型用到实际任务上，从工业图像里的缺陷检测，到操作网页界面，再到预测市场波动；也通过实验判断它们在什么条件下真正有效。',
+    'home.f1': '<b>哥伦比亚大学</b><span>人工智能理学硕士，在读</span>',
+    'home.f2': '<b>威斯康星大学麦迪逊分校</b><span>计算机科学理学学士</span>',
+    'home.f3': '<b>CaptchaArena</b><span>计算机操作智能体数据集，共同作者</span>',
+    'home.cta': '查看项目', 'home.cv': '简历（PDF）↗',
+    'home.hint': '靠近镜头，光圈会打开；点选对焦框可跳到对应项目。',
+    'nogl.home': '交互镜头需要 WebGL，当前浏览器已将其关闭。',
+    'v.h': '不只找到缺陷，还要量出它有多大',
+    'v.lede': 'Dinomaly Heatmap Refinement 研究工业异常检测系统能否进一步量化缺陷面积。团队使用冻结的 Dinomaly-B 异常热图与 DINOv2 特征，在 MVTec AD 的木材、瓷砖和金属螺母三个类别上，比较了阈值分割、面积回归和 CNN 掩膜细化。',
+    'v.f1': '63 张留出测试图像上的面积平均绝对误差（百分点）', 'v.b1': '未加入 DINOv2 特征的 CNN', 'v.b2': '加入 DINOv2',
+    'v.f2': '48 张缺陷图像上的平均 Dice', 'v.b3': '未加入 DINOv2 特征',
+    'v.meta': '团队项目，指标为团队结果 · COMS 4995 Deep Learning for Computer Vision，哥伦比亚大学 · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">代码与演示 ↗</a>',
+    'v.wood': '木材', 'v.tile': '瓷砖', 'v.nut': '金属螺母', 'v.tau': '阈值',
+    'v.note': '在曲面上上下拖动可调整阈值。样本曲面由浏览器生成，并非 MVTec AD 数据。',
+    'nogl.v': '交互热图需要 WebGL。',
+    'a.h': '训练智能体<br>通过交互式验证码',
+    'a.lede': 'CaptchaArena 是一个用于训练计算机操作智能体的大规模细粒度数据集：50,000 道交互任务，覆盖 20 类任务和 5 种交互方式，其中 46,000 条截图与动作轨迹带有推理标注。作为共同作者，我参与了基准数据与标注分析（包括像素级和掩膜级定位），并按类别分析 pass@k、提交行为与失败模式。',
+    'a.n1': '统一 9B 策略的 macro pass@1', 'a.n2': '同一策略的 pass@5', 'a.n3': '未训练骨干模型的 pass@1',
+    'a.meta': '以上为团队在固定的 4,000 道题测试集上的结果。arXiv 预印本另报告了强化学习阶段的 71.7 pass@1。<a href="https://arxiv.org/abs/2609.31957">阅读预印本 ↗</a>',
+    'a.m0': '骨干 pass@1',
+    'a.note': '每个点代表一道测试题，20 行对应 20 个任务类别。解决比例按报告的 macro 分数设定；具体哪个点被解决仅作示意。',
+    'nogl.a': '交互任务图需要 WebGL。',
+    'f.h': '预测未来 5、15 和 30 分钟<br>的波动率',
+    'f.lede': '使用 17 只美国股票的一分钟级成交与买卖报价数据。以历史波动率为基线，对比 Ridge、Lasso 和 XGBoost，分别做单资产训练和跨资产合并训练；另设一项分类任务，判断未来波动率是否会进入训练期分布的最高十分位。',
+    'f.s1': '<b>按时间向前推进</b>验证始终在训练之后。', 'f.s2': '<b>留出间隔</b>训练与验证之间留一段缓冲，避免目标信息泄漏。', 'f.s3': '<b>留出一只股票</b>留一资产实验检验对新股票的泛化。',
+    'f.meta': '团队项目 · IEOR E4525，2026 年秋季 · 数据处理、特征、训练、评测与测试都在同一仓库 · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">代码与复现说明 ↗</a>',
+    'f.h5': '5 分钟', 'f.h15': '15 分钟', 'f.h30': '30 分钟',
+    'nogl.f': '交互预测图需要 WebGL。',
+    'i.h': '研究、项目、经历与教育', 'i.lede': '全部内容在一个列表里。点开一行查看详情和链接。',
+    'c.h': '联系我', 'c.lede': '关于职位、研究或这个页面上的任何内容，都欢迎联系。现居纽约。',
+    'c.cv': '简历', 'c.web': '网站', 'c.copy': '复制', 'c.foot': '© 2026 Hancen Fan · 纽约', 'c.top': '回到顶部 ↑',
+    'd.back': '← 返回'
+  };
+  const ZH_ARIA = {
+    'home.stage': '一只相机镜头。指针靠近时光圈会打开。', 'af.vision': '前往视觉项目', 'af.agents': '前往智能体项目', 'af.forecasting': '前往预测项目',
+    'v.stage': '一张三维异常热图，阈值平面从中切过。', 'v.cat': '样本类别',
+    'a.stage': '由 4,000 个点组成的任务图，每个点代表一道测试题，被解决的题会升起并变成橙色。', 'a.mode': '模型与指标',
+    'f.stage': '17 条日内波动率曲线，以及一个滑动的时间推进验证窗口。', 'f.hz': '预测时长'
+  };
+  const EN = {}, EN_ARIA = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => EN_ARIA[el.dataset.i18nAria] = el.getAttribute('aria-label'));
+
+  // ---------- Content: index rows and their details (English, with a zh override per row) ----------
   const L = {
-    arxiv: ['arXiv preprint', 'https://arxiv.org/abs/2609.31957'],
-    dino: ['Code, results and demo', 'https://github.com/Young0109/Dinomaly-Heatmap-Refinement'],
-    vol: ['Code and replication notes', 'https://github.com/TeyeHanC/intraday-vol-forecast'],
-    grpo: ['Repository', 'https://github.com/X0X0X00/grpo-passk'],
-    orev: ['OpenReview page', 'https://openreview.net/forum?id=vuvblinoH8'],
-    mini: ['MiniMind upstream project', 'https://github.com/jingyaogong/minimind'],
-    ysyx: ['One Student One Chip project', 'https://github.com/OSCPU/ysyx'],
-    radiant: ['Radiant repository', 'https://github.com/radiant-rstats/radiant'],
-    seer: ['SEER program', 'https://seer.cancer.gov/']
+    arxiv: ['arXiv preprint', 'https://arxiv.org/abs/2609.31957', 'arXiv 预印本'],
+    dino: ['Code, results and demo', 'https://github.com/Young0109/Dinomaly-Heatmap-Refinement', '代码、结果与演示'],
+    vol: ['Code and replication notes', 'https://github.com/TeyeHanC/intraday-vol-forecast', '代码与复现说明'],
+    grpo: ['Repository', 'https://github.com/X0X0X00/grpo-passk', '仓库'],
+    orev: ['OpenReview page', 'https://openreview.net/forum?id=vuvblinoH8', 'OpenReview 页面'],
+    mini: ['MiniMind upstream project', 'https://github.com/jingyaogong/minimind', 'MiniMind 上游开源项目'],
+    ysyx: ['One Student One Chip project', 'https://github.com/OSCPU/ysyx', '一生一芯官方项目'],
+    radiant: ['Radiant repository', 'https://github.com/radiant-rstats/radiant', 'Radiant 官方仓库'],
+    seer: ['SEER program', 'https://seer.cancer.gov/', 'SEER 官方数据项目']
   };
   const GROUPS = [
-    { name: 'Research and projects', rows: [
+    { name: 'Research and projects', zh: '研究与项目', rows: [
       { id: 'captcha', when: '2026 – now', title: 'CaptchaArena', note: 'Dataset for computer-use agents · co-author', where: 'Research',
         sub: 'CaptchaArena: A Large-Scale, Fine-Grained Dataset for Training Computer-Use Agents on Interactive CAPTCHAs',
         items: ['Contributed to benchmark development and the analysis of model performance. The dataset holds 50,000 interactive tasks across 20 categories and 5 interaction types; 46,000 screenshot-and-action trajectories carry reasoning annotations.',
           'Worked on benchmark data and annotation analysis, including pixel-level and mask-level grounding.',
           'On a fixed 4,000-task test set, analysed pass@k, submission behaviour and failure modes by category, comparing fine-tuned models, the untrained backbone and a human reference.',
           'Team results: a unified 9B policy reaches 70.5 macro pass@1 and 86.0 pass@5; the untrained backbone scores 11.4 pass@1. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage.'],
-        links: ['arxiv'] },
+        links: ['arxiv'],
+        zh: { when: '2026 年至今', note: '计算机操作智能体数据集 · 共同作者', where: '研究',
+          items: ['参与研究基准开发及模型表现分析。数据集包含 50,000 道交互任务，覆盖 20 类任务和 5 种交互方式，其中 46,000 条截图与动作轨迹带有推理标注。',
+            '参与基准数据与标注分析，包括像素级及掩膜级定位。',
+            '使用固定的 4,000 道题测试集，按类别分析 pass@k、提交行为与失败模式，并比较微调模型、未训练骨干模型和人工参考。',
+            '团队结果：统一 9B 策略得到 70.5 macro pass@1 和 86.0 pass@5，未训练骨干模型的 pass@1 为 11.4。arXiv 预印本另报告了强化学习阶段的 71.7 pass@1。'] } },
       { id: 'dino', when: '2026', title: 'Dinomaly Heatmap Refinement', note: 'Defect detection and area estimation', where: 'Columbia',
         sub: 'Team project · COMS 4995 Deep Learning for Computer Vision',
         items: ['Asks whether an industrial anomaly-detection system can also quantify defect area. Using frozen Dinomaly-B anomaly heatmaps and DINOv2 features on the wood, tile and metal nut categories of MVTec AD, the team compared threshold segmentation, area regression and CNN mask refinement.',
           'On 63 held-out test images, adding DINOv2 features lowered the CNN\u2019s mean absolute area error from 2.857 to 1.319 percentage points. On the 48 defect images among them, mean Dice rose from 0.653 to 0.823.',
           'Includes an interactive inspection panel: adjust the pixel threshold, view defect regions, compare predicted masks, export measurements and review samples by confidence.'],
-        links: ['dino'] },
+        links: ['dino'],
+        zh: { note: '工业视觉缺陷检测与面积估计', where: '哥伦比亚', sub: '团队项目 · COMS 4995 Deep Learning for Computer Vision',
+          items: ['研究工业异常检测系统能否进一步量化缺陷面积。使用冻结的 Dinomaly-B 异常热图与 DINOv2 特征，在 MVTec AD 的木材、瓷砖和金属螺母三个类别上比较阈值分割、面积回归和 CNN 掩膜细化。',
+            '在 63 张留出测试图像上，加入 DINOv2 特征后，CNN 的面积平均绝对误差从 2.857 降至 1.319 个百分点。在其中 48 张缺陷图像上，平均 Dice 从 0.653 提升至 0.823。',
+            '项目包含交互式检查面板，可调整像素阈值、查看缺陷区域、对比预测掩膜、导出测量结果，并按置信度复核样本。'] } },
       { id: 'vol', when: 'Fall 2026', title: 'Intraday Volatility Forecasting', note: 'Financial time series', where: 'Columbia',
         sub: 'Team project · IEOR E4525',
         items: ['Uses one-minute trades and bid–ask quotes for 17 US stocks to forecast realized volatility over the next 5, 15 and 30 minutes.',
           'Compares a historical-volatility baseline with Ridge, Lasso and XGBoost, trained per asset and pooled across assets. A separate classification task predicts whether future volatility will enter the top decile of the training-period distribution.',
           'Validated walk-forward in time with a gap between training and validation; leave-one-asset-out runs test generalization across stocks.',
           'The repository covers data processing, feature construction, model training, evaluation, experiment scripts and tests.'],
-        links: ['vol'] },
+        links: ['vol'],
+        zh: { when: '2026 年秋季', title: '日内波动率预测', note: '金融时间序列', where: '哥伦比亚', sub: '团队项目 · IEOR E4525',
+          items: ['使用 17 只美国股票的一分钟级成交和买卖报价数据，预测未来 5、15、30 分钟的已实现波动率。',
+            '比较历史波动率基线、Ridge、Lasso 和 XGBoost，并比较单资产训练与跨资产合并训练。另设一项分类任务，判断未来波动率是否进入训练期分布的最高十分位。',
+            '使用按时间向前推进的滚动验证，并在训练和验证之间留出间隔；通过留一资产实验考察跨股票泛化。',
+            '仓库包含数据处理、特征构建、模型训练、评测、实验脚本和测试。'] } },
       { id: 'grpo', when: 'Recent', title: 'GRPO Pass@k', note: 'Model evaluation', where: 'Evaluation',
-        sub: 'Model evaluation project', items: ['Code and details are in the repository.'], links: ['grpo'] },
+        sub: 'Model evaluation project', items: ['Code and details are in the repository.'], links: ['grpo'],
+        zh: { when: '近期', note: '模型评测', where: '评测', sub: '模型评测项目', items: ['代码与细节见仓库。'] } },
       { id: 'orev', when: 'Recent', title: 'Paper on OpenReview', note: 'Research paper', where: 'Research',
-        sub: 'Research paper', items: ['The paper and its discussion are on OpenReview.'], links: ['orev'] },
+        sub: 'Research paper', items: ['The paper and its discussion are on OpenReview.'], links: ['orev'],
+        zh: { when: '近期', title: 'OpenReview 论文', note: '研究论文', where: '研究', sub: '研究论文', items: ['论文与讨论见 OpenReview。'] } },
       { id: 'mini', when: 'Feb – Sep 2026', title: 'MiniMind', note: 'Small language model, training to inference', where: 'Personal',
         sub: 'Individual reproduction project',
         items: ['Reproduced the end-to-end pipeline of a decoder-only language model in Python, PyTorch and Transformers: tokenization, data preparation, pretraining, supervised fine-tuning, evaluation and local inference.',
           'Set up next-token-prediction and full supervised fine-tuning runs with assistant-response loss masking, checkpoints, gradient accumulation and controlled decoding settings.',
           'Studied attention, RoPE, GQA, RMSNorm and SwiGLU, and documented training and deployment on Apple MPS and NVIDIA hardware.',
           'Designed an evaluation comparing base, pretrained and SFT checkpoints on knowledge, instruction following, format control, hallucination, repetition and inference speed.'],
-        links: ['mini'] },
+        links: ['mini'],
+        zh: { when: '2026 年 2 月至 9 月', note: '从训练到推理的小语言模型流程', where: '个人项目', sub: '个人复现项目',
+          items: ['使用 Python、PyTorch 和 Transformers，复现 decoder-only 语言模型的端到端流程，涵盖分词、数据准备、预训练、监督微调、评测和本地推理。',
+            '配置下一词元预测与全量监督微调实验，使用助手回复损失掩码、检查点、梯度累积和受控解码设置。',
+            '分析注意力机制、RoPE、GQA、RMSNorm 和 SwiGLU，并记录 Apple MPS 与 NVIDIA 环境的训练和部署考虑。',
+            '设计评测，比较 Base、预训练和 SFT 检查点在知识、指令遵循、格式控制、幻觉、重复和推理速度上的表现。'] } },
       { id: 'soc', when: 'Jul 2025 – now', title: 'RISC-V microcontroller SoC', note: 'One Student One Chip', where: 'Hardware',
         sub: 'Hardware design and verification · One Student One Chip (一生一芯)',
         items: ['Designing and verifying a RISC-V microcontroller SoC in Verilog and SystemVerilog: a pipelined processor core, CSR and interrupt logic, timers, and UART and GPIO peripherals.',
           'Verified the prototype on an FPGA, analysing timing, waveforms and I/O in GTKWave. Wrote the microarchitecture notes, verification plan and bring-up guide, and presented results to mentors.'],
-        links: ['ysyx'] }
+        links: ['ysyx'],
+        zh: { when: '2025 年 7 月至今', title: 'RISC-V 微控制器 SoC', note: '一生一芯', where: '硬件', sub: '硬件设计与验证项目 · 一生一芯',
+          items: ['使用 Verilog 和 SystemVerilog 设计、验证 RISC-V 微控制器 SoC，涵盖流水线处理器内核、CSR 与中断逻辑、定时器，以及 UART 和 GPIO 外设。',
+            '在 FPGA 上验证原型，使用 GTKWave 分析时序、波形和 I/O。编写微架构说明、验证计划和硬件启动指南，并向导师展示成果。'] } }
     ]},
-    { name: 'Experience', rows: [
+    { name: 'Experience', zh: '实习经历', rows: [
       { id: 'sict', when: 'Jul – Sep 2025', title: 'Shanghai Institute of Computing Technology', note: 'Software engineering intern', where: 'Shanghai',
         sub: 'Software engineering intern · Shanghai, China',
         items: ['Built Chinese and English localization for the Radiant visual analytics tool with R/Shiny and shiny.i18n.',
           'Cleaned, analysed and visualized SEER cancer registry data, producing charts and summary tables for researchers.',
           'Supported an early gastric-cancer modelling prototype: prepared features, ran baseline models and recorded hypotheses and results.'],
-        links: ['radiant', 'seer'] },
+        links: ['radiant', 'seer'],
+        zh: { when: '2025 年 7 月至 9 月', title: '上海计算技术研究所', note: '软件工程实习生', where: '上海', sub: '软件工程实习生 · 中国上海',
+          items: ['使用 R/Shiny 和 shiny.i18n 为 Radiant 可视化分析工具实现中英文本地化。',
+            '清洗、分析和可视化 SEER 癌症登记数据，为研究人员制作图表和汇总表。',
+            '支持早期胃癌建模原型，负责数据特征准备、基线模型运行，以及实验假设和结果记录。'] } },
       { id: 'zy', when: 'May – Sep 2024', title: 'Zhi Yuan Certified Accounting Firm', note: 'Technical intern', where: 'Shanghai',
         sub: 'Technical intern · Shanghai, China',
         items: ['Managed databases with SQL and worked with the IT team to maintain the ERP system.',
-          'Took user requirements to two software vendors, followed issues through to resolution, and kept day-to-day operations documentation up to date.'] },
+          'Took user requirements to two software vendors, followed issues through to resolution, and kept day-to-day operations documentation up to date.'],
+        zh: { when: '2024 年 5 月至 9 月', note: '技术实习生', where: '上海', sub: '技术实习生 · 中国上海',
+          items: ['使用 SQL 管理数据库，与 IT 团队协作维护 ERP 系统。', '与两家软件供应商沟通用户需求并跟进问题解决，整理和维护日常运维文档。'] } },
       { id: 'dch', when: 'May – Sep 2023', title: 'Shanghai Dacanghai Xinmin Law Firm', note: 'Technical intern', where: 'Shanghai',
         sub: 'Technical intern · Shanghai, China',
         items: ['Organized client retention and acquisition metrics with Power BI and SQL to support improvements to client service.',
-          'Helped with day-to-day maintenance and documentation of the CRM.'] }
+          'Helped with day-to-day maintenance and documentation of the CRM.'],
+        zh: { when: '2023 年 5 月至 9 月', note: '技术实习生', where: '上海', sub: '技术实习生 · 中国上海',
+          items: ['使用 Power BI 与 SQL 整理客户留存和获客指标数据，为客户服务改进提供数据支持。', '参与 CRM 的日常维护与文档工作。'] } }
     ]},
-    { name: 'Education', rows: [
+    { name: 'Education', zh: '教育背景', rows: [
       { id: 'cu', when: 'Sep 2026 – now', title: 'Columbia University', note: 'M.S. in Artificial Intelligence', where: 'New York, NY',
         sub: 'M.S. in Artificial Intelligence, in progress',
-        items: ['Coursework: High Performance Machine Learning, Deep Learning in Computer Vision, Scaling Large Language Models.'] },
+        items: ['Coursework: High Performance Machine Learning, Deep Learning in Computer Vision, Scaling Large Language Models.'],
+        zh: { when: '2026 年 9 月至今', title: '哥伦比亚大学', note: '人工智能理学硕士', where: '纽约', sub: '人工智能理学硕士，在读',
+          items: ['相关课程：High Performance Machine Learning、Deep Learning in Computer Vision、Scaling Large Language Models。'] } },
       { id: 'uw', when: 'Sep 2024 – May 2026', title: 'University of Wisconsin–Madison', note: 'B.S. in Computer Science', where: 'Madison, WI',
         sub: 'B.S. in Computer Science',
-        items: ['Coursework: Big Data Systems, Artificial Intelligence, Algorithms.'] },
+        items: ['Coursework: Big Data Systems, Artificial Intelligence, Algorithms.'],
+        zh: { when: '2024 年 9 月至 2026 年 5 月', title: '威斯康星大学麦迪逊分校', note: '计算机科学理学学士', where: '麦迪逊', sub: '计算机科学理学学士',
+          items: ['相关课程：Big Data Systems、Artificial Intelligence、Algorithms。'] } },
       { id: 'psu', when: 'Sep 2022 – May 2024', title: 'Pennsylvania State University', note: 'Computer Science', where: 'Pennsylvania',
         sub: 'Computer Science coursework',
-        items: ['Coursework: Object-Oriented Programming, Data Structures.', 'Dean\u2019s List, December 2023 and May 2024.'] }
+        items: ['Coursework: Object-Oriented Programming, Data Structures.', 'Dean\u2019s List, December 2023 and May 2024.'],
+        zh: { when: '2022 年 9 月至 2024 年 5 月', title: '宾夕法尼亚州立大学', note: '计算机科学', where: '宾夕法尼亚', sub: '计算机科学学习经历',
+          items: ['相关课程：Object-Oriented Programming、Data Structures。', '院长嘉许名单（Dean\u2019s List），2023 年 12 月及 2024 年 5 月。'] } }
     ]}
   ];
   const SKILLS = [
-    ['AI and machine learning', 'PyTorch, Hugging Face Transformers, LLM pretraining, supervised fine-tuning, evaluation of multimodal and computer-use agents'],
-    ['Methods in recent projects', 'DINOv2, anomaly heatmaps, CNN mask refinement, Ridge, Lasso, XGBoost, walk-forward validation for time series'],
-    ['Programming and tools', 'Python, C++, Java, SQL, R/Shiny, Git, Docker, Linux'],
-    ['Hardware and verification', 'Verilog, SystemVerilog, FPGA, GTKWave'],
-    ['Languages', 'Chinese (native), English (fluent)'],
-    ['Outside work', 'Photography, swimming, chess']
+    ['AI and machine learning', 'PyTorch, Hugging Face Transformers, LLM pretraining, supervised fine-tuning, evaluation of multimodal and computer-use agents', 'AI / 机器学习', 'PyTorch、Hugging Face Transformers、LLM 预训练、监督微调、多模态与计算机操作智能体评测'],
+    ['Methods in recent projects', 'DINOv2, anomaly heatmaps, CNN mask refinement, Ridge, Lasso, XGBoost, walk-forward validation for time series', '近期项目涉及的方法', 'DINOv2、异常热图、CNN 掩膜细化、Ridge、Lasso、XGBoost、时间序列滚动验证'],
+    ['Programming and tools', 'Python, C++, Java, SQL, R/Shiny, Git, Docker, Linux', '编程与工具', 'Python、C++、Java、SQL、R/Shiny、Git、Docker、Linux'],
+    ['Hardware and verification', 'Verilog, SystemVerilog, FPGA, GTKWave', '硬件与验证', 'Verilog、SystemVerilog、FPGA、GTKWave'],
+    ['Languages', 'Chinese (native), English (fluent)', '语言', '中文母语，英语熟练'],
+    ['Outside work', 'Photography, swimming, chess', '个人兴趣', '摄影、游泳、国际象棋']
   ];
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byId = {};
+  GROUPS.forEach(g => g.rows.forEach(r => byId[r.id] = r));
+  const loc = r => LANG === 'zh' && r.zh ? Object.assign({}, r, r.zh) : r;
+  const linkLabel = k => LANG === 'zh' ? L[k][2] : L[k][0];
   const list = document.getElementById('list');
-  list.innerHTML = GROUPS.map(g => `<div class="grp"><h3>${esc(g.name)}<b>${g.rows.length}</b></h3>` +
-    g.rows.map(r => { byId[r.id] = r; return `<button class="row" data-ent="${r.id}"><time>${esc(r.when)}</time><span>${esc(r.title)}<i>${esc(r.note)}</i></span><em>${esc(r.where)}</em></button>`; }).join('') + '</div>').join('') +
-    `<div class="grp"><h3>Skills<b>${SKILLS.length}</b></h3>${SKILLS.map(([k, v]) => `<div class="skill"><b>${esc(k)}.</b> ${esc(v)}</div>`).join('')}</div>`;
+  function renderList() {
+    list.innerHTML = GROUPS.map(g => `<div class="grp"><h3>${esc(LANG === 'zh' ? g.zh : g.name)}<b>${g.rows.length}</b></h3>` +
+      g.rows.map(r0 => { const r = loc(r0); return `<button class="row" data-ent="${r.id}"><time>${esc(r.when)}</time><span>${esc(r.title)}<i>${esc(r.note)}</i></span><em>${esc(r.where)}</em></button>`; }).join('') + '</div>').join('') +
+      `<div class="grp"><h3>${LANG === 'zh' ? '技能' : 'Skills'}<b>${SKILLS.length}</b></h3>${SKILLS.map(([k, v, kz, vz]) => LANG === 'zh' ? `<div class="skill"><b>${esc(kz)}：</b>${esc(vz)}</div>` : `<div class="skill"><b>${esc(k)}.</b> ${esc(v)}</div>`).join('')}</div>`;
+  }
 
-  addEventListener('claude:export', e => e.detail.setRows('#list', GROUPS.flatMap(g => g.rows.map(r => ({
-    Group: g.name, When: r.when, Title: r.title, Role: r.sub, Details: r.items.join(' '), Links: (r.links || []).map(k => L[k][1]).join(' ')
-  })))));
+  addEventListener('claude:export', e => e.detail.setRows('#list', GROUPS.flatMap(g => g.rows.map(r0 => { const r = loc(r0); return {
+    Group: LANG === 'zh' ? g.zh : g.name, When: r.when, Title: r.title, Role: r.sub, Details: r.items.join(' '), Links: (r.links || []).map(k => L[k][1]).join(' ')
+  }; }))));
 
   // ---------- Drawer ----------
   const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim'), dbody = document.getElementById('dbody');
-  let opener = null;
+  let opener = null, openId = null;
   const inertBits = () => [document.getElementById('nav'), ...document.querySelectorAll('section')];
-  function openEnt(id, from) {
-    const r = byId[id]; if (!r) return;
+  function fillDrawer(id) {
+    const r = loc(byId[id]);
     document.getElementById('dcrumb').textContent = r.when;
     dbody.innerHTML = `<h3 id="dtitle">${esc(r.title)}</h3><p class="m">${esc(r.sub)}</p><ul>${r.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` +
-      (r.links ? `<div class="links">${r.links.map(k => `<a href="${esc(L[k][1])}" target="_blank" rel="noopener">${esc(L[k][0])} ↗</a>`).join('')}</div>` : '');
+      (r.links ? `<div class="links">${r.links.map(k => `<a href="${esc(L[k][1])}" target="_blank" rel="noopener">${esc(linkLabel(k))} ↗</a>`).join('')}</div>` : '');
+  }
+  function openEnt(id, from) {
+    if (!byId[id]) return;
+    openId = id; fillDrawer(id);
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); scrim.classList.add('open');
     inertBits().forEach(el => el.inert = true);
     opener = from || null;
@@ -438,9 +541,10 @@ footer a{color:var(--on)}
   }
   function closeEnt() {
     if (!drawer.classList.contains('open')) return;
+    openId = null;
     drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); scrim.classList.remove('open');
     inertBits().forEach(el => el.inert = false);
-    if (opener) opener.focus({ preventScroll: true });
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
   }
 
   // ---------- Toast and copy ----------
@@ -452,8 +556,28 @@ footer a{color:var(--on)}
       const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-99px;opacity:0'; document.body.append(t); t.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
     }
-    say(ok ? 'Copied · ' + text : text);
+    say(ok ? HF.t('Copied · ', '已复制 · ') + text : text);
   }
+
+  // ---------- Apply a language ----------
+  const langBtn = document.getElementById('lang');
+  function applyLang() {
+    root.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.innerHTML = LANG === 'zh' && ZH[k] != null ? ZH[k] : EN[k]; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { const k = el.dataset.i18nAria; el.setAttribute('aria-label', LANG === 'zh' && ZH_ARIA[k] ? ZH_ARIA[k] : EN_ARIA[k]); });
+    renderList();
+    if (openId) fillDrawer(openId);
+    langBtn.textContent = LANG === 'zh' ? 'EN' : '中文';
+    langBtn.lang = LANG === 'zh' ? 'en' : 'zh-CN';
+    langBtn.setAttribute('aria-label', LANG === 'zh' ? 'Switch to English' : '切换到中文');
+    dispatchEvent(new Event('hf-lang'));
+  }
+  langBtn.addEventListener('click', () => {
+    LANG = LANG === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('hf-lang', LANG); } catch (e) {}
+    applyLang();
+  });
+  applyLang();
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-ent],[data-copy],#dclose,#scrim,[data-go]');
@@ -505,6 +629,7 @@ if (R) {
 }
 
 function start() {
+  const T2 = (en, zh) => (window.HF ? HF.t(en, zh) : en);
   // ===================== shared helpers =====================
   const $ = id => document.getElementById(id);
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -892,7 +1017,8 @@ function start() {
       const t = U.uTau.value; let a = 0, b = 0, ab = 0;
       for (let k = 0; k < N; k++) { const A = aS[k] > t && aIn[k] > .5, B = ref[k] > .5; if (A) a++; if (B) b++; if (A && B) ab++; }
       const pct = x => (x / N * 100).toFixed(1) + '%';
-      readEl.innerHTML = `Mask <b>${pct(a)}</b> of image · reference <b>${pct(b)}</b> · Dice <b>${(a + b ? 2 * ab / (a + b) : 1).toFixed(2)}</b>`;
+      const dice = (a + b ? 2 * ab / (a + b) : 1).toFixed(2);
+      readEl.innerHTML = T2(`Mask <b>${pct(a)}</b> of image · reference <b>${pct(b)}</b> · Dice <b>${dice}</b>`, `掩膜占图像 <b>${pct(a)}</b> · 参考掩膜 <b>${pct(b)}</b> · Dice <b>${dice}</b>`);
       tauV.textContent = t.toFixed(2);
     }
     generate(0);
@@ -904,6 +1030,7 @@ function start() {
       generate(+b.dataset.cat); measure(); rebuildSoon = 1;
     }));
     measure();
+    addEventListener('hf-lang', measure);
     const st = { yaw: 0 };
     return addScene({
       key: 'vision', stage, scene, cam, ground: 'paper', size: 3.0,
@@ -996,16 +1123,18 @@ function start() {
       ag.t = 0; ag.dur = .7 + ag.from.distanceTo(ag.to) * .18; ag.wait = .5 + r() * .6;
     }
     const RATES = [.114, .705, .86];
-    let target = .705;
+    let target = .705, mode = 1;
     const countEl = $('a-count');
     function setMode(m) {
-      target = RATES[m];
+      target = RATES[m]; mode = m;
       stage.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.m === m)));
-      countEl.innerHTML = `<b>${Math.round(target * N).toLocaleString('en-US')}</b> of 4,000 tasks solved`;
+      const cnt = Math.round(target * N).toLocaleString('en-US');
+      countEl.innerHTML = T2(`<b>${cnt}</b> of 4,000 tasks solved`, `已解决 <b>${cnt}</b> / 4,000 道题`);
       if (REDUCE) U.uRate.value = target;
     }
     stage.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setMode(+b.dataset.m)));
     setMode(1);
+    addEventListener('hf-lang', () => setMode(mode));
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hit = new THREE.Vector3(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), inv = new THREE.Matrix4();
     return addScene({
       key: 'agents', stage, scene, cam, ground: 'cob', size: 3.6,
@@ -1145,12 +1274,19 @@ function start() {
       const p = marks.geometry.attributes.position, zF = Z0 + (LANES - 1) * DZ + .25, zB = Z0 - .15;
       [U.uA.value, U.uB.value, U.uC.value, U.uD.value].forEach((x, i) => { p.setXYZ(i * 2, x, 0, zB); p.setXYZ(i * 2 + 1, x, 0, zF); });
       p.needsUpdate = true;
-      const txt = `Train <b>${clock(a)}–${clock(b)}</b> · gap <b>${horizon} min</b> · validate <b>${clock(c)}–${clock(d)}</b>`;
+      const txt = T2(`Train <b>${clock(a)}–${clock(b)}</b> · gap <b>${horizon} min</b> · validate <b>${clock(c)}–${clock(d)}</b>`, `训练 <b>${clock(a)}–${clock(b)}</b> · 间隔 <b>${horizon} 分钟</b> · 验证 <b>${clock(c)}–${clock(d)}</b>`);
       if (txt !== shown) { shown = txt; readEl.innerHTML = txt; }
     }
     function setH(h) { horizon = h; stage.querySelectorAll('[data-h]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.h === h))); start = Math.min(start, maxStart()); applyWindow(start); }
     stage.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => setH(+b.dataset.h)));
     setH(15);
+    function setNote() {
+      const h = U.uHold.value;
+      noteEl.textContent = h < 0 ? T2('Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.', '悬停可移动窗口；点击一条曲线可把这只股票留出。示意数据，并非项目数据。')
+        : T2(`Stock ${h + 1} is held out; the model trains on the other 16. Click it again to put it back. Illustrative series, not project data.`, `第 ${h + 1} 只股票已留出，模型用其余 16 只训练。再次点击可放回。示意数据，并非项目数据。`);
+    }
+    setNote();
+    addEventListener('hf-lang', () => { shown = ''; applyWindow(start); setNote(); });
     const v3 = new THREE.Vector3();
     return addScene({
       key: 'forecasting', stage, scene, cam, ground: 'paper', size: 2.2,
@@ -1173,8 +1309,7 @@ function start() {
           let best = -1, bd = 1e9;
           for (let l = 0; l < LANES; l++) { v3.set(0, vals[l][195] * HH * .5, Z0 + l * DZ); grp.localToWorld(v3); v3.project(cam); const d = Math.abs((1 - v3.y) / 2 - P.y); if (d < bd) { bd = d; best = l; } }
           U.uHold.value = U.uHold.value === best ? -1 : best;
-          noteEl.textContent = U.uHold.value < 0 ? 'Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.'
-            : `Stock ${U.uHold.value + 1} is held out; the model trains on the other 16. Click it again to put it back. Illustrative series, not project data.`;
+          setNote();
         }
         U.uSize.value = 52 * R.getPixelRatio() * (this.h / 760);
         stage.style.cursor = P.inside ? 'pointer' : '';
@@ -1199,7 +1334,7 @@ function start() {
   // ======================================================================
   const TN = 7000;
   const tScene = new THREE.Scene(), tCam = new THREE.Camera();
-  const PAIRS = [[hero, vision, 0, 'image → 14 px patches'], [vision, agents, 1, 'screenshot → actions'], [agents, forecast, 2, 'tasks → time series']];
+  const PAIRS = [[hero, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']], [vision, agents, 1, ['screenshot → actions', '截图 → 动作']], [agents, forecast, 2, ['tasks → time series', '任务 → 时间序列']]];
   const capEl = document.createElement('p');
   capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 14px/1.3 var(--f);pointer-events:none;opacity:0;white-space:nowrap';
   capEl.setAttribute('aria-hidden', 'true'); document.body.append(capEl);
@@ -1302,7 +1437,7 @@ function start() {
       if (on) {
         tr.A.alpha = Math.min(tr.A.alpha, 1 - sstep(0, .22, u));
         tr.B.alpha = Math.min(tr.B.alpha, sstep(.8, 1, u));
-        const ca = sstep(.08, .2, u) * (1 - sstep(.8, .92, u)); if (ca > capA) { capA = ca; capText = tr.cap; }
+        const ca = sstep(.08, .2, u) * (1 - sstep(.8, .92, u)); if (ca > capA) { capA = ca; capText = T2(tr.cap[0], tr.cap[1]); }
       }
     }
     capEl.style.opacity = capA.toFixed(2); if (capText && capEl.textContent !== capText) capEl.textContent = capText;
