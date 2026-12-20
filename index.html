@@ -12,9 +12,9 @@
 <meta property="og:url" content="https://ansonfan.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@600..900&family=JetBrains+Mono:wght@400..700&family=Space+Grotesk:wght@400..700&display=swap">
 <style>
-:root{color-scheme:light dark;--cob:light-dark(#2236C8,#1B2899);--paper:light-dark(#FFFFFF,#0B0D22);--ink:light-dark(#0D1035,#ECEEFF);--mute:light-dark(#575C7E,#A2A8D2);--line:light-dark(rgba(13,16,53,.14),rgba(236,238,255,.16));--heat:#FF5B37;--on:#FFFFFF;--on-mute:rgba(255,255,255,.76);--on-line:rgba(255,255,255,.24);--f:"Archivo",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--nav:56px}
+:root{color-scheme:light dark;--cob:light-dark(#2236C8,#1B2899);--paper:light-dark(#FFFFFF,#0B0D22);--ink:light-dark(#0D1035,#ECEEFF);--mute:light-dark(#575C7E,#A2A8D2);--line:light-dark(rgba(13,16,53,.14),rgba(236,238,255,.16));--heat:#FF5B37;--on:#FFFFFF;--on-mute:rgba(255,255,255,.76);--on-line:rgba(255,255,255,.24);--f:"Space Grotesk",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,"PingFang SC","Noto Sans SC",monospace;--dot:"Doto","JetBrains Mono",ui-monospace,"PingFang SC","Noto Sans SC",monospace;--nav:56px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
@@ -407,6 +407,27 @@ footer a{color:var(--on)}
 #toast{position:fixed;left:50%;bottom:24px;z-index:40;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:15px;transition:opacity .25s,transform .25s;pointer-events:none}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<style>
+/* Type system: dot-matrix display to match the point graphics, mono for every control and readout, a technical sans for reading */
+h1,h2,nav .me,.nums b,.bar b,#dbody h3{font-family:var(--dot);font-weight:900;font-stretch:normal;letter-spacing:0}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08}
+#home h1{font-size:clamp(54px,7.6vw,112px);line-height:.95;letter-spacing:-.01em}
+nav .me{font-size:20px}
+.nums b{font-size:clamp(38px,4vw,54px)}
+.bar b{font-size:21px}
+#dbody h3{font-size:27px;line-height:1.15}
+nav .links a,#lang,.seg button,.read,.note,.meta,.hint,.facts span,.row time,.row em,.grp h3,.c-row span,footer,.btn,.af,#exif,.venue,.stages b,.steps b,.fig h3,.g8 h3,.g8 li,.g8 button,.c-row button,#dclose,#drawer .bar2,#dbody .m,#toast,.bar i span,.nums span,#dbody .links a,.skill b{font-family:var(--mono);font-stretch:normal}
+nav .links a{font-size:13.5px}#lang{font-size:13.5px}
+.seg button{font-size:13.5px}.read{font-size:14px}.meta,.note,.hint,.bar i span,.nums span{font-size:13px}
+.btn{font-size:14px}.af{font-size:13.5px}.stages b,.steps b{font-size:14px}.fig h3,.g8 h3{font-size:14px}
+.g8 li{font-size:13.5px}.row time,.row em,.c-row span{font-size:13px}.grp h3{font-size:13.5px}
+.lede{line-height:1.62}
+.nums b .pt,.pt{display:inline;margin:0;font:inherit;font-family:var(--mono);font-weight:800;color:inherit}
+:lang(zh) h2{font-family:var(--f);font-weight:700;letter-spacing:.01em}
+/* Autoplay: the active step shows its remaining time */
+.seg button{position:relative}
+.seg[data-auto=on] button[aria-pressed=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:rgba(255,255,255,.9);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
+</style>
 <div id="scrim"></div>
 <aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
   <div class="bar2"><button id="dclose" data-i18n="d.back">← Back</button><span id="dcrumb"></span></div>
@@ -457,7 +478,7 @@ footer a{color:var(--on)}
     'c.h': '联系我', 'c.lede': '关于职位、研究或这个页面上的任何内容，都欢迎联系。现居纽约。',
     'c.cv': '简历', 'c.web': '网站', 'c.copy': '复制', 'c.foot': '© 2026 Hancen Fan · 纽约', 'c.top': '回到顶部 ↑',
     'd.back': '← 返回',
-    'm.h': '把 1.5B 语言模型适配到临床文本',
+    'm.h': '把 1.5B 语言模型<br>适配到临床文本',
     'm.lede': '在上海计算技术研究所，我参与训练了一个约 15 亿参数的医疗语言模型，服务于癌症检测研究。模型从通用 decoder-only 检查点出发（RoPE、GQA、RMSNorm、SwiGLU），按现有 GPU 资源选定基座；训练数据来自某公立医院提供的非公开数据集，并按患者分组划分，保证同一患者不会同时出现在训练和评测中。',
     'm.s1': '<b>领域继续预训练</b><span>在整理后的临床文本上做下一词元预测，使用 BF16、梯度累积和梯度检查点；在医疗验证集上跟踪 loss 和 perplexity。</span>',
     'm.s2': '<b>LoRA 监督微调</b><span>冻结基座，在选定的注意力投影层加入低秩适配器，只监督回答部分，让模型按统一格式输出标签。</span>',
@@ -466,7 +487,7 @@ footer a{color:var(--on)}
     'm.meta': '软件工程实习生 · 上海计算技术研究所 · 2025 年 7 月至 9 月 · Python、PyTorch、Transformers、Datasets、Pandas、Accelerate、PEFT、TRL、scikit-learn',
     'm.b0': '基座', 'm.b1': '继续预训练', 'm.b2': 'LoRA', 'm.b3': 'GRPO',
     'm.note': '每个阶段改变哪些权重。层堆叠仅作示意，不按比例；可拖动旋转。', 'nogl.m': '交互模型图需要 WebGL。',
-    'p.h': '分清 GRPO 学到的能力和碰运气',
+    'p.h': '分清 GRPO 学到的能力<br>和碰运气',
     'p.lede': 'GRPO Pass@k 研究 GRPO 会让 Qwen3-0.6B 在 Countdown 任务上发生什么变化：用给定数字和加减乘除凑出目标数。pass@k 只要 k 次采样中有一次正确就算解出，所以 k 很大时，单靠运气也能解出不少题。项目把每个模型都和随机猜测、以及完全不看目标数的模板猜测的精确 pass@k 作对照。',
     'p.gh': '一组 GRPO 采样（8 条回答），由均匀随机猜测生成', 'p.draw': '重新抽 8 条', 'p.until': '一直抽到命中',
     'p.meta': '课程项目 · COMS 4705，2026 年秋季 · 745 道固定评测题 · GRPO 每个提示 8 条采样，训练 400 步 · <a href="https://github.com/X0X0X00/grpo-passk">代码 ↗</a>',
@@ -742,6 +763,43 @@ footer a{color:var(--on)}
     addEventListener('hf-lang', render);
   }
 
+  // ---------- Autoplay: each project's steps advance on their own while it is on screen ----------
+  {
+    const DUR = 5200, REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const players = [...document.querySelectorAll('.stage')].map(st => {
+      const seg = st.querySelector('.seg'); if (!seg) return null;
+      const pl = { st, seg, btns: [...seg.querySelectorAll('button')], vis: false, hold: 0, t: 0 };
+      new IntersectionObserver(es => { pl.vis = es[0].intersectionRatio > .4; }, { threshold: [0, .4, .8] }).observe(st);
+      st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pl.hold = Infinity; });
+      st.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pl.hold = performance.now() + 2500; });
+      st.addEventListener('focusin', () => { pl.hold = Infinity; });
+      st.addEventListener('focusout', () => { pl.hold = performance.now() + 2500; });
+      st.addEventListener('pointerdown', () => { pl.hold = Math.max(pl.hold, performance.now() + 12000); });
+      seg.addEventListener('click', e => { if (e.isTrusted) { pl.hold = performance.now() + 15000; pl.t = 0; } });
+      return pl;
+    }).filter(Boolean);
+    let last = performance.now();
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(100, now - last); last = now;
+      for (const pl of players) {
+        const on = !REDUCED && pl.vis && !document.hidden && now > pl.hold && !document.querySelector('#drawer.open');
+        if (on) {
+          pl.t += dt;
+          if (pl.t >= DUR) {
+            pl.t = 0;
+            const i = pl.btns.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+            pl.btns[(i + 1) % pl.btns.length].click();
+          }
+        }
+        const a = on ? 'on' : 'off';
+        if (pl.st.dataset.auto !== a) { pl.st.dataset.auto = a; pl.seg.dataset.auto = a; }
+        pl.seg.style.setProperty('--prog', (pl.t / DUR).toFixed(3));
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
   // ---------- Apply a language ----------
   const langBtn = document.getElementById('lang');
   function applyLang() {
@@ -753,6 +811,8 @@ footer a{color:var(--on)}
     langBtn.textContent = LANG === 'zh' ? 'EN' : '中文';
     langBtn.lang = LANG === 'zh' ? 'en' : 'zh-CN';
     langBtn.setAttribute('aria-label', LANG === 'zh' ? 'Switch to English' : '切换到中文');
+    // Doto draws the decimal point as a small cross; set it in the mono face so 1.5 never reads as 1,5
+    document.querySelectorAll('h1,h2,.nums b,.bar b').forEach(el => { if (/\d\.\d/.test(el.innerHTML) && !el.querySelector('.pt')) el.innerHTML = el.innerHTML.replace(/(\d)\.(\d)/g, '$1<span class="pt">.</span>$2'); });
     dispatchEvent(new Event('hf-lang'));
   }
   langBtn.addEventListener('click', () => {
@@ -795,7 +855,6 @@ footer a{color:var(--on)}
 </script>
 <script type="module">
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const root = document.documentElement;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -807,7 +866,7 @@ try {
   R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { root.dataset.nogl = ''; }
 if (R) {
-  try { await Promise.race([document.fonts.load('700 64px Archivo'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  try { await Promise.race([Promise.all([document.fonts.load('900 64px Doto'), document.fonts.load('600 64px "JetBrains Mono"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   try { start(); } catch (e) { console.error(e); root.dataset.nogl = ''; }
 }
 
@@ -850,8 +909,6 @@ function start() {
   R.outputColorSpace = THREE.SRGBColorSpace;
   R.toneMapping = THREE.ACESFilmicToneMapping;
   R.toneMappingExposure = 1.05;
-  const pmrem = new THREE.PMREMGenerator(R);
-  const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   // Full-stage quad in the ground colour: fades a scene into its own background
   const coverScene = new THREE.Scene(), coverCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -894,103 +951,106 @@ function start() {
   }
 
   // ======================================================================
-  // HERO — a lens with a 9-blade iris. Pointer distance sets the aperture.
+  // HERO — a holographic lens: a point-cloud barrel, wireframe iris blades,
+  // a scan line that sweeps the body. Pointer distance sets the aperture.
   // ======================================================================
   const hero = (() => {
     const stage = $('st-home');
-    const scene = new THREE.Scene(); scene.environment = envTex;
+    const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(26, 1, .1, 60);
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-4, 5, 6); scene.add(key);
     const rig = new THREE.Group(); scene.add(rig);
     const lens = new THREE.Group(); rig.add(lens);
     const BASE = { x: -0.2, y: 0.62 };
     lens.rotation.set(BASE.x, BASE.y, 0);
     lens.position.set(0.18, 0.05, 0);
+    const LINE = (op, col = 0xffffff) => new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op, depthWrite: false, toneMapped: false });
 
-    const mBody = new THREE.MeshStandardMaterial({ color: 0x17181e, metalness: .55, roughness: .38 });
-    const mRubber = new THREE.MeshStandardMaterial({ color: 0x0f1014, metalness: 0, roughness: .82 });
-    const mChrome = new THREE.MeshStandardMaterial({ color: 0xc8cbd6, metalness: 1, roughness: .2 });
-    const mInner = new THREE.MeshStandardMaterial({ color: 0x08090c, metalness: .2, roughness: .9, side: THREE.DoubleSide });
-    const mAccent = new THREE.MeshStandardMaterial({ color: 0xff5b37, metalness: .2, roughness: .45 });
-    const mBlade = new THREE.MeshStandardMaterial({ color: 0x0d0e13, metalness: .5, roughness: .36, side: THREE.DoubleSide, flatShading: true });
+    // Barrel profile (z, radius), front to back
+    const PROF = [[0.02, 1.0], [-0.3, 1.0], [-0.32, 1.045], [-0.82, 1.045], [-0.85, 1.0], [-0.9, .985], [-1.24, .985], [-1.56, .92]];
+    const rAt = z => { for (let i = 0; i + 1 < PROF.length; i++) { const [z0, r0] = PROF[i], [z1, r1] = PROF[i + 1]; if (z <= z0 && z >= z1) return r0 + (r1 - r0) * (z0 - z) / Math.max(1e-6, z0 - z1); } return PROF[PROF.length - 1][1]; };
+    const sp = [], sr = [], sk = [];
+    const rr = rng(71);
+    for (let z = 0.02; z >= -1.56; z -= 0.052) { const r = rAt(z), n = Math.round(r * 150); for (let i = 0; i < n; i++) { const a = (i + (Math.round(z * 100) & 1) * .5) / n * Math.PI * 2; sp.push(Math.cos(a) * r, Math.sin(a) * r, z); sr.push(rr()); sk.push(0); } }
+    for (let r = .8; r <= 1.0001; r += .04) { const n = Math.round(r * 170); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; sp.push(Math.cos(a) * r, Math.sin(a) * r, .02); sr.push(rr()); sk.push(1); } }
+    const shellGeo = new THREE.BufferGeometry();
+    shellGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+    shellGeo.setAttribute('aR', new THREE.Float32BufferAttribute(sr, 1)); shellGeo.setAttribute('aK', new THREE.Float32BufferAttribute(sk, 1));
+    const SU = { uT: { value: 0 }, uScan: { value: 0 }, uSize: { value: 30 }, uCol: { value: new THREE.Color(0xffffff) }, uHeat: { value: new THREE.Color() }, uA: { value: 1 } };
+    const shell = new THREE.Points(shellGeo, new THREE.ShaderMaterial({
+      uniforms: SU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aR,aK; uniform float uT,uScan,uSize; uniform vec3 uCol,uHeat; varying vec3 vC; varying float vA;
+        void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv;
+          float s = exp(-pow((position.z - uScan)/.05, 2.)) * (1. - aK);
+          float tw = .5 + .5*sin(uT*2. + aR*30.);
+          vC = mix(uCol, uHeat, s); vA = .28 + .22*tw + .5*aK + .7*s;
+          gl_PointSize = uSize*(1. + 1.2*s)*(.8 + .4*aR)/-mv.z; }`,
+      fragmentShader: `uniform float uA; varying vec3 vC; varying float vA;
+        void main(){ vec2 q = gl_PointCoord-.5; float d = dot(q,q); if (d>.25) discard; gl_FragColor = vec4(vC, min(1., vA)*uA*(1.-smoothstep(.15,.25,d)));
+        #include <colorspace_fragment>
+        }`
+    }));
+    shell.frustumCulled = false; lens.add(shell);
 
-    const tube = (r0, r1, z0, z1, mat, seg = 180) => {
-      const g = new THREE.CylinderGeometry(r1, r0, Math.max(1e-3, z0 - z1), seg, 1, true); g.rotateX(Math.PI / 2);
-      const m = new THREE.Mesh(g, mat); m.position.z = (z0 + z1) / 2; lens.add(m); return m;
-    };
+    // Crisp outlines at each step of the profile
+    const ring = (r, z, op, col) => { const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 160 }, (_, i) => new THREE.Vector3(Math.cos(i / 160 * 6.2832) * r, Math.sin(i / 160 * 6.2832) * r, z))); const l = new THREE.LineLoop(g, LINE(op, col)); lens.add(l); return l; };
+    [[1.0, .02, .7], [.8, .02, .7], [1.045, -.32, .45], [1.045, -.82, .45], [.985, -.9, .45], [.985, -1.24, .45], [.92, -1.56, .35]].forEach(([r, z, op]) => ring(r, z, op));
+    const accentRing = ring(1.0, -.86, 1, 0xff5b37);
+    // Focus-scale ticks on the front face
+    const tk = [];
+    for (let i = 0; i < 120; i++) { const a = i / 120 * 6.2832, l = i % 10 === 0 ? .075 : i % 5 === 0 ? .05 : .03; tk.push(Math.cos(a) * 1.0, Math.sin(a) * 1.0, .021, Math.cos(a) * (1.0 - l), Math.sin(a) * (1.0 - l), .021); }
+    lens.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tk, 3)), LINE(.6)));
 
-    // Front ring with an engraved inscription (RingGeometry UVs are planar, so a square canvas maps straight on)
+    // Engraving, as glowing type on the front face (RingGeometry UVs are planar)
     const inscription = canvasTex(2048, 2048, (g, w) => {
-      g.fillStyle = '#17181e'; g.fillRect(0, 0, w, w);
       g.translate(w / 2, w / 2);
-      const text = 'HANCEN FAN  ·  AI APPLICATIONS  ·  VISION  ·  AGENTS  ·  FORECASTING  ·  50 mm  1:1.4  ·  NEW YORK  ·  ';
-      g.font = '600 74px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const rad = 0.9 * 1024; let a = -Math.PI * 0.62;
+      const text = 'HANCEN FAN · AI APPLICATIONS · CLINICAL LM · AGENTS · PASS@K · VISION · FORECASTING · 50mm 1:1.4 · ';
+      g.font = '600 58px "JetBrains Mono", ui-monospace, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const rad = 0.885 * 1024; let a = -Math.PI;
       for (const ch of text) {
-        const cw = g.measureText(ch).width * 1.06;
+        const cw = g.measureText(ch).width * 1.02;
         a += cw / 2 / rad;
-        g.save(); g.rotate(a); g.translate(0, -rad); g.fillStyle = ch === '·' ? '#ff5b37' : '#e9ebf2'; g.fillText(ch, 0, 0); g.restore();
+        g.save(); g.rotate(a); g.translate(0, -rad); g.fillStyle = ch === '·' ? '#ff5b37' : 'rgba(255,255,255,.92)'; g.fillText(ch, 0, 0); g.restore();
         a += cw / 2 / rad;
       }
     });
-    const front = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.0, 160, 1), new THREE.MeshStandardMaterial({ map: inscription, metalness: .35, roughness: .5 }));
-    front.position.z = 0.02; lens.add(front);
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.03, 12, 160), mBody); lip.position.z = 0.02; lens.add(lip);
-    const lipIn = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.012, 8, 160), mChrome); lipIn.position.z = 0.02; lens.add(lipIn);
-    tube(0.8, 0.8, 0.02, -0.62, mInner);                              // inner wall
+    const front = new THREE.Mesh(new THREE.RingGeometry(0.8, 1.0, 160, 1), new THREE.MeshBasicMaterial({ map: inscription, transparent: true, depthWrite: false, toneMapped: false }));
+    front.position.z = 0.025; lens.add(front);
 
-    // Barrel sections, front to back
-    const scaleTex = canvasTex(2048, 256, (g, w, h) => {
-      g.fillStyle = '#17181e'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#e9ebf2'; g.font = '600 60px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      const marks = ['∞', '10', '5', '3', '2', '1.5', '1', '0.7', '0.5 m'];
-      marks.forEach((m, i) => { const x = w * (0.08 + i * 0.105); g.fillText(m, x, h * 0.58); g.fillRect(x - 2, 14, 4, 44); });
-      for (let i = 0; i < 60; i++) { const x = w * (0.08 + i * 0.014); g.fillRect(x - 1, 14, 2, 22); }
-    });
-    scaleTex.wrapS = THREE.RepeatWrapping; scaleTex.repeat.x = 1; scaleTex.offset.x = 0.38;
-    tube(1.0, 1.0, 0.0, -0.3, new THREE.MeshStandardMaterial({ map: scaleTex, metalness: .45, roughness: .45 }));
-
-    const focusGeo = new THREE.CylinderGeometry(1.045, 1.045, 0.5, 240, 1, true);
-    { const p = focusGeo.attributes.position; for (let i = 0; i < p.count; i++) { const seg = i % 241, k = seg % 2 ? 1.0 : 0.985; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } focusGeo.computeVertexNormals(); }
-    focusGeo.rotateX(Math.PI / 2);
-    const focus = new THREE.Mesh(focusGeo, mRubber); focus.position.z = -0.57; lens.add(focus);
-    const step1 = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.045, 160), mBody); step1.position.z = -0.32; lens.add(step1);
-    tube(1.0, 1.0, -0.82, -0.88, mAccent);
-
-    // Aperture ring: f-numbers, the current one in the accent colour
+    // Aperture ring: f-numbers floating on the barrel, the current one in the accent colour
     const STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
     const SHUT = ['1/1000 s', '1/500 s', '1/250 s', '1/125 s', '1/60 s', '1/30 s', '1/15 s', '1/8 s'];
     let shownStop = -1;
     const apTex = canvasTex(2048, 256, () => {});
-    apTex.wrapS = THREE.RepeatWrapping; apTex.repeat.x = 1; apTex.offset.x = 0.38;
+    apTex.wrapS = THREE.RepeatWrapping; apTex.offset.x = 0.38;
     function drawStops(cur) {
       const c = apTex.userData.canvas, g = c.getContext('2d'), w = c.width, h = c.height;
-      g.fillStyle = '#121318'; g.fillRect(0, 0, w, h);
-      g.font = '650 64px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.clearRect(0, 0, w, h);
+      g.font = '600 62px "JetBrains Mono", ui-monospace, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
       STOPS.slice().reverse().forEach((s, j) => {
         const i = STOPS.length - 1 - j, x = w * (0.1 + j * 0.105);
-        g.fillStyle = i === cur ? '#ff5b37' : '#c9ccd6'; g.fillText(String(s), x, h * 0.5);
+        g.fillStyle = i === cur ? '#ff5b37' : 'rgba(255,255,255,.8)'; g.fillText(String(s), x, h * 0.5);
+        g.fillRect(x - 2, h * .82, 4, i === cur ? 30 : 16);
       });
       apTex.needsUpdate = true;
     }
     drawStops(2);
-    tube(0.985, 0.985, -0.9, -1.24, new THREE.MeshStandardMaterial({ map: apTex, metalness: .4, roughness: .5 }));
-    tube(0.92, 0.985, -1.24, -1.56, mBody);
-    const mount = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.035, 10, 120), mChrome); mount.position.z = -1.58; lens.add(mount);
-    const back = new THREE.Mesh(new THREE.CircleGeometry(0.92, 64), mBody); back.rotation.y = Math.PI; back.position.z = -1.58; lens.add(back);
+    { const g = new THREE.CylinderGeometry(.99, .99, .3, 180, 1, true); g.rotateX(Math.PI / 2);
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: apTex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+      m.position.z = -1.07; lens.add(m); }
 
-    // Iris: 9 blades. Each blade is the circular segment of the opening beyond a chord at distance r,
-    // tilted along its chord so neighbours overlap like shingles.
+    // Iris: 9 translucent blades with wireframe edges; the opening is outlined in the accent colour
     const NB = 9, RB = 0.8, M = 28, ZB = -0.2;
-    const blades = [];
+    const bladeMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .06, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+    const blades = [], bladeEdges = [];
     for (let i = 0; i < NB; i++) {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((M + 2) * 3), 3));
       const idx = []; for (let j = 1; j <= M; j++) idx.push(0, j, j + 1); g.setIndex(idx);
-      const m = new THREE.Mesh(g, mBlade); lens.add(m); blades.push(m);
+      const m = new THREE.Mesh(g, bladeMat); lens.add(m); blades.push(m);
+      const eg = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array((M + 1) * 3), 3));
+      const e = new THREE.LineLoop(eg, LINE(.32)); lens.add(e); bladeEdges.push(e);
     }
-    const edge = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(NB * 3), 3)),
-      new THREE.LineBasicMaterial({ color: 0x9aa0b8, transparent: true, opacity: .55, toneMapped: false }));
+    const edge = new THREE.LineLoop(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(NB * 3), 3)), LINE(1, 0xff5b37));
     lens.add(edge);
     let irisR = -1;
     function setIris(r) {
@@ -998,69 +1058,66 @@ function start() {
       const twist = (1 - r / RB) * 0.55, al = Math.acos(clamp(r / RB, 0, 1));
       for (let i = 0; i < NB; i++) {
         const ph = i / NB * Math.PI * 2 + twist, c = Math.cos(ph), s = Math.sin(ph);
-        const p = blades[i].geometry.attributes.position;
-        const put = (j, x, y) => p.setXYZ(j, x * c - y * s, x * s + y * c, ZB + 0.045 * (y / RB) + 0.001 * i);
-        put(0, r, 0);
-        for (let j = 0; j <= M; j++) { const a = -al + 2 * al * j / M; put(j + 1, RB * Math.cos(a), RB * Math.sin(a)); }
-        p.needsUpdate = true; blades[i].geometry.computeVertexNormals(); blades[i].geometry.computeBoundingSphere();
-        // polygon vertex between this edge and the next
+        const p = blades[i].geometry.attributes.position, pe = bladeEdges[i].geometry.attributes.position;
+        const z = y => ZB + 0.045 * (y / RB) + 0.001 * i;
+        p.setXYZ(0, r * c, r * s, z(0));
+        for (let j = 0; j <= M; j++) {
+          const a = -al + 2 * al * j / M, x = RB * Math.cos(a), y = RB * Math.sin(a);
+          p.setXYZ(j + 1, x * c - y * s, x * s + y * c, z(y)); pe.setXYZ(j, x * c - y * s, x * s + y * c, z(y) + .002);
+        }
+        p.needsUpdate = pe.needsUpdate = true; blades[i].geometry.computeBoundingSphere(); bladeEdges[i].geometry.computeBoundingSphere();
         const ph2 = ph + Math.PI * 2 / NB, k = r / (1 + Math.cos(Math.PI * 2 / NB));
         edge.geometry.attributes.position.setXYZ(i, k * (c + Math.cos(ph2)), k * (s + Math.sin(ph2)), ZB + 0.05);
       }
-      edge.geometry.attributes.position.needsUpdate = true;
+      edge.geometry.attributes.position.needsUpdate = true; edge.geometry.computeBoundingSphere();
     }
 
     // Sensor behind the iris: an RGGB photosite grid, lit through the opening
-    const sp = [], sc = [], sr = [];
-    const bayer = [new THREE.Color('#ff6a5a'), new THREE.Color('#7dff9a'), new THREE.Color('#7dff9a'), new THREE.Color('#6a8dff')];
+    const sP = [], sC = [], sR = [];
+    const bayer = [new THREE.Color('#ff8a7a'), new THREE.Color('#9dffb4'), new THREE.Color('#9dffb4'), new THREE.Color('#8fb0ff')];
     for (let y = -0.78; y <= 0.78; y += 0.034) for (let x = -0.78; x <= 0.78; x += 0.034) {
       if (x * x + y * y > 0.6) continue;
       const ix = Math.round(x / 0.034) & 1, iy = Math.round(y / 0.034) & 1, col = bayer[iy * 2 + ix];
-      sp.push(x, y, -0.5); sc.push(col.r, col.g, col.b); sr.push(Math.random());
+      sP.push(x, y, -0.5); sC.push(col.r, col.g, col.b); sR.push(Math.random());
     }
     const sensorGeo = new THREE.BufferGeometry();
-    sensorGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
-    sensorGeo.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
-    sensorGeo.setAttribute('aR', new THREE.Float32BufferAttribute(sr, 1));
+    sensorGeo.setAttribute('position', new THREE.Float32BufferAttribute(sP, 3));
+    sensorGeo.setAttribute('color', new THREE.Float32BufferAttribute(sC, 3));
+    sensorGeo.setAttribute('aR', new THREE.Float32BufferAttribute(sR, 1));
     const sensorU = { uLight: { value: .5 }, uTime: { value: 0 }, uSize: { value: 4 } };
-    const sensor = new THREE.Points(sensorGeo, new THREE.ShaderMaterial({
-      uniforms: sensorU, vertexColors: true,
+    lens.add(new THREE.Points(sensorGeo, new THREE.ShaderMaterial({
+      uniforms: sensorU, vertexColors: true, transparent: true, depthWrite: false,
       vertexShader: `attribute float aR; uniform float uLight,uTime,uSize; varying vec3 vC; varying float vA;
         void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); gl_Position = projectionMatrix*mv;
           float flick = .65 + .35*sin(uTime*1.7 + aR*40.);
-          vA = (.18 + .82*uLight*flick); vC = color; gl_PointSize = uSize*(.7+.3*uLight); }`,
+          vA = .15 + .85*uLight*flick; vC = color; gl_PointSize = uSize*(.7+.3*uLight); }`,
       fragmentShader: `varying vec3 vC; varying float vA;
-        void main(){ vec2 q = gl_PointCoord-.5; if (max(abs(q.x),abs(q.y))>.42) discard; gl_FragColor = vec4(vC*vA, 1.);
+        void main(){ vec2 q = gl_PointCoord-.5; if (max(abs(q.x),abs(q.y))>.42) discard; gl_FragColor = vec4(vC, vA);
         #include <colorspace_fragment>
         }`
-    }));
-    lens.add(sensor);
+    })));
 
-    // Coated front element: additive, so only its reflections and coating tint show
-    const capA = Math.asin(0.8 / 1.25);
-    const domeGeo = new THREE.SphereGeometry(1.25, 64, 24, 0, Math.PI * 2, 0, capA); domeGeo.rotateX(Math.PI / 2);
-    const dome = new THREE.Mesh(domeGeo, new THREE.MeshPhysicalMaterial({
-      color: 0x000000, metalness: 0, roughness: .03, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.6,
-      iridescenceThicknessRange: [180, 620], envMapIntensity: 1.6, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    dome.position.z = -1.25 * Math.cos(capA); lens.add(dome);
-
-    // Soft shadow under the lens
-    const shadowTex = canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(0,0,0,.9)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
-    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.1), new THREE.MeshBasicMaterial({ map: shadowTex, color: 0x0a1466, transparent: true, opacity: .55, depthWrite: false, toneMapped: false }));
-    shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.1, -1.32, -0.3); rig.add(shadow);
+    // HUD: a dashed focusing ring that turns with the aperture, and a dotted floor ellipse
+    const dash = [];
+    for (let i = 0; i < 72; i++) { const a0 = i / 72 * 6.2832, a1 = a0 + .045; dash.push(Math.cos(a0) * 1.24, Math.sin(a0) * 1.24, .02, Math.cos(a1) * 1.24, Math.sin(a1) * 1.24, .02); }
+    const hud = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(dash, 3)), LINE(.4));
+    lens.add(hud);
+    const fl = [];
+    for (let i = 0; i < 220; i++) { const a = i / 220 * 6.2832; fl.push(Math.cos(a) * 1.7, -1.34, Math.sin(a) * .55 - .3); }
+    const floorGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(fl, 3));
+    rig.add(new THREE.Points(floorGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: .35, depthWrite: false, toneMapped: false })));
 
     // Focus points (DOM buttons) sit on a ring around the lens
     const afs = [...stage.querySelectorAll('.af')];
     const afAng = [2.55, 1.2, 0.1, -0.8, -2.35];
     const tmp = new THREE.Vector3();
-    let afHot = -1;
+    let afHot = -1, afAuto = -1, afT = 0;
     afs.forEach((b, i) => {
       b.addEventListener('pointerenter', () => afHot = i); b.addEventListener('pointerleave', () => { if (afHot === i) afHot = -1; });
       b.addEventListener('focus', () => afHot = i); b.addEventListener('blur', () => { if (afHot === i) afHot = -1; });
     });
 
-    const st = { f: 2.8, ry: 0, vy: 0, aimX: 0, aimY: 0 };
+    const st = { f: 2.8, ry: 0, vy: 0, aimX: 0, aimY: 0, scan: 0 };
     const fEl = $('fstop'), sEl = $('shut');
     setIris(0.765 * 1.4 / 2.8);
     return addScene({
@@ -1070,44 +1127,49 @@ function start() {
         const P = this.ptr;
         tmp.set(0, 0, 0); lens.localToWorld(tmp); tmp.project(cam);
         const lx = (tmp.x + 1) / 2, ly = (1 - tmp.y) / 2;
+        // autoplay: with no pointer on the stage, the lens focuses on each project in turn
+        if (!P.inside && afHot < 0 && !REDUCE) { afT += dt; if (afT > 2.6) { afT = 0; afAuto = (afAuto + 1) % afs.length; } }
+        else { afT = 0; afAuto = -1; }
+        const hot = afHot >= 0 ? afHot : afAuto;
         let fT;
-        if (afHot >= 0) fT = 8;
+        if (hot >= 0) fT = [2, 4, 5.6, 8, 11][hot];
         else if (P.inside && !P.down) { const d = Math.hypot((P.x - lx) * cam.aspect, P.y - ly); fT = Math.exp(lerp(Math.log(1.4), Math.log(16), sstep(0.1, 0.62, d))); }
-        else fT = REDUCE ? 2.8 : 2.8 * Math.pow(2, Math.sin(T * 0.5) * 0.9);
-        st.f = Math.exp(lerp(Math.log(st.f), Math.log(fT), ease(dt, 6)));
+        else fT = 2.8;
+        st.f = Math.exp(lerp(Math.log(st.f), Math.log(fT), ease(dt, 5)));
         setIris(0.765 * 1.4 / st.f);
         sensorU.uLight.value = clamp(1.4 / st.f * 1.15, 0.08, 1); sensorU.uTime.value = T; sensorU.uSize.value = 3.6 * R.getPixelRatio() * (this.h / 700);
         let si = 0; for (let i = 0; i < STOPS.length; i++) if (Math.abs(Math.log(STOPS[i] / st.f)) < Math.abs(Math.log(STOPS[si] / st.f))) si = i;
         if (si !== shownStop) { shownStop = si; drawStops(si); fEl.textContent = 'ƒ/' + STOPS[si]; sEl.textContent = SHUT[si]; }
+        // the scan line sweeps the barrel front to back
+        st.scan = REDUCE ? 9 : (st.scan + dt * .55) % 2.1;
+        SU.uScan.value = .1 - st.scan; SU.uT.value = T; SU.uSize.value = 26 * R.getPixelRatio() * (this.h / 760);
         if (P.down) { st.vy = .012 * P.dx / Math.max(dt, .008); st.ry += .012 * P.dx; }
         else { st.vy += (14 * -st.ry - 5 * st.vy) * dt; st.ry += st.vy * dt; }
         let ax = 0, ay = 0;
-        if (afHot >= 0) { ax = -Math.sin(afAng[afHot]) * 0.28; ay = Math.cos(afAng[afHot]) * 0.36; }
+        if (hot >= 0) { ax = -Math.sin(afAng[hot]) * 0.26; ay = Math.cos(afAng[hot]) * 0.34; }
         else if (P.inside && !P.down) { ax = P.ny * 0.14; ay = P.nx * 0.2; }
-        st.aimX = lerp(st.aimX, ax, ease(dt, 5)); st.aimY = lerp(st.aimY, ay, ease(dt, 5));
+        st.aimX = lerp(st.aimX, ax, ease(dt, 3.5)); st.aimY = lerp(st.aimY, ay, ease(dt, 3.5));
         lens.rotation.set(BASE.x + st.aimX, BASE.y + st.aimY + st.ry, 0);
         lens.position.y = 0.05 + (REDUCE ? 0 : Math.sin(T * 0.8) * 0.03);
-        focus.rotation.z = -st.f * 0.02;
+        hud.rotation.z = -Math.log(st.f) * .6 + (REDUCE ? 0 : T * .05);
         lens.updateMatrixWorld(true);
         afs.forEach((b, i) => {
           tmp.set(Math.cos(afAng[i]) * 1.5, Math.sin(afAng[i]) * 1.5, 0.05); lens.localToWorld(tmp); tmp.project(cam);
           const hw = b.offsetWidth / 2 + 4, hh = b.offsetHeight / 2 + 4;
           b.style.transform = `translate(${clamp((tmp.x + 1) / 2 * this.w, hw, this.w - hw).toFixed(1)}px,${clamp((1 - tmp.y) / 2 * this.h, hh, this.h - hh).toFixed(1)}px)`;
-          b.classList.toggle('on', i === afHot);
+          b.classList.toggle('on', i === hot);
         });
         stage.style.cursor = P.inside ? 'grab' : '';
       },
+      colors() { SU.uHeat.value.copy(PAL.heat); },
       sample(n) {
         lens.updateWorldMatrix(true, true);
-        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(7);
-        const col = new THREE.Color();
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(7), cnt = sp.length / 3;
         for (let i = 0; i < n; i++) {
-          const u = rnd(), a = rnd() * Math.PI * 2;
-          if (u < .4) { const rr = lerp(0.8, 1.0, rnd()); v.set(Math.cos(a) * rr, Math.sin(a) * rr, 0.02); col.copy(rnd() < .3 ? PAL.white : PAL.body); }
-          else if (u < .68) { v.set(Math.cos(a) * 1.02, Math.sin(a) * 1.02, -rnd() * 1.56); col.copy(rnd() < .15 ? PAL.heat : PAL.body); }
-          else if (u < .9) { const rr = lerp(Math.max(irisR, .1), .8, Math.sqrt(rnd())); v.set(Math.cos(a) * rr, Math.sin(a) * rr, ZB); col.copy(PAL.body); }
-          else { const rr = Math.max(irisR, .1) * Math.sqrt(rnd()); v.set(Math.cos(a) * rr, Math.sin(a) * rr, -0.5); col.copy(bayer[i & 3]); }
-          lens.localToWorld(v); p.set([v.x, v.y, v.z], i * 3); c.set([col.r, col.g, col.b], i * 3);
+          if (rnd() < .85) { const k = rnd() * cnt | 0; v.set(sp[k * 3], sp[k * 3 + 1], sp[k * 3 + 2]); }
+          else { const a = rnd() * 6.2832, r2 = lerp(Math.max(irisR, .1), .8, Math.sqrt(rnd())); v.set(Math.cos(a) * r2, Math.sin(a) * r2, ZB); }
+          lens.localToWorld(v); p.set([v.x, v.y, v.z], i * 3);
+          const col = rnd() < .12 ? PAL.heat : PAL.white; c.set([col.r, col.g, col.b], i * 3);
         }
         return { p, c };
       }
@@ -1222,6 +1284,7 @@ function start() {
       tick(dt, T) {
         const P = this.ptr;
         if (P.down) { st.yaw += .006 * P.dx; if (P.dy) setTau(U.uTau.value - P.dy * .004); }
+        if (stage.dataset.auto === 'on' && !P.inside) { st.sw = (st.sw || 0) + dt; const t = Math.round((.5 + .26 * Math.sin(st.sw * 1.25)) * 100) / 100; if (t !== U.uTau.value) setTau(t); }
         const sway = REDUCE ? 0 : Math.sin(T * .25) * .22;
         grp.rotation.y = lerp(grp.rotation.y, sway + st.yaw + (P.inside && !P.down ? P.nx * .12 : 0), ease(dt, 4));
         const y = U.uTau.value * HGT; plane.position.y = y; frame.position.y = y;
@@ -1634,7 +1697,6 @@ function start() {
       fit(r) { fitPersp(cam, r, r.width < r.height * .8 ? 2.2 : 2.45, new THREE.Vector3(.95, .95, 1.45), new THREE.Vector3(0, .05, 0)); },
       tick(dt, T) {
         const P = this.ptr;
-        if (!picked && !REDUCE) { autoT += dt; if (autoT > 5) { autoT = 0; setStage((cur + 1) % 4); } }
         for (let i = 0; i < 3; i++) w[i] = lerp(w[i], TARGET[cur][i], ease(dt, 4));
         U.uT.value = TU.uT.value = REDUCE ? 0 : T; U.uCPT.value = w[0]; U.uLoRA.value = w[1]; U.uGRPO.value = w[2];
         placeAdapters(w[1]); adMat.opacity = Math.min(1, w[1] * 1.3); ad.visible = w[1] > .01;
@@ -1700,13 +1762,13 @@ function start() {
       for (let r = 0; r <= 3; r++) { const z = -1.275 + r * .85; a.push(new THREE.Vector3(-2.5, 0, z), new THREE.Vector3(2.5, 0, z)); } return a; })()),
       new THREE.LineBasicMaterial({ transparent: true, opacity: .35, toneMapped: false }));
     grp.add(grid);
-    let nn = 4, hover = -1;
+    let nn = 4, hover = -1, autoH = 0;
     const h = new Array(15).fill(0), cols = [new THREE.Color(), new THREE.Color(), new THREE.Color()], cHi = new THREE.Color(), cT = new THREE.Color();
     const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3();
     // text labels as sprites
     const labels = [];
     function sprite(text, px, color, bold) {
-      const c = document.createElement('canvas'), g = c.getContext('2d'), f = `${bold ? 700 : 500} ${px}px Archivo, "PingFang SC", "Noto Sans SC", system-ui, sans-serif`;
+      const c = document.createElement('canvas'), g = c.getContext('2d'), f = bold && !/\d\.\d/.test(text) ? `900 ${px * 1.1}px Doto, "PingFang SC", "Noto Sans SC", monospace` : `${bold ? 700 : 500} ${px}px "JetBrains Mono", "PingFang SC", monospace`;
       g.font = f; const w = Math.ceil(g.measureText(text).width) + 8; c.width = w; c.height = Math.ceil(px * 1.4);
       g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 4, c.height / 2);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
@@ -1747,6 +1809,7 @@ function start() {
         if (!built) { setN(4); built = true; }
         let hv = -1;
         if (P.inside) { ndc.set(P.nx, -P.ny); ray.setFromCamera(ndc, cam); const hit = ray.intersectObject(bars); if (hit.length) hv = hit[0].instanceId; }
+        else if (stage.dataset.auto === 'on') { autoH += dt; hv = Math.floor(autoH / 1.0) % 5; } else autoH = 0;
         if (hv !== hover) { hover = hv; read(); }
         for (let b = 0; b < 15; b++) {
           const r = b / 5 | 0, i = b % 5;
@@ -1791,7 +1854,7 @@ function start() {
     [passk, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']],
     [vision, forecast, 2, ['heatmap → time series', '热图 → 时间序列']]];
   const capEl = document.createElement('p');
-  capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 14px/1.3 var(--f);pointer-events:none;opacity:0;white-space:nowrap';
+  capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 13px/1.3 var(--mono);pointer-events:none;opacity:0;white-space:nowrap';
   capEl.setAttribute('aria-hidden', 'true'); document.body.append(capEl);
   const trans = PAIRS.map(([A, B, mode, cap]) => {
     const geo = new THREE.BufferGeometry();
