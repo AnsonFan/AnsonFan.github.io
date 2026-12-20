@@ -1928,16 +1928,50 @@ function start() {
   // ======================================================================
   // TRANSITIONS — particles lift off one scene's object and land on the next.
   // Every pair moves a different way: light through a focal point, cursor paths,
-  // falling into pass@k columns, snapping to 14 px patches, flowing along time lanes.
+  // falling into pass@k columns, snapping to 14 px patches, flowing along time lanes,
+  // and finally being typed out, row by row, into the index list.
   // ======================================================================
   const TN = 7000;
+  // The index has no 3D scene: its target is the list itself. Points are sampled on the rows' text and rules
+  // in the list's own box, in clip space, so an identity camera maps them straight onto the page.
+  const listEl = $('list');
+  const indexT = {
+    stage: listEl, size: 2.6, alpha: 1,
+    cam: { projectionMatrix: new THREE.Matrix4(), matrixWorldInverse: new THREE.Matrix4() },
+    get rect() { return listEl.getBoundingClientRect(); },
+    sample(n) {
+      const L = listEl.getBoundingClientRect(), secTop = listEl.closest('section').getBoundingClientRect().top;
+      const lim = Math.max(L.height * .2, Math.min(L.height, innerHeight * 1.05 - (L.top - secTop)));
+      const text = [], rules = [], rg = document.createRange();
+      for (const row of listEl.querySelectorAll('.row')) {
+        const rr = row.getBoundingClientRect(); if (rr.top - L.top > lim) break;
+        rules.push([rr.left - L.left, rr.top - L.top, rr.width]);
+        for (const el of row.children) {
+          rg.selectNodeContents(el);
+          for (const b of rg.getClientRects()) if (b.width > 2 && b.top - L.top < lim) text.push([b.left - L.left, b.top - L.top, b.width, b.height]);
+        }
+      }
+      const tot = text.reduce((a, t) => a + t[2], 0) || 1, cum = []; let acc = 0; for (const t of text) cum.push(acc += t[2] / tot);
+      const p = new Float32Array(n * 3), c = new Float32Array(n * 3), rnd = rng(23);
+      for (let q = 0; q < n; q++) {
+        let x, y, col = PAL.ink;
+        if (rnd() < .2 && rules.length) { const r = rules[rnd() * rules.length | 0]; x = r[0] + rnd() * r[2]; y = r[1]; col = PAL.mute; }
+        else if (text.length) { const u = rnd(); let i = 0; while (i < cum.length - 1 && cum[i] < u) i++; const t = text[i]; x = t[0] + rnd() * t[2]; y = t[1] + t[3] * (.3 + .4 * rnd()); }
+        else { x = rnd() * L.width; y = rnd() * Math.min(L.height, lim); }
+        p.set([x / Math.max(1, L.width) * 2 - 1, 1 - y / Math.max(1, L.height) * 2, 0], q * 3);
+        c.set([col.r, col.g, col.b], q * 3);
+      }
+      return { p, c };
+    }
+  };
   const tScene = new THREE.Scene(), tCam = new THREE.Camera();
   const PAIRS = [
     [hero, clinical, 3, ['light → focal point → layers', '光线 → 焦点 → 网络层']],
     [clinical, agents, 1, ['answers → actions', '回答 → 动作']],
     [agents, passk, 4, ['tasks → pass@k columns', '任务 → pass@k 柱']],
     [passk, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']],
-    [vision, forecast, 2, ['heatmap → time series', '热图 → 时间序列']]];
+    [vision, forecast, 2, ['heatmap → time series', '热图 → 时间序列']],
+    [forecast, indexT, 5, ['curves → typed rows', '曲线 → 逐行键入']]];
   const capEl = document.createElement('p');
   capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 13px/1.3 var(--mono);pointer-events:none;opacity:0;white-space:nowrap';
   capEl.setAttribute('aria-hidden', 'true'); document.body.append(capEl);
@@ -1958,10 +1992,19 @@ function start() {
         float sm(float k){ return k*k*k*(k*(k*6.-15.)+10.); }
         void main(){
           vec2 a = toPx(position,uVPA,uRA), b = toPx(aB,uVPB,uRB);
-          float k = uMode > 2.5 && uMode < 3.5 ? clamp((uU - aK.z*.3)/.7, 0., 1.) : clamp((uU - aK.x*.4)/.6, 0., 1.);
+          float k = uMode > 2.5 && uMode < 3.5 ? clamp((uU - aK.z*.3)/.7, 0., 1.) : uMode > 4.5 ? clamp((uU - aK.z*.15)/.85, 0., 1.) : clamp((uU - aK.x*.4)/.6, 0., 1.);
           float e = sm(k), arc = sin(3.14159*k);
           vec2 p = mix(a,b,e); float sq = 0.;
-          if (uMode < .5) {
+          if (uMode > 4.5) {
+            // typewriter: everything gathers into a caret at the list's left edge, on its target row,
+            // then is typed out to the right, left to right along each row, as short dashes
+            vec2 caret = vec2(uRB.x - 10., b.y);
+            float k1 = clamp(k/.42, 0., 1.), along = clamp((b.x - uRB.x)/max(uRB.z, 1.), 0., 1.);
+            float k2 = clamp((k - .46 - along*.36)/.14, 0., 1.);
+            vec2 g = mix(a, caret, sm(k1)); g.x += (aK.y - .5)*14.*k1*(1. - k2);
+            p = mix(g, b, sm(k2));
+            sq = 2.*smoothstep(.0,.35,k1);
+          } else if (uMode < .5) {
             float g = 14., on = smoothstep(.2,.65,arc);
             vec2 q = (floor(p/g)+.5)*g; p = mix(p,q,on); sq = on;
           } else if (uMode < 1.5) {
@@ -1996,14 +2039,15 @@ function start() {
             p.y = mix(p.y, yl, on); p.x += on*(aK.w-.5)*60.;
           }
           gl_Position = vec4(p.x/uView.x*2.-1., 1.-p.y/uView.y*2., 0., 1.);
-          float size = mix(uSA,uSB,e)*(1.+.5*arc); size = mix(size, uMode > 3.5 ? 7. : 11., sq);
+          float size = mix(uSA,uSB,e)*(1.+.5*arc); size = uMode > 4.5 ? mix(size, 9., min(sq, 1.)) : mix(size, uMode > 3.5 ? 7. : 11., sq);
           if (uMode > 2.5 && uMode < 3.5) size *= 1. + .6*exp(-pow((k - .5)*5., 2.));
           gl_PointSize = size*uPx;
           vC = mix(mix(aCA,aCB,e), uHeat, .7*arc);
           vA = smoothstep(0.,.03,uU)*(1.-smoothstep(.97,1.,uU)); vSq = sq;
         }`,
       fragmentShader: `varying vec3 vC; varying float vA,vSq;
-        void main(){ vec2 q = gl_PointCoord-.5; float rnd = 1.-smoothstep(.19,.25,dot(q,q)); float a = mix(rnd, 1., vSq);
+        void main(){ vec2 q = gl_PointCoord-.5; float rnd = 1.-smoothstep(.19,.25,dot(q,q));
+          float a = vSq > 1.5 ? step(abs(q.y), .14)*step(abs(q.x), .46) : mix(rnd, 1., min(vSq, 1.));
           if (a*vA < .02) discard; gl_FragColor = vec4(vC, a*vA);
           #include <colorspace_fragment>
         }`
@@ -2011,6 +2055,8 @@ function start() {
     pts.frustumCulled = false; pts.visible = false; tScene.add(pts);
     return { A, B, U, pts, geo, t: 0, on: false, cap, secA: A.stage.closest('section'), secB: B.stage.closest('section') };
   });
+  { let tm = 0; const again = () => { clearTimeout(tm); tm = setTimeout(() => built && rebuildTransitions(), 300); };
+    addEventListener('hf-lang', again); addEventListener('resize', again); document.fonts.ready.then(again); }
   function rebuildTransitions() {
     for (const tr of trans) {
       const a = tr.A.sample(TN), b = tr.B.sample(TN), g = tr.geo, r = rng(41), kk = g.attributes.aK.array;
