@@ -1927,14 +1927,15 @@ function start() {
 
   // ======================================================================
   // TRANSITIONS — particles lift off one scene's object and land on the next.
-  // Each pair has its own idea: image → patches, screen → cursor paths, tasks → time lanes.
+  // Every pair moves a different way: light through a focal point, cursor paths,
+  // falling into pass@k columns, snapping to 14 px patches, flowing along time lanes.
   // ======================================================================
   const TN = 7000;
   const tScene = new THREE.Scene(), tCam = new THREE.Camera();
   const PAIRS = [
-    [hero, clinical, 0, ['text → tokens', '文本 → 词元']],
+    [hero, clinical, 3, ['light → focal point → layers', '光线 → 焦点 → 网络层']],
     [clinical, agents, 1, ['answers → actions', '回答 → 动作']],
-    [agents, passk, 2, ['tasks → pass@k', '任务 → pass@k']],
+    [agents, passk, 4, ['tasks → pass@k columns', '任务 → pass@k 柱']],
     [passk, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']],
     [vision, forecast, 2, ['heatmap → time series', '热图 → 时间序列']]];
   const capEl = document.createElement('p');
@@ -1967,13 +1968,31 @@ function start() {
             float k1 = clamp(k*2.,0.,1.), k2 = clamp(k*2.-1.,0.,1.);
             p = mix(mix(a,c,sm(k1)), b, sm(k2));
             p += (aK.zw-.5)*8.*arc;
+          } else if (uMode > 3.5) {
+            // pass@k columns: particles drop into eight columns whose heights rise like 1-(1-p)^k, then lift off to B
+            float c = floor(aK.z*8.), h = 1. - pow(.72, c + 1.);
+            float colW = uView.x*.5/8., cx = uView.x*.25 + (c + .5)*colW + (aK.y - .5)*colW*.62;
+            float base = uView.y*.8, cy = base - aK.w*h*uView.y*.5;
+            vec2 m = vec2(cx, cy);
+            float k1 = clamp(k/.46, 0., 1.), k2 = clamp((k - .58)/.42, 0., 1.);
+            vec2 down = vec2(mix(a.x, m.x, sm(k1)), mix(a.y, m.y, k1*k1));
+            p = k < .58 ? down : mix(m, b, sm(k2));
+            sq = smoothstep(.3,.46,k)*(1. - smoothstep(.58,.7,k));
+          } else if (uMode > 2.5) {
+            // focus: every particle passes through one focal point between the scenes, like light through the lens
+            vec2 F = mix(uRA.xy + uRA.zw*.5, uRB.xy + uRB.zw*.5, .5);
+            float k1 = clamp(k*2., 0., 1.), k2 = clamp(k*2. - 1., 0., 1.);
+            vec2 pre = mix(a, F, k1*k1), post = mix(F, b, 1. - (1. - k2)*(1. - k2));
+            p = k < .5 ? pre : post;
+            p += (aK.zw - .5)*10.*(1. - arc);
           } else {
             float lane = uView.y/18., on = smoothstep(.15,.6,arc);
             float yl = (floor(p.y/lane)+.5)*lane + sin(p.x*.02 + uTime*2.4 + floor(p.y/lane))*lane*.3;
             p.y = mix(p.y, yl, on); p.x += on*(aK.w-.5)*60.;
           }
           gl_Position = vec4(p.x/uView.x*2.-1., 1.-p.y/uView.y*2., 0., 1.);
-          float size = mix(uSA,uSB,e)*(1.+.5*arc); size = mix(size, 11., sq);
+          float size = mix(uSA,uSB,e)*(1.+.5*arc); size = mix(size, uMode > 3.5 ? 7. : 11., sq);
+          if (uMode > 2.5 && uMode < 3.5) size *= 1. + 1.2*exp(-pow((k - .5)*9., 2.));
           gl_PointSize = size*uPx;
           vC = mix(mix(aCA,aCB,e), uHeat, .7*arc);
           vA = smoothstep(0.,.03,uU)*(1.-smoothstep(.97,1.,uU)); vSq = sq;
