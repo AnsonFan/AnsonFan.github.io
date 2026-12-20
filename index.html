@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://ansonfan.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hancen Fan">
-<meta property="og:description" content="AI applications: industrial vision, computer-use agents and financial time series.">
+<meta property="og:description" content="AI applications: clinical language models, computer-use agents, RL evaluation, industrial vision and financial time series.">
 <meta property="og:url" content="https://ansonfan.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-.cob{background:var(--cob);color:var(--on);--mute:var(--on-mute);--line:var(--on-line)}
+.cob{background:var(--cob);color:var(--on);--ink:var(--on);--mute:var(--on-mute);--line:var(--on-line)}
 :focus-visible{outline:2px solid var(--heat);outline-offset:3px;border-radius:4px}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 .scr{position:relative}.copy,.over{position:relative;z-index:2}
@@ -47,14 +47,17 @@ nav .me{flex:none}
 #lang{flex:none;min-height:36px;min-width:44px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:none;font-size:14px;font-weight:600}
 #lang:hover{border-color:var(--heat);color:var(--heat)}
 :lang(zh) h1,:lang(zh) h2,:lang(zh) h3{letter-spacing:0}:lang(zh) .lede{line-height:1.7}:lang(zh) .row{grid-template-columns:12em minmax(0,1fr) auto}
+@media(max-width:1180px){nav .links a.sec{display:none}}
 @media(max-width:700px){nav .links a.opt{display:none}nav{gap:8px}}
 @media(max-width:600px){nav .links a.sec{display:none}nav .links a.opt[data-sec=index]{display:block}}
 </style>
 <nav id="nav" data-on="cob" aria-label="Sections">
   <a class="me" href="#home">Hancen Fan</a>
   <div class="links">
-    <a href="#vision" data-sec="vision" data-i18n="nav.vision" class="sec">Vision</a>
+    <a href="#clinical" data-sec="clinical" data-i18n="nav.clinical" class="sec">Clinical LM</a>
     <a href="#agents" data-sec="agents" data-i18n="nav.agents" class="sec">Agents</a>
+    <a href="#passk" data-sec="passk" data-i18n="nav.passk" class="sec">Pass@k</a>
+    <a href="#vision" data-sec="vision" data-i18n="nav.vision" class="sec">Vision</a>
     <a href="#forecasting" data-sec="forecasting" data-i18n="nav.forecasting" class="sec">Forecasting</a>
     <a href="#index" data-sec="index" data-i18n="nav.index" class="opt">Index</a>
     <a href="#contact" data-sec="contact" data-i18n="nav.contact" class="opt">Contact</a>
@@ -102,7 +105,7 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line)}
 .btn.hot{background:var(--heat);border-color:var(--heat);color:#fff}
-.af{width:132px;height:84px;margin:-42px 0 0 -66px;left:0;top:0;border:0;background:none;color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:600;font-stretch:108%;will-change:transform}
+.af{width:118px;height:72px;margin:-36px 0 0 -59px;left:0;top:0;border:0;background:none;color:var(--on);display:grid;place-items:center;font-size:15px;font-weight:600;font-stretch:108%;will-change:transform}
 .af::before{content:"";position:absolute;inset:0;border:2px solid currentColor;opacity:.7;transition:inset .25s,opacity .25s;clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 30%,0 30%,0 70%,2px 70%,2px calc(100% - 2px),22% calc(100% - 2px),22% 100%,0 100%,0 0,100% 0,100% 30%,calc(100% - 2px) 30%,calc(100% - 2px) 2px,78% 2px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 70%,100% 70%,100% 100%)}
 .af:hover,.af:focus-visible,.af.on{color:var(--heat)}
 .af:hover::before,.af:focus-visible::before,.af.on::before{inset:8px 12px;opacity:1}
@@ -114,23 +117,61 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 <section class="scr split cob" id="home" data-ground="cob">
   <div class="copy">
     <h1>Hancen Fan</h1>
-    <p class="lede" data-i18n="home.lede">I put models to work on real tasks, from spotting defects in factory images to operating interfaces and forecasting markets, and I run the experiments that show when they hold up.</p>
+    <p class="lede" data-i18n="home.lede">I put models to work on real tasks, from adapting a language model to clinical text and training agents that operate interfaces to spotting defects in factory images and forecasting markets, and I run the experiments that show when they hold up.</p>
     <ul class="facts">
       <li data-i18n="home.f1"><b>Columbia University</b><span>M.S. in Artificial Intelligence, in progress</span></li>
       <li data-i18n="home.f2"><b>University of Wisconsin–Madison</b><span>B.S. in Computer Science</span></li>
-      <li data-i18n="home.f3"><b>CaptchaArena</b><span>Co-author, computer-use agent dataset</span></li>
+      <li data-i18n="home.f3"><b>CaptchaArena</b><span>Co-author, ICLR 2027</span></li>
     </ul>
-    <div class="cta"><a class="btn hot" href="#vision" data-i18n="home.cta">See the work</a><a class="btn" href="resume.pdf" data-i18n="home.cv">Resume (PDF) ↗</a></div>
+    <div class="cta"><a class="btn hot" href="#clinical" data-i18n="home.cta">See the work</a><a class="btn" href="resume.pdf" data-i18n="home.cv">Resume (PDF) ↗</a></div>
   </div>
   <div class="stage" id="st-home" aria-label="A camera lens. Its aperture opens as the pointer moves toward it." data-i18n-aria="home.stage">
     <div class="view"></div>
-    <button class="over af needgl" data-go="vision" aria-label="Go to Vision" data-i18n-aria="af.vision"><span data-i18n="nav.vision">Vision</span></button>
+    <button class="over af needgl" data-go="clinical" aria-label="Go to Clinical LM" data-i18n-aria="af.clinical"><span data-i18n="nav.clinical">Clinical LM</span></button>
     <button class="over af needgl" data-go="agents" aria-label="Go to Agents" data-i18n-aria="af.agents"><span data-i18n="nav.agents">Agents</span></button>
+    <button class="over af needgl" data-go="passk" aria-label="Go to Pass@k" data-i18n-aria="af.passk"><span data-i18n="nav.passk">Pass@k</span></button>
+    <button class="over af needgl" data-go="vision" aria-label="Go to Vision" data-i18n-aria="af.vision"><span data-i18n="nav.vision">Vision</span></button>
     <button class="over af needgl" data-go="forecasting" aria-label="Go to Forecasting" data-i18n-aria="af.forecasting"><span data-i18n="nav.forecasting">Forecasting</span></button>
     <p class="over needgl" id="exif"><b id="fstop">ƒ/2.8</b> · <span id="shut">1/250 s</span> · ISO 100<span class="hint" data-i18n="home.hint">Move toward the lens to open the aperture. Pick a focus point to jump.</span></p>
     <p class="over nogl" data-i18n="nogl.home">The interactive lens needs WebGL, which this browser has turned off.</p>
   </div>
 </section>
+
+<style>
+.stages{list-style:none;padding:0;display:grid;border-top:1px solid var(--line)}
+.stages li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.stages b{font-weight:650}.stages span{color:var(--mute)}
+#c-desc{max-width:52ch;min-height:3em}
+@media(max-width:520px){.stages li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="scr split" id="clinical" data-ground="paper">
+  <div class="copy">
+    <h2 data-i18n="m.h">Adapting a 1.5B language model to clinical text</h2>
+    <p class="lede" data-i18n="m.lede">At the Shanghai Institute of Computing Technology I helped train a medical language model of about 1.5 billion parameters for cancer-detection research. It starts from a general decoder-only checkpoint (RoPE, GQA, RMSNorm, SwiGLU) chosen to fit the available GPUs, and learns from a non-public dataset provided by a public hospital, split by patient so no patient appears in both training and evaluation.</p>
+    <ol class="stages">
+      <li data-i18n="m.s1"><b>Continued pretraining</b><span>Next-token prediction on cleaned clinical text, with BF16, gradient accumulation and checkpointing; loss and perplexity tracked on a medical validation set.</span></li>
+      <li data-i18n="m.s2"><b>LoRA fine-tuning</b><span>Frozen base, low-rank adapters on selected attention projections, loss on the answer only, so the model gives the label in a fixed format.</span></li>
+      <li data-i18n="m.s3"><b>GRPO</b><span>Several answers per input, rewarded separately for a correct label and a valid format, each reinforced by how it ranks in its group.</span></li>
+      <li data-i18n="m.s4"><b>Evaluation</b><span>All four stages on the same held-out set: precision, recall and F1, unparseable outputs counted separately, false positives and negatives reviewed.</span></li>
+    </ol>
+    <p class="meta" data-i18n="m.meta">Software engineering intern · Shanghai Institute of Computing Technology · Jul – Sep 2025 · Python, PyTorch, Transformers, Datasets, Pandas, Accelerate, PEFT, TRL, scikit-learn</p>
+  </div>
+  <div class="stage" id="st-clinical" aria-label="A stack of model layers that shows which weights change at each training stage." data-i18n-aria="m.stage">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="seg" role="group" aria-label="Training stage" data-i18n-aria="m.seg">
+        <button id="st-0" data-st="0" aria-pressed="true" data-i18n="m.b0">Base</button>
+        <button id="st-1" data-st="1" aria-pressed="false" data-i18n="m.b1">Pretrain</button>
+        <button id="st-2" data-st="2" aria-pressed="false" data-i18n="m.b2">LoRA</button>
+        <button id="st-3" data-st="3" aria-pressed="false" data-i18n="m.b3">GRPO</button>
+      </div>
+      <p class="read" id="c-desc">General decoder-only checkpoint of about 1.5B parameters.</p>
+      <p class="note" data-i18n="m.note">Which weights change at each stage. Illustrative layer stack, not to scale; drag to turn it.</p>
+    </div>
+    <p class="over nogl" data-i18n="nogl.m">The interactive model view needs WebGL.</p>
+  </div>
+</section>
+
 
 <style>
 .figs{display:grid;gap:16px}
@@ -144,7 +185,88 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
 #vision .ctl{flex-direction:column;align-items:flex-start;gap:6px}
 #vision .ctl .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 </style>
-<section class="scr split" id="vision" data-ground="paper">
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.nums b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
+.nums div:first-child b{color:var(--heat)}
+.venue{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--heat);color:#fff;font-size:14px;font-weight:650}
+.nums span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+#a-count{font-size:17px}
+</style>
+<section class="scr split flip cob" id="agents" data-ground="cob">
+  <div class="copy">
+    <p class="venue" data-i18n="a.venue">Accepted at ICLR 2027</p>
+    <h2 data-i18n="a.h">Training agents to get through interactive CAPTCHAs</h2>
+    <p class="lede" data-i18n="a.lede">CaptchaArena is a large, fine-grained dataset for training computer-use agents: 50,000 interactive tasks across 20 categories and 5 interaction types, with reasoning annotations on 46,000 screenshot-and-action trajectories. As a co-author I worked on benchmark data and annotation analysis, including pixel- and mask-level grounding, and on per-category analysis of pass@k, submission behaviour and failure modes.</p>
+    <div class="nums">
+      <div><b>70.5</b><span data-i18n="a.n1">macro pass@1, unified 9B policy after SFT</span></div>
+      <div><b>86.0</b><span data-i18n="a.n2">pass@5, same policy</span></div>
+      <div><b>11.4</b><span data-i18n="a.n3">pass@1, untrained backbone</span></div>
+    </div>
+    <p class="meta" data-i18n="a.meta">Team results on the fixed 4,000-task test set. Reinforcement learning raises pass@1 from 70.5 to 71.7. <a href="https://openreview.net/forum?id=vuvblinoH8">OpenReview ↗</a> · <a href="https://arxiv.org/abs/2609.31957">arXiv ↗</a></p>
+  </div>
+  <div class="stage" id="st-agents" aria-label="A field of 4,000 dots, one per test task. Solved tasks rise and turn orange." data-i18n-aria="a.stage">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="seg" role="group" aria-label="Model and metric" data-i18n-aria="a.mode">
+        <button id="m-base" data-m="0" aria-pressed="false" data-i18n="a.m0">Backbone pass@1</button>
+        <button id="m-p1" data-m="1" aria-pressed="true">9B pass@1</button>
+        <button id="m-p5" data-m="2" aria-pressed="false">9B pass@5</button>
+      </div>
+      <p class="read" id="a-count"><b>2,820</b> of 4,000 tasks solved</p>
+      <p class="note" data-i18n="a.note">Each dot is one test task in 20 category rows. Shares follow the reported macro scores; which dot is solved is illustrative.</p>
+    </div>
+    <p class="over nogl" data-i18n="nogl.a">The interactive task field needs WebGL.</p>
+  </div>
+</section>
+
+<style>
+.g8{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.g8 h3{font-size:15px;font-weight:650}
+.g8 ol{list-style:none;padding:0;margin:0;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+.g8 li{display:grid;grid-template-columns:minmax(0,1fr) 5.6em 1em 4.6em;gap:8px;align-items:center;font-size:14px}
+.g8 li code{font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g8 li span{text-align:right;color:var(--mute)}
+.g8 li.hit,.g8 li.hit span{color:var(--heat);font-weight:650}
+.g8 .adv{height:10px;position:relative;background:var(--line);border-radius:2px}
+.g8 .adv i{position:absolute;top:0;bottom:0;background:var(--heat)}
+.g8 .adv i.neg{background:var(--mute)}
+.g8 .adv::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)}
+.g8 .btns{display:flex;flex-wrap:wrap;gap:10px}
+.g8 button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:15px}
+.g8 button.hot{background:var(--heat);border-color:var(--heat);color:#fff}
+#g8-msg{font-size:15px}
+</style>
+<section class="scr split" id="passk" data-ground="paper">
+  <div class="copy">
+    <h2 data-i18n="p.h">Separating what GRPO teaches from lucky guessing</h2>
+    <p class="lede" data-i18n="p.lede">GRPO Pass@k asks what GRPO changes in Qwen3-0.6B on Countdown, where the model combines given numbers with + − × ÷ to hit a target. Pass@k counts a problem as solved if any of k samples is right, so at large k luck alone solves many problems. The project measures every model against the exact pass@k of a random guesser and of guessers that never look at the target.</p>
+    <div class="g8">
+      <h3 data-i18n="p.gh">One GRPO group of 8 answers, drawn by the uniform guesser</h3>
+      <p class="note" id="g8-prob">Numbers 2, 9, 30, 44, target 37.</p>
+      <ol id="g8-list"></ol>
+      <p id="g8-msg"></p>
+      <div class="btns"><button class="hot" id="g8-draw" data-i18n="p.draw">Draw 8 again</button><button id="g8-until" data-i18n="p.until">Draw until one hits</button></div>
+    </div>
+    <p class="meta" data-i18n="p.meta">Course project · COMS 4705, Fall 2026 · 745 fixed evaluation problems · GRPO with 8 rollouts per prompt for 400 steps · <a href="https://github.com/X0X0X00/grpo-passk">Code ↗</a></p>
+  </div>
+  <div class="stage" id="st-passk" aria-label="3D bars of the exact pass@k reached by three guessers that never look at the target." data-i18n-aria="p.stage">
+    <div class="view"></div>
+    <div class="over ctl needgl">
+      <div class="seg" role="group" aria-label="Problem size" data-i18n-aria="p.seg">
+        <button id="nn-3" data-nn="3" aria-pressed="false" data-i18n="p.n3">3 numbers</button>
+        <button id="nn-4" data-nn="4" aria-pressed="true" data-i18n="p.n4">4 numbers</button>
+      </div>
+      <p class="read" id="p-read">Hover a bar to read it.</p>
+      <p class="note" data-i18n="p.note">Exact pass@k of three target-blind guessers on the 745-problem evaluation set, from the project repository.</p>
+    </div>
+    <p class="over nogl" data-i18n="nogl.p">The interactive pass@k view needs WebGL.</p>
+  </div>
+</section>
+
+
+<section class="scr split flip cob" id="vision" data-ground="cob">
   <div class="copy">
     <h2 data-i18n="v.h">Measuring defects, not just finding them</h2>
     <p class="lede" data-i18n="v.lede">Dinomaly Heatmap Refinement asks whether an industrial anomaly detector can also say how large a defect is. Using frozen Dinomaly-B heatmaps and DINOv2 features on three MVTec AD categories (wood, tile and metal nut), the team compared threshold segmentation, area regression and CNN mask refinement.</p>
@@ -178,39 +300,6 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
       <p class="note" data-i18n="v.note">Drag up or down on the surface to move the threshold. Sample surface generated in the browser, not MVTec AD data.</p>
     </div>
     <p class="over nogl" data-i18n="nogl.v">The interactive heatmap needs WebGL.</p>
-  </div>
-</section>
-
-<style>
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px}
-.nums b{display:block;font-size:clamp(34px,3.6vw,48px);line-height:1;font-weight:800;font-stretch:112%;font-variant-numeric:tabular-nums}
-.nums div:first-child b{color:var(--heat)}
-.nums span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
-#a-count{font-size:17px}
-</style>
-<section class="scr split flip cob" id="agents" data-ground="cob">
-  <div class="copy">
-    <h2 data-i18n="a.h">Training agents to get through interactive CAPTCHAs</h2>
-    <p class="lede" data-i18n="a.lede">CaptchaArena is a large, fine-grained dataset for training computer-use agents: 50,000 interactive tasks across 20 categories and 5 interaction types, with reasoning annotations on 46,000 screenshot-and-action trajectories. As a co-author I worked on benchmark data and annotation analysis, including pixel- and mask-level grounding, and on per-category analysis of pass@k, submission behaviour and failure modes.</p>
-    <div class="nums">
-      <div><b>70.5</b><span data-i18n="a.n1">macro pass@1, unified 9B policy</span></div>
-      <div><b>86.0</b><span data-i18n="a.n2">pass@5, same policy</span></div>
-      <div><b>11.4</b><span data-i18n="a.n3">pass@1, untrained backbone</span></div>
-    </div>
-    <p class="meta" data-i18n="a.meta">Team results on the fixed 4,000-task test set. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage. <a href="https://arxiv.org/abs/2609.31957">Read the preprint ↗</a></p>
-  </div>
-  <div class="stage" id="st-agents" aria-label="A field of 4,000 dots, one per test task. Solved tasks rise and turn orange." data-i18n-aria="a.stage">
-    <div class="view"></div>
-    <div class="over ctl needgl">
-      <div class="seg" role="group" aria-label="Model and metric" data-i18n-aria="a.mode">
-        <button id="m-base" data-m="0" aria-pressed="false" data-i18n="a.m0">Backbone pass@1</button>
-        <button id="m-p1" data-m="1" aria-pressed="true">9B pass@1</button>
-        <button id="m-p5" data-m="2" aria-pressed="false">9B pass@5</button>
-      </div>
-      <p class="read" id="a-count"><b>2,820</b> of 4,000 tasks solved</p>
-      <p class="note" data-i18n="a.note">Each dot is one test task in 20 category rows. Shares follow the reported macro scores; which dot is solved is illustrative.</p>
-    </div>
-    <p class="over nogl" data-i18n="nogl.a">The interactive task field needs WebGL.</p>
   </div>
 </section>
 
@@ -335,11 +424,11 @@ footer a{color:var(--on)}
   window.HF = { get lang() { return LANG; }, t: (en, zh) => LANG === 'zh' ? zh : en };
 
   const ZH = {
-    'nav.vision': '视觉', 'nav.agents': '智能体', 'nav.forecasting': '预测', 'nav.index': '履历', 'nav.contact': '联系', 'nav.resume': '简历 ↗',
-    'home.lede': '我关注如何把模型用到实际任务上，从工业图像里的缺陷检测，到操作网页界面，再到预测市场波动；也通过实验判断它们在什么条件下真正有效。',
+    'nav.clinical': '医疗模型', 'nav.passk': 'Pass@k', 'nav.vision': '视觉', 'nav.agents': '智能体', 'nav.forecasting': '预测', 'nav.index': '履历', 'nav.contact': '联系', 'nav.resume': '简历 ↗',
+    'home.lede': '我关注如何把模型用到实际任务上：把语言模型适配到临床文本、训练能操作界面的智能体、检测工业图像中的缺陷、预测市场波动；也通过实验判断它们在什么条件下真正有效。',
     'home.f1': '<b>哥伦比亚大学</b><span>人工智能理学硕士，在读</span>',
     'home.f2': '<b>威斯康星大学麦迪逊分校</b><span>计算机科学理学学士</span>',
-    'home.f3': '<b>CaptchaArena</b><span>计算机操作智能体数据集，共同作者</span>',
+    'home.f3': '<b>CaptchaArena</b><span>共同作者，ICLR 2027</span>',
     'home.cta': '查看项目', 'home.cv': '简历（PDF）↗',
     'home.hint': '靠近镜头，光圈会打开；点选对焦框可跳到对应项目。',
     'nogl.home': '交互镜头需要 WebGL，当前浏览器已将其关闭。',
@@ -353,8 +442,8 @@ footer a{color:var(--on)}
     'nogl.v': '交互热图需要 WebGL。',
     'a.h': '训练智能体<br>通过交互式验证码',
     'a.lede': 'CaptchaArena 是一个用于训练计算机操作智能体的大规模细粒度数据集：50,000 道交互任务，覆盖 20 类任务和 5 种交互方式，其中 46,000 条截图与动作轨迹带有推理标注。作为共同作者，我参与了基准数据与标注分析（包括像素级和掩膜级定位），并按类别分析 pass@k、提交行为与失败模式。',
-    'a.n1': '统一 9B 策略的 macro pass@1', 'a.n2': '同一策略的 pass@5', 'a.n3': '未训练骨干模型的 pass@1',
-    'a.meta': '以上为团队在固定的 4,000 道题测试集上的结果。arXiv 预印本另报告了强化学习阶段的 71.7 pass@1。<a href="https://arxiv.org/abs/2609.31957">阅读预印本 ↗</a>',
+    'a.n1': '统一 9B 策略监督微调后的 macro pass@1', 'a.venue': 'ICLR 2027 录用', 'a.n2': '同一策略的 pass@5', 'a.n3': '未训练骨干模型的 pass@1',
+    'a.meta': '以上为团队在固定的 4,000 道题测试集上的结果。强化学习把 pass@1 从 70.5 提升到 71.7。<a href="https://openreview.net/forum?id=vuvblinoH8">OpenReview ↗</a> · <a href="https://arxiv.org/abs/2609.31957">arXiv ↗</a>',
     'a.m0': '骨干 pass@1',
     'a.note': '每个点代表一道测试题，20 行对应 20 个任务类别。解决比例按报告的 macro 分数设定；具体哪个点被解决仅作示意。',
     'nogl.a': '交互任务图需要 WebGL。',
@@ -367,9 +456,26 @@ footer a{color:var(--on)}
     'i.h': '研究、项目、经历与教育', 'i.lede': '全部内容在一个列表里。点开一行查看详情和链接。',
     'c.h': '联系我', 'c.lede': '关于职位、研究或这个页面上的任何内容，都欢迎联系。现居纽约。',
     'c.cv': '简历', 'c.web': '网站', 'c.copy': '复制', 'c.foot': '© 2026 Hancen Fan · 纽约', 'c.top': '回到顶部 ↑',
-    'd.back': '← 返回'
+    'd.back': '← 返回',
+    'm.h': '把 1.5B 语言模型适配到临床文本',
+    'm.lede': '在上海计算技术研究所，我参与训练了一个约 15 亿参数的医疗语言模型，服务于癌症检测研究。模型从通用 decoder-only 检查点出发（RoPE、GQA、RMSNorm、SwiGLU），按现有 GPU 资源选定基座；训练数据来自某公立医院提供的非公开数据集，并按患者分组划分，保证同一患者不会同时出现在训练和评测中。',
+    'm.s1': '<b>领域继续预训练</b><span>在整理后的临床文本上做下一词元预测，使用 BF16、梯度累积和梯度检查点；在医疗验证集上跟踪 loss 和 perplexity。</span>',
+    'm.s2': '<b>LoRA 监督微调</b><span>冻结基座，在选定的注意力投影层加入低秩适配器，只监督回答部分，让模型按统一格式输出标签。</span>',
+    'm.s3': '<b>GRPO 强化学习</b><span>对同一输入生成多条回答，分别计算标签正确性和格式合规性奖励，再按组内相对表现更新模型。</span>',
+    'm.s4': '<b>分阶段对照评测</b><span>四个阶段在同一留出集上比较：精确率、召回率和 F1，单独记录无法解析的输出，并复核假阳性与假阴性。</span>',
+    'm.meta': '软件工程实习生 · 上海计算技术研究所 · 2025 年 7 月至 9 月 · Python、PyTorch、Transformers、Datasets、Pandas、Accelerate、PEFT、TRL、scikit-learn',
+    'm.b0': '基座', 'm.b1': '继续预训练', 'm.b2': 'LoRA', 'm.b3': 'GRPO',
+    'm.note': '每个阶段改变哪些权重。层堆叠仅作示意，不按比例；可拖动旋转。', 'nogl.m': '交互模型图需要 WebGL。',
+    'p.h': '分清 GRPO 学到的能力和碰运气',
+    'p.lede': 'GRPO Pass@k 研究 GRPO 会让 Qwen3-0.6B 在 Countdown 任务上发生什么变化：用给定数字和加减乘除凑出目标数。pass@k 只要 k 次采样中有一次正确就算解出，所以 k 很大时，单靠运气也能解出不少题。项目把每个模型都和随机猜测、以及完全不看目标数的模板猜测的精确 pass@k 作对照。',
+    'p.gh': '一组 GRPO 采样（8 条回答），由均匀随机猜测生成', 'p.draw': '重新抽 8 条', 'p.until': '一直抽到命中',
+    'p.meta': '课程项目 · COMS 4705，2026 年秋季 · 745 道固定评测题 · GRPO 每个提示 8 条采样，训练 400 步 · <a href="https://github.com/X0X0X00/grpo-passk">代码 ↗</a>',
+    'p.n3': '3 个数', 'p.n4': '4 个数',
+    'p.note': '三种不看目标数的猜测方法在 745 道评测题上的精确 pass@k，数据来自项目仓库。', 'nogl.p': '交互 pass@k 图需要 WebGL。'
   };
   const ZH_ARIA = {
+    'af.clinical': '前往医疗模型项目', 'af.passk': '前往 Pass@k 项目', 'm.stage': '模型层堆叠，显示每个训练阶段改变哪些权重。', 'm.seg': '训练阶段',
+    'p.stage': '三维柱状图：三种不看目标数的猜测方法的精确 pass@k。', 'p.seg': '题目规模',
     'home.stage': '一只相机镜头。指针靠近时光圈会打开。', 'af.vision': '前往视觉项目', 'af.agents': '前往智能体项目', 'af.forecasting': '前往预测项目',
     'v.stage': '一张三维异常热图，阈值平面从中切过。', 'v.cat': '样本类别',
     'a.stage': '由 4,000 个点组成的任务图，每个点代表一道测试题，被解决的题会升起并变成橙色。', 'a.mode': '模型与指标',
@@ -385,7 +491,7 @@ footer a{color:var(--on)}
     dino: ['Code, results and demo', 'https://github.com/Young0109/Dinomaly-Heatmap-Refinement', '代码、结果与演示'],
     vol: ['Code and replication notes', 'https://github.com/TeyeHanC/intraday-vol-forecast', '代码与复现说明'],
     grpo: ['Repository', 'https://github.com/X0X0X00/grpo-passk', '仓库'],
-    orev: ['OpenReview page', 'https://openreview.net/forum?id=vuvblinoH8', 'OpenReview 页面'],
+    orev: ['OpenReview, ICLR 2027', 'https://openreview.net/forum?id=vuvblinoH8', 'OpenReview（ICLR 2027）'],
     mini: ['MiniMind upstream project', 'https://github.com/jingyaogong/minimind', 'MiniMind 上游开源项目'],
     ysyx: ['One Student One Chip project', 'https://github.com/OSCPU/ysyx', '一生一芯官方项目'],
     radiant: ['Radiant repository', 'https://github.com/radiant-rstats/radiant', 'Radiant 官方仓库'],
@@ -393,18 +499,30 @@ footer a{color:var(--on)}
   };
   const GROUPS = [
     { name: 'Research and projects', zh: '研究与项目', rows: [
-      { id: 'captcha', when: '2026 – now', title: 'CaptchaArena', note: 'Dataset for computer-use agents · co-author', where: 'Research',
+      { id: 'captcha', when: '2026 – now', title: 'CaptchaArena', note: 'ICLR 2027 · co-author', where: 'Research',
         sub: 'CaptchaArena: A Large-Scale, Fine-Grained Dataset for Training Computer-Use Agents on Interactive CAPTCHAs',
         items: ['Contributed to benchmark development and the analysis of model performance. The dataset holds 50,000 interactive tasks across 20 categories and 5 interaction types; 46,000 screenshot-and-action trajectories carry reasoning annotations.',
           'Worked on benchmark data and annotation analysis, including pixel-level and mask-level grounding.',
           'On a fixed 4,000-task test set, analysed pass@k, submission behaviour and failure modes by category, comparing fine-tuned models, the untrained backbone and a human reference.',
-          'Team results: a unified 9B policy reaches 70.5 macro pass@1 and 86.0 pass@5; the untrained backbone scores 11.4 pass@1. The arXiv preprint also reports 71.7 pass@1 after the reinforcement-learning stage.'],
-        links: ['arxiv'],
-        zh: { when: '2026 年至今', note: '计算机操作智能体数据集 · 共同作者', where: '研究',
+          'Accepted at ICLR 2027. Team results: a unified 9B policy reaches 70.5 macro pass@1 and 86.0 pass@5 after supervised fine-tuning, and reinforcement learning raises pass@1 to 71.7; the untrained backbone scores 11.4 pass@1.'],
+        links: ['orev', 'arxiv'],
+        zh: { when: '2026 年至今', note: 'ICLR 2027 · 共同作者', where: '研究',
           items: ['参与研究基准开发及模型表现分析。数据集包含 50,000 道交互任务，覆盖 20 类任务和 5 种交互方式，其中 46,000 条截图与动作轨迹带有推理标注。',
             '参与基准数据与标注分析，包括像素级及掩膜级定位。',
             '使用固定的 4,000 道题测试集，按类别分析 pass@k、提交行为与失败模式，并比较微调模型、未训练骨干模型和人工参考。',
-            '团队结果：统一 9B 策略得到 70.5 macro pass@1 和 86.0 pass@5，未训练骨干模型的 pass@1 为 11.4。arXiv 预印本另报告了强化学习阶段的 71.7 pass@1。'] } },
+            '论文已被 ICLR 2027 录用。团队结果：统一 9B 策略在监督微调后得到 70.5 macro pass@1 和 86.0 pass@5，强化学习把 pass@1 提升到 71.7；未训练骨干模型的 pass@1 为 11.4。'] } },
+      { id: 'grpo', when: 'Fall 2026', title: 'GRPO Pass@k', note: 'What GRPO changes, measured against luck', where: 'Columbia',
+        sub: 'Course project · COMS 4705',
+        items: ['Studies what GRPO changes in Qwen3-0.6B on Countdown (combine the given numbers with + − × ÷ to reach a target), measured with pass@k against an exact random-guessing floor.',
+          'Fixed evaluation set of 745 distinct problems (245 with three numbers, 500 with four), plus 716 target-swap twins that keep the numbers and change the target, to test whether a model reads the target.',
+          'Exact nulls: a uniform guesser over every expression (192 for three numbers, 7,680 for four) and target-blind template guessers. The template “smallest − middle + largest” alone solves 30% of three-number problems, so large-k pass@k cannot separate ability from guessing without them.',
+          'GRPO with TRL and vLLM: 8 rollouts per prompt for 400 steps, a strict verifier with exact fraction arithmetic, seed replicates, ablations and fixed decision rules for the confirmatory tests.'],
+        links: ['grpo'],
+        zh: { when: '2026 年秋季', note: '用运气作对照衡量 GRPO 的效果', where: '哥伦比亚', sub: '课程项目 · COMS 4705',
+          items: ['研究 GRPO 会让 Qwen3-0.6B 在 Countdown 任务（用给定数字和加减乘除凑出目标数）上发生什么变化，并以精确的随机猜测下限为对照衡量 pass@k。',
+            '固定的 745 道不同评测题（245 道 3 个数、500 道 4 个数），另有 716 道“换目标”孪生题：数字不变、目标改变，用来检验模型是否真的读了目标数。',
+            '精确的零假设对照：在所有表达式上均匀随机猜测（3 个数 192 个、4 个数 7,680 个），以及不看目标数的模板猜测。仅“最小 − 中间 + 最大”这一个模板就能解出 30% 的 3 数题目，没有这些对照，大 k 的 pass@k 无法区分能力与猜测。',
+            '用 TRL 和 vLLM 做 GRPO：每个提示 8 条采样，训练 400 步；严格验证器使用精确分数运算；包含多随机种子重复、消融实验，以及验证性检验的固定判定规则。'] } },
       { id: 'dino', when: '2026', title: 'Dinomaly Heatmap Refinement', note: 'Defect detection and area estimation', where: 'Columbia',
         sub: 'Team project · COMS 4995 Deep Learning for Computer Vision',
         items: ['Asks whether an industrial anomaly-detection system can also quantify defect area. Using frozen Dinomaly-B anomaly heatmaps and DINOv2 features on the wood, tile and metal nut categories of MVTec AD, the team compared threshold segmentation, area regression and CNN mask refinement.',
@@ -427,12 +545,6 @@ footer a{color:var(--on)}
             '比较历史波动率基线、Ridge、Lasso 和 XGBoost，并比较单资产训练与跨资产合并训练。另设一项分类任务，判断未来波动率是否进入训练期分布的最高十分位。',
             '使用按时间向前推进的滚动验证，并在训练和验证之间留出间隔；通过留一资产实验考察跨股票泛化。',
             '仓库包含数据处理、特征构建、模型训练、评测、实验脚本和测试。'] } },
-      { id: 'grpo', when: 'Recent', title: 'GRPO Pass@k', note: 'Model evaluation', where: 'Evaluation',
-        sub: 'Model evaluation project', items: ['Code and details are in the repository.'], links: ['grpo'],
-        zh: { when: '近期', note: '模型评测', where: '评测', sub: '模型评测项目', items: ['代码与细节见仓库。'] } },
-      { id: 'orev', when: 'Recent', title: 'Paper on OpenReview', note: 'Research paper', where: 'Research',
-        sub: 'Research paper', items: ['The paper and its discussion are on OpenReview.'], links: ['orev'],
-        zh: { when: '近期', title: 'OpenReview 论文', note: '研究论文', where: '研究', sub: '研究论文', items: ['论文与讨论见 OpenReview。'] } },
       { id: 'mini', when: 'Feb – Sep 2026', title: 'MiniMind', note: 'Small language model, training to inference', where: 'Personal',
         sub: 'Individual reproduction project',
         items: ['Reproduced the end-to-end pipeline of a decoder-only language model in Python, PyTorch and Transformers: tokenization, data preparation, pretraining, supervised fine-tuning, evaluation and local inference.',
@@ -455,16 +567,24 @@ footer a{color:var(--on)}
             '在 FPGA 上验证原型，使用 GTKWave 分析时序、波形和 I/O。编写微架构说明、验证计划和硬件启动指南，并向导师展示成果。'] } }
     ]},
     { name: 'Experience', zh: '实习经历', rows: [
-      { id: 'sict', when: 'Jul – Sep 2025', title: 'Shanghai Institute of Computing Technology', note: 'Software engineering intern', where: 'Shanghai',
-        sub: 'Software engineering intern · Shanghai, China',
-        items: ['Built Chinese and English localization for the Radiant visual analytics tool with R/Shiny and shiny.i18n.',
-          'Cleaned, analysed and visualized SEER cancer registry data, producing charts and summary tables for researchers.',
-          'Supported an early gastric-cancer modelling prototype: prepared features, ran baseline models and recorded hypotheses and results.'],
+      { id: 'sict', when: 'Jul – Sep 2025', title: 'Shanghai Institute of Computing Technology', note: 'Medical language model for cancer-detection research', where: 'Shanghai',
+        sub: 'Software engineering intern · Shanghai, China · A small medical language model for cancer-detection research',
+        items: ['Base model and architecture: helped train a medical language model of about 1.5B parameters, initialized from a general decoder-only Transformer checkpoint with its tokenizer, embeddings and output layer kept. It uses RoPE for positions, GQA to keep the inference KV cache small, RMSNorm and SwiGLU. The base was chosen by weighing model size, context length, training memory and inference cost against the available GPUs.',
+          'Medical corpus and inputs: on a non-public dataset provided by a public hospital, standardized fields, removed duplicate records and cleaned text with Pandas and Hugging Face Datasets. Kept section boundaries in clinical notes, split very long records by paragraph or trimmed them by task relevance so boilerplate was not fed in again and again, and split the data by patient, with the same split rules for continued pretraining, fine-tuning and final evaluation.',
+          'Continued pretraining: trained on the cleaned medical text from the general checkpoint with next-token prediction, so the model adapts to medical terms, abbreviations and record formats. Managed training with PyTorch, Transformers and Accelerate, with BF16 mixed precision, gradient accumulation, gradient checkpointing and regular checkpoints; tracked loss and perplexity on a medical validation set and compared checkpoints before and after.',
+          'LoRA supervised fine-tuning: turned labelled data into task instruction, clinical text and target label. With PEFT and TRL SFTTrainer, froze the base weights and added low-rank adapters to selected attention projections; the prompt is masked in the loss so only the answer is supervised, teaching the model to give the label in a fixed format.',
+          'GRPO post-training: starting from the fine-tuned checkpoint, used TRL GRPOTrainer to generate several answers per input, scored label correctness and output-format compliance as separate rewards, and updated the model by each answer\u2019s standing within its group. Tracked the two rewards separately to check that reward gains matched task gains.',
+          'Staged evaluation: compared the general base, continued pretraining, LoRA fine-tuning and GRPO on the same held-out set, with precision, recall and F1 from scikit-learn, unparseable outputs logged separately, and false positives and negatives reviewed. Also prepared input features, ran classical baselines and recorded hypotheses and results for an early gastric-cancer modelling prototype.',
+          'Also: built Chinese and English localization for the Radiant visual analytics tool with R/Shiny and shiny.i18n, and cleaned, analysed and visualized SEER cancer registry data for researchers.'],
         links: ['radiant', 'seer'],
-        zh: { when: '2025 年 7 月至 9 月', title: '上海计算技术研究所', note: '软件工程实习生', where: '上海', sub: '软件工程实习生 · 中国上海',
-          items: ['使用 R/Shiny 和 shiny.i18n 为 Radiant 可视化分析工具实现中英文本地化。',
-            '清洗、分析和可视化 SEER 癌症登记数据，为研究人员制作图表和汇总表。',
-            '支持早期胃癌建模原型，负责数据特征准备、基线模型运行，以及实验假设和结果记录。'] } },
+        zh: { when: '2025 年 7 月至 9 月', title: '上海计算技术研究所', note: '面向癌症检测研究的小型医疗语言模型', where: '上海', sub: '软件工程实习生 · 中国上海 · 面向癌症检测研究的小型医疗语言模型',
+          items: ['基础模型选型与结构：参与训练约 15 亿参数（1.5B）的医疗语言模型。以通用 decoder-only Transformer 检查点作为初始化，沿用原有 tokenizer、词嵌入和语言模型输出层。模型采用 RoPE 编码位置信息，使用 GQA 控制推理时的 KV cache 开销，并使用 RMSNorm 和 SwiGLU。选型时对比模型规模、上下文长度、训练显存和推理成本，确定适合现有 GPU 资源的基座。',
+            '医疗语料构建与输入处理：基于某公立医院提供的非公开数据集，用 Pandas 和 Hugging Face Datasets 做字段标准化、记录去重和文本整理。保留临床文本中的章节边界，对超长记录按段落切分或按任务相关性截断，避免把无关模板内容反复送入模型。按患者分组划分数据，并沿用同一套划分约束构建继续预训练、监督微调和最终评测的数据。',
+            '领域继续预训练：将整理后的医疗文本作为语言建模语料，从通用模型检查点继续训练，保留下一词元预测目标，让模型适应医疗术语、缩写和记录格式。使用 PyTorch、Transformers 和 Accelerate 管理训练，配合 BF16 混合精度、梯度累积、梯度检查点和定期保存权重控制显存与训练成本。跟踪医疗验证集上的 loss 和 perplexity，并对比继续预训练前后的检查点，观察领域适配效果。',
+            'LoRA 监督微调：将有标注的数据转成“任务说明、临床文本、目标标签”格式。使用 PEFT 和 TRL SFTTrainer，冻结基座权重，在选定的注意力投影层加入低秩适配器。计算损失时屏蔽输入提示，只监督助手回答，使模型学会根据输入给出标签，并按统一格式输出。',
+            'GRPO 强化学习后训练：从监督微调检查点出发，使用 TRL GRPOTrainer 对同一输入生成多条候选回答。分别计算标签正确性和输出格式合规性奖励，再根据组内相对表现更新模型。独立跟踪两个维度，观察奖励变化是否对应任务表现改善。',
+            '分阶段对照评测：在同一留出集上对比通用基座、医疗继续预训练、LoRA 微调、GRPO 后训练四个阶段。用 scikit-learn 统计精确率、召回率和 F1，单独记录无法解析的输出，并复核假阳性与假阴性。为早期胃癌建模原型准备输入特征、运行传统基线模型，并记录实验假设与结果。',
+            '其他：使用 R/Shiny 和 shiny.i18n 为 Radiant 可视化分析工具实现中英文本地化；清洗、分析和可视化 SEER 癌症登记数据，为研究人员制作图表和汇总表。'] } },
       { id: 'zy', when: 'May – Sep 2024', title: 'Zhi Yuan Certified Accounting Firm', note: 'Technical intern', where: 'Shanghai',
         sub: 'Technical intern · Shanghai, China',
         items: ['Managed databases with SQL and worked with the IT team to maintain the ERP system.',
@@ -498,6 +618,7 @@ footer a{color:var(--on)}
   ];
   const SKILLS = [
     ['AI and machine learning', 'PyTorch, Hugging Face Transformers, LLM pretraining, supervised fine-tuning, evaluation of multimodal and computer-use agents', 'AI / 机器学习', 'PyTorch、Hugging Face Transformers、LLM 预训练、监督微调、多模态与计算机操作智能体评测'],
+    ['LLM post-training', 'PEFT / LoRA, TRL (SFTTrainer, GRPOTrainer), Accelerate, BF16 mixed precision, Hugging Face Datasets, Pandas, scikit-learn', 'LLM 后训练', 'PEFT / LoRA、TRL（SFTTrainer、GRPOTrainer）、Accelerate、BF16 混合精度、Hugging Face Datasets、Pandas、scikit-learn'],
     ['Methods in recent projects', 'DINOv2, anomaly heatmaps, CNN mask refinement, Ridge, Lasso, XGBoost, walk-forward validation for time series', '近期项目涉及的方法', 'DINOv2、异常热图、CNN 掩膜细化、Ridge、Lasso、XGBoost、时间序列滚动验证'],
     ['Programming and tools', 'Python, C++, Java, SQL, R/Shiny, Git, Docker, Linux', '编程与工具', 'Python、C++、Java、SQL、R/Shiny、Git、Docker、Linux'],
     ['Hardware and verification', 'Verilog, SystemVerilog, FPGA, GTKWave', '硬件与验证', 'Verilog、SystemVerilog、FPGA、GTKWave'],
@@ -557,6 +678,68 @@ footer a{color:var(--on)}
       try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
     }
     say(ok ? HF.t('Copied · ', '已复制 · ') + text : text);
+  }
+
+  // ---------- GRPO group demo: 8 uniform guesses on 2, 9, 30, 44 → 37, scored exactly ----------
+  {
+    const NUMS = [2, 9, 30, 44], TARGET = 37;
+    const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+    const fr = (n, d) => { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); return [n / g, d / g]; };
+    const op = (o, x, y) => {
+      if (!x || !y) return null;
+      if (o === '+') return fr(x[0] * y[1] + y[0] * x[1], x[1] * y[1]);
+      if (o === '-') return fr(x[0] * y[1] - y[0] * x[1], x[1] * y[1]);
+      if (o === '*') return fr(x[0] * y[0], x[1] * y[1]);
+      return y[0] === 0 ? null : fr(x[0] * y[1], x[1] * y[0]);
+    };
+    const OPS = ['+', '-', '*', '/'], SHOW = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+    const perms = a => a.length < 2 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map(p => [x, ...p]));
+    const N = v => [v, 1];
+    // every expression the uniform guesser can draw: 24 orders × 5 tree shapes × 64 operator choices = 7,680
+    const ALL = [];
+    for (const [a, b, c, d] of perms(NUMS)) for (const o1 of OPS) for (const o2 of OPS) for (const o3 of OPS) {
+      const s = o => SHOW[o];
+      ALL.push(
+        [`((${a} ${s(o1)} ${b}) ${s(o2)} ${c}) ${s(o3)} ${d}`, op(o3, op(o2, op(o1, N(a), N(b)), N(c)), N(d))],
+        [`(${a} ${s(o1)} (${b} ${s(o2)} ${c})) ${s(o3)} ${d}`, op(o3, op(o1, N(a), op(o2, N(b), N(c))), N(d))],
+        [`(${a} ${s(o1)} ${b}) ${s(o2)} (${c} ${s(o3)} ${d})`, op(o2, op(o1, N(a), N(b)), op(o3, N(c), N(d)))],
+        [`${a} ${s(o1)} ((${b} ${s(o2)} ${c}) ${s(o3)} ${d})`, op(o1, N(a), op(o3, op(o2, N(b), N(c)), N(d)))],
+        [`${a} ${s(o1)} (${b} ${s(o2)} (${c} ${s(o3)} ${d}))`, op(o1, N(a), op(o2, N(b), op(o3, N(c), N(d))))]);
+    }
+    const isHit = v => v && v[1] === 1 && v[0] === TARGET;
+    const HITS = ALL.filter(e => isHit(e[1])).length;
+    const fmt = v => (!v ? '÷ 0' : v[1] === 1 ? String(v[0]) : `${v[0]}/${v[1]}`).replace('-', '−');
+    const sg = x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);
+    let group = [], drawn = 0, signal = 0, lastUntil = 0;
+    function draw() {
+      group = Array.from({ length: 8 }, () => ALL[Math.random() * ALL.length | 0]);
+      drawn++; if (group.some(e => isHit(e[1]))) signal++;
+    }
+    function render() {
+      const r = group.map(e => isHit(e[1]) ? 1 : 0), m = r.reduce((a, b) => a + b, 0) / 8, sd = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / 8);
+      const adv = r.map(x => sd > 0 ? (x - m) / sd : 0), amax = 2.7;
+      document.getElementById('g8-prob').textContent = HF.t(
+        `Numbers 2, 9, 30, 44, target 37. ${HITS} of the 7,680 expressions a uniform guesser can write hit it, so one guess succeeds with probability ${(HITS / 7680 * 100).toFixed(2)}%.`,
+        `数字 2、9、30、44，目标 37。均匀随机猜测可写出的 7,680 个表达式中有 ${HITS} 个等于 37，单次猜中的概率为 ${(HITS / 7680 * 100).toFixed(2)}%。`);
+      document.getElementById('g8-list').innerHTML = group.map((e, i) => {
+        const a = adv[i], wdt = Math.min(50, Math.abs(a) / amax * 50);
+        return `<li class="${r[i] ? 'hit' : ''}"><code>${e[0]}</code><span>= ${fmt(e[1])}</span><b>${r[i] ? '✓' : '✗'}</b><div class="adv" title="advantage ${a.toFixed(2)}"><i class="${a < 0 ? 'neg' : ''}" style="${a < 0 ? `right:50%;width:${wdt}%` : `left:50%;width:${wdt}%`}"></i></div></li>`;
+      }).join('');
+      const k = r.reduce((a, b) => a + b, 0);
+      const msg = k === 0
+        ? HF.t('All eight wrong: every reward is 0, every advantage (r − mean) / std is 0, so this group gives GRPO no gradient.', '8 条全错：奖励都是 0，优势 (r − 均值) / 标准差 也都是 0，这一组对 GRPO 没有梯度。')
+        : k === 8 ? HF.t('All eight right: rewards are equal, so every advantage is 0 again.', '8 条全对：奖励相同，优势同样都是 0。')
+        : HF.t(`${k} of 8 right: correct answers get advantage ${sg(adv[r.indexOf(1)])}, the rest ${sg(adv[r.indexOf(0)])}.`, `8 条中 ${k} 条正确：正确回答的优势为 ${sg(adv[r.indexOf(1)])}，其余为 ${sg(adv[r.indexOf(0)])}。`);
+      const tail = HF.t(` Groups drawn: ${drawn}, with a learning signal: ${signal}.`, ` 已抽取 ${drawn} 组，其中有学习信号的 ${signal} 组。`) + (lastUntil ? HF.t(` The last hit took ${lastUntil} groups.`, ` 上一次命中用了 ${lastUntil} 组。`) : '');
+      document.getElementById('g8-msg').textContent = msg + tail;
+    }
+    document.getElementById('g8-draw').addEventListener('click', () => { lastUntil = 0; draw(); render(); });
+    document.getElementById('g8-until').addEventListener('click', () => {
+      let n = 0; do { draw(); n++; } while (!group.some(e => isHit(e[1])) && n < 20000);
+      lastUntil = n; render();
+    });
+    draw(); render();
+    addEventListener('hf-lang', render);
   }
 
   // ---------- Apply a language ----------
@@ -869,7 +1052,7 @@ function start() {
 
     // Focus points (DOM buttons) sit on a ring around the lens
     const afs = [...stage.querySelectorAll('.af')];
-    const afAng = [2.45, 0.32, -0.5];
+    const afAng = [2.55, 1.2, 0.1, -0.8, -2.35];
     const tmp = new THREE.Vector3();
     let afHot = -1;
     afs.forEach((b, i) => {
@@ -907,7 +1090,7 @@ function start() {
         focus.rotation.z = -st.f * 0.02;
         lens.updateMatrixWorld(true);
         afs.forEach((b, i) => {
-          tmp.set(Math.cos(afAng[i]) * 1.42, Math.sin(afAng[i]) * 1.42, 0.05); lens.localToWorld(tmp); tmp.project(cam);
+          tmp.set(Math.cos(afAng[i]) * 1.5, Math.sin(afAng[i]) * 1.5, 0.05); lens.localToWorld(tmp); tmp.project(cam);
           const hw = b.offsetWidth / 2 + 4, hh = b.offsetHeight / 2 + 4;
           b.style.transform = `translate(${clamp((tmp.x + 1) / 2 * this.w, hw, this.w - hw).toFixed(1)}px,${clamp((1 - tmp.y) / 2 * this.h, hh, this.h - hh).toFixed(1)}px)`;
           b.classList.toggle('on', i === afHot);
@@ -1033,7 +1216,7 @@ function start() {
     addEventListener('hf-lang', measure);
     const st = { yaw: 0 };
     return addScene({
-      key: 'vision', stage, scene, cam, ground: 'paper', size: 3.0,
+      key: 'vision', stage, scene, cam, ground: 'cob', size: 3.0,
       get dirty() { const d = rebuildSoon; rebuildSoon = 0; return d; },
       fit(r) { fitPersp(cam, r, 2.15, new THREE.Vector3(0, .78, 1), new THREE.Vector3(0, -.05, 0)); },
       tick(dt, T) {
@@ -1046,8 +1229,8 @@ function start() {
         stage.style.cursor = P.inside ? 'ns-resize' : '';
       },
       colors() {
-        U.uPaper.value.copy(PAL.paper); U.uInk.value.copy(PAL.ink); U.uHeat.value.copy(PAL.heat);
-        plane.material.color.copy(PAL.heat); frame.material.color.copy(PAL.heat); base.material.color.copy(PAL.ink);
+        U.uPaper.value.copy(PAL.cob); U.uInk.value.copy(PAL.white); U.uHeat.value.copy(PAL.heat);
+        plane.material.color.copy(PAL.heat); frame.material.color.copy(PAL.heat); base.material.color.copy(PAL.white);
       },
       sample(n) {
         grp.updateWorldMatrix(true, true);
@@ -1055,7 +1238,7 @@ function start() {
         for (let i = 0; i < n; i++) {
           let k; do { k = rnd() * N | 0; } while (aIn[k] < .5);
           v.set(pos[k * 3], aS[k] * HGT, pos[k * 3 + 2]); grp.localToWorld(v); p.set([v.x, v.y, v.z], i * 3);
-          if (aS[k] > U.uTau.value) col.copy(PAL.heat); else col.copy(PAL.ink).lerp(PAL.paper, .5 - .4 * aT[k]);
+          if (aS[k] > U.uTau.value) col.copy(PAL.heat); else col.copy(PAL.white).lerp(PAL.cob, .5 - .4 * aT[k]);
           c.set([col.r, col.g, col.b], i * 3);
         }
         return { p, c };
@@ -1329,12 +1512,284 @@ function start() {
   })();
 
   // ======================================================================
+  // CLINICAL LM — a layer stack. Each training stage lights the weights it changes.
+  // ======================================================================
+  const clinical = (() => {
+    const stage = $('st-clinical');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 80);
+    const grp = new THREE.Group(); scene.add(grp);
+    const NL = 9, GX = 32, GZ = 13, W = 3.2, D = 1.6, GAP = .36, ATT = .4, N = NL * GX * GZ;
+    const yOf = l => (l - (NL - 1) / 2) * GAP, X0 = -W / 2, XA = -W / 2 + W * ATT;
+    const pos = new Float32Array(N * 3), aL = new Float32Array(N), aA = new Float32Array(N), aR = new Float32Array(N);
+    { const r = rng(31); let k = 0;
+      for (let l = 0; l < NL; l++) for (let i = 0; i < GX; i++) for (let j = 0; j < GZ; j++, k++) {
+        const att = i < GX * ATT;
+        pos[k * 3] = (i / (GX - 1) - .5) * W + (att ? -.1 : .1); pos[k * 3 + 1] = yOf(l); pos[k * 3 + 2] = (j / (GZ - 1) - .5) * D;
+        aL[k] = l; aA[k] = att ? 1 : 0; aR[k] = r();
+      } }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aL', new THREE.BufferAttribute(aL, 1)); geo.setAttribute('aA', new THREE.BufferAttribute(aA, 1)); geo.setAttribute('aR', new THREE.BufferAttribute(aR, 1));
+    const U = { uT: { value: 0 }, uCPT: { value: 0 }, uLoRA: { value: 0 }, uGRPO: { value: 0 }, uSize: { value: 30 },
+      uBg: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uHeat: { value: new THREE.Color() } };
+    const pts = new THREE.Points(geo, new THREE.ShaderMaterial({
+      uniforms: U,
+      vertexShader: `attribute float aL,aA,aR; uniform float uT,uCPT,uLoRA,uGRPO,uSize; uniform vec3 uBg,uInk,uHeat; varying vec3 vC;
+        void main(){
+          float sh = .5 + .5*sin(uT*3. + aR*25. + aL*.7);
+          vec3 c = mix(uBg, uInk, .5 + .22*aA);
+          c = mix(c, uHeat, uCPT*(.2 + .65*sh));      // continued pretraining: every weight moves
+          c = mix(c, uBg, uLoRA*.6);                   // LoRA: base weights frozen
+          vec3 p = position; p.y += uCPT*.018*sin(uT*5. + aR*40.);
+          vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv;
+          vC = c; gl_PointSize = uSize*(.8 + .3*aR)/-mv.z;
+        }`,
+      fragmentShader: `varying vec3 vC; void main(){ vec2 q = gl_PointCoord-.5; if (dot(q,q)>.25) discard; gl_FragColor = vec4(vC,1.);
+        #include <colorspace_fragment>
+        }`
+    }));
+    pts.frustumCulled = false; grp.add(pts);
+    // plate outlines: one attention block and one MLP block per layer
+    const outl = [];
+    const box = (x0, x1, y) => { const z0 = -D / 2 - .05, z1 = D / 2 + .05; outl.push(x0, y, z0, x1, y, z0, x1, y, z0, x1, y, z1, x1, y, z1, x0, y, z1, x0, y, z1, x0, y, z0); };
+    for (let l = 0; l < NL; l++) { box(X0 - .15, XA - .05, yOf(l)); box(XA + .05, W / 2 + .15, yOf(l)); }
+    const outline = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(outl, 3)), new THREE.LineBasicMaterial({ transparent: true, opacity: .35, toneMapped: false }));
+    grp.add(outline);
+
+    // LoRA adapters: two thin low-rank factors beside each layer's attention block
+    const adMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, depthWrite: false });
+    const ad = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), adMat, NL * 2);
+    ad.frustumCulled = false; grp.add(ad);
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3();
+    function placeAdapters(w) {
+      for (let l = 0; l < NL; l++) {
+        const t = clamp(w * 1.6 - l / NL * .6, 0, 1);
+        M4.compose(V.set(X0 - .32, yOf(l) + .03, 0), Q, Sc.set(.05, .03 * t + 1e-4, D * .96 * t + 1e-4)); ad.setMatrixAt(l * 2, M4);
+        M4.compose(V.set((X0 + XA) / 2 - .1, yOf(l) + .03, D / 2 + .22), Q, Sc.set((XA - X0) * .96 * t + 1e-4, .03 * t + 1e-4, .05)); ad.setMatrixAt(l * 2 + 1, M4);
+      }
+      ad.instanceMatrix.needsUpdate = true;
+    }
+    placeAdapters(0);
+
+    // Continued pretraining: a stream of tokens flowing up through the stack
+    const NT = 220, tp = new Float32Array(NT * 3), tOff = new Float32Array(NT);
+    { const r = rng(32); for (let i = 0; i < NT; i++) { tp[i * 3] = (r() - .5) * W; tp[i * 3 + 2] = (r() - .5) * D; tOff[i] = r(); } }
+    const tGeo = new THREE.BufferGeometry(); tGeo.setAttribute('position', new THREE.BufferAttribute(tp, 3)); tGeo.setAttribute('aO', new THREE.BufferAttribute(tOff, 1));
+    const TU = { uT: { value: 0 }, uA: { value: 0 }, uSpan: { value: NL * GAP + .6 }, uSize: { value: 30 }, uHeat: U.uHeat };
+    const toks = new THREE.Points(tGeo, new THREE.ShaderMaterial({
+      uniforms: TU, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aO; uniform float uT,uSpan,uSize; varying float vF;
+        void main(){ vec3 p = position; float y = mod(uT*.45 + aO*uSpan, uSpan); p.y = y - uSpan*.5; vF = sin(3.14159*y/uSpan);
+          vec4 mv = modelViewMatrix*vec4(p,1.); gl_Position = projectionMatrix*mv; gl_PointSize = uSize*1.5/-mv.z; }`,
+      fragmentShader: `uniform vec3 uHeat; uniform float uA; varying float vF;
+        void main(){ vec2 q = gl_PointCoord-.5; if (max(abs(q.x),abs(q.y))>.42) discard; gl_FragColor = vec4(uHeat, uA*vF);
+        #include <colorspace_fragment>
+        }`
+    }));
+    toks.frustumCulled = false; grp.add(toks);
+
+    // GRPO: a group of 8 answers fans out of the top layer; colour = reward, height = advantage in the group
+    const G = 8, yTop = yOf(NL - 1);
+    const chipMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false });
+    const chips = new THREE.InstancedMesh(new THREE.BoxGeometry(.3, .13, .08), chipMat, G);
+    chips.frustumCulled = false; grp.add(chips);
+    const fanGeo = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(G * 6), 3));
+    const fan = new THREE.LineSegments(fanGeo, new THREE.LineBasicMaterial({ transparent: true, toneMapped: false }));
+    fan.frustumCulled = false; grp.add(fan);
+    const grpo = { y: new Array(G).fill(0), ty: new Array(G).fill(0), r: new Array(G).fill(0), t: 9 };
+    const cr = rng(33);
+    function drawGroup() {
+      for (let g = 0; g < G; g++) grpo.r[g] = (cr() < .45 ? 1 : 0) + (cr() < .8 ? 1 : 0);
+      const m = grpo.r.reduce((a, b) => a + b, 0) / G, sd = Math.sqrt(grpo.r.reduce((a, b) => a + (b - m) ** 2, 0) / G);
+      for (let g = 0; g < G; g++) grpo.ty[g] = sd > 0 ? (grpo.r[g] - m) / sd : 0;
+      grpo.t = 0;
+    }
+    drawGroup();
+    const cHeat = new THREE.Color(), cGold = new THREE.Color(), cMute = new THREE.Color(), cTmp = new THREE.Color();
+
+    // stages
+    const DESC = [
+      ['Base: a general decoder-only checkpoint of about 1.5B parameters, with its tokenizer, embeddings and output layer kept.', '基座：约 1.5B 参数的通用 decoder-only 检查点，沿用原有 tokenizer、词嵌入和输出层。'],
+      ['Continued pretraining: every weight trains on clinical text with next-token prediction, so the model learns medical terms, abbreviations and record formats.', '继续预训练：所有权重都在临床文本上按下一词元预测训练，让模型适应医疗术语、缩写和记录格式。'],
+      ['LoRA fine-tuning: the base is frozen and small low-rank adapters (orange) on attention projections learn to output the label.', 'LoRA 微调：冻结基座，只训练注意力投影上的低秩适配器（橙色），让模型学会输出标签。'],
+      ['GRPO: eight answers per input. Orange means correct label and valid format, yellow one of the two, grey neither; each rises or sinks by how it ranks in the group.', 'GRPO：每个输入生成 8 条回答。橙色表示标签正确且格式合规，黄色表示只满足一项，灰色表示都不满足；每条回答按组内相对表现上升或下沉。']
+    ];
+    const TARGET = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, .45, 1]];
+    let cur = 0, picked = false, autoT = 0;
+    const w = [0, 0, 0];
+    const descEl = $('c-desc');
+    const btns = [...stage.querySelectorAll('[data-st]')];
+    function setStage(s) {
+      cur = s; btns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.st === s)));
+      descEl.textContent = T2(DESC[s][0], DESC[s][1]);
+      if (REDUCE) { w[0] = TARGET[s][0]; w[1] = TARGET[s][1]; w[2] = TARGET[s][2]; }
+    }
+    btns.forEach(b => b.addEventListener('click', () => { picked = true; setStage(+b.dataset.st); }));
+    setStage(0);
+    addEventListener('hf-lang', () => setStage(cur));
+    const st = { ry: 0, vy: 0 };
+    return addScene({
+      key: 'clinical', stage, scene, cam, ground: 'paper', size: 2.6,
+      fit(r) { fitPersp(cam, r, r.width < r.height * .8 ? 2.2 : 2.45, new THREE.Vector3(.95, .95, 1.45), new THREE.Vector3(0, .05, 0)); },
+      tick(dt, T) {
+        const P = this.ptr;
+        if (!picked && !REDUCE) { autoT += dt; if (autoT > 5) { autoT = 0; setStage((cur + 1) % 4); } }
+        for (let i = 0; i < 3; i++) w[i] = lerp(w[i], TARGET[cur][i], ease(dt, 4));
+        U.uT.value = TU.uT.value = REDUCE ? 0 : T; U.uCPT.value = w[0]; U.uLoRA.value = w[1]; U.uGRPO.value = w[2];
+        placeAdapters(w[1]); adMat.opacity = Math.min(1, w[1] * 1.3); ad.visible = w[1] > .01;
+        TU.uA.value = w[0]; toks.visible = w[0] > .01;
+        // GRPO group
+        chips.visible = fan.visible = w[2] > .01; chipMat.opacity = w[2]; fan.material.opacity = w[2] * .6;
+        if (w[2] > .01) {
+          grpo.t += dt; if (grpo.t > 2.6 && !REDUCE) drawGroup();
+          const fp = fanGeo.attributes.position;
+          for (let g = 0; g < G; g++) {
+            grpo.y[g] = lerp(grpo.y[g], grpo.ty[g], ease(dt, 6));
+            const x = (g - 3.5) * .42, y = yTop + .62 + grpo.y[g] * .16;
+            M4.compose(V.set(x, y, 0), Q, Sc.set(1, 1, 1)); chips.setMatrixAt(g, M4);
+            chips.setColorAt(g, cTmp.copy(grpo.r[g] === 2 ? cHeat : grpo.r[g] === 1 ? cGold : cMute));
+            fp.setXYZ(g * 2, 0, yTop + .05, 0); fp.setXYZ(g * 2 + 1, x, y - .07, 0);
+          }
+          chips.instanceMatrix.needsUpdate = true; if (chips.instanceColor) chips.instanceColor.needsUpdate = true; fp.needsUpdate = true;
+        }
+        if (P.down) { st.vy = .01 * P.dx / Math.max(dt, .008); st.ry += .01 * P.dx; }
+        else { st.vy += (10 * -st.ry - 5 * st.vy) * dt; st.ry += st.vy * dt; }
+        grp.rotation.y = st.ry + (REDUCE ? 0 : Math.sin(T * .22) * .12) + (P.inside && !P.down ? P.nx * .1 : 0);
+        U.uSize.value = TU.uSize.value = 40 * R.getPixelRatio() * (this.h / 760);
+        stage.style.cursor = P.inside ? 'grab' : '';
+      },
+      colors() {
+        U.uBg.value.copy(PAL.paper); U.uInk.value.copy(PAL.ink); U.uHeat.value.copy(PAL.heat);
+        adMat.color.copy(PAL.heat); fan.material.color.copy(PAL.mute); outline.material.color.copy(PAL.mute);
+        cHeat.copy(PAL.heat); cGold.copy(PAL.gold); cMute.copy(PAL.mute);
+      },
+      sample(n) {
+        grp.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(17), col = new THREE.Color();
+        for (let i = 0; i < n; i++) {
+          const k = rnd() * N | 0; v.set(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2]); grp.localToWorld(v); p.set([v.x, v.y, v.z], i * 3);
+          col.copy(PAL.ink).lerp(PAL.paper, .3); c.set([col.r, col.g, col.b], i * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
+  // GRPO PASS@K — exact pass@k of three target-blind guessers, as 3D bars.
+  // ======================================================================
+  const passk = (() => {
+    const stage = $('st-passk');
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(30, 1, .1, 80);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x888899, 1.6));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-3, 6, 4); scene.add(sun);
+    const grp = new THREE.Group(); scene.add(grp);
+    // from the repository README: uniform floor, prior sampler, greedy list; k = 1, 4, 16, 64, 256
+    const DATA = {
+      3: [[.034, .126, .399, .803, .971], [.130, .388, .726, .922, .987], [.302, .673, .951, 1, 1]],
+      4: [[.004, .017, .062, .204, .458], [.016, .061, .203, .470, .741], [.090, .248, .442, .696, .982]]
+    };
+    const KS = [1, 4, 16, 64, 256], ROWS = [['Uniform guesser', '均匀随机猜测'], ['Template prior', '模板先验采样'], ['Greedy templates', '贪心模板列表']];
+    const HMAX = 2.3, xOf = i => (i - 2) * 1.0, zOf = r => (1 - r) * .85, BW = .5;
+    const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(BW, 1, BW).translate(0, .5, 0), new THREE.MeshLambertMaterial({ toneMapped: false }), 15);
+    bars.frustumCulled = false; grp.add(bars);
+    const grid = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints((() => {
+      const a = []; for (let i = 0; i <= 5; i++) { const x = -2.5 + i; a.push(new THREE.Vector3(x, 0, -1.3), new THREE.Vector3(x, 0, 1.3)); }
+      for (let r = 0; r <= 3; r++) { const z = -1.275 + r * .85; a.push(new THREE.Vector3(-2.5, 0, z), new THREE.Vector3(2.5, 0, z)); } return a; })()),
+      new THREE.LineBasicMaterial({ transparent: true, opacity: .35, toneMapped: false }));
+    grp.add(grid);
+    let nn = 4, hover = -1;
+    const h = new Array(15).fill(0), cols = [new THREE.Color(), new THREE.Color(), new THREE.Color()], cHi = new THREE.Color(), cT = new THREE.Color();
+    const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3();
+    // text labels as sprites
+    const labels = [];
+    function sprite(text, px, color, bold) {
+      const c = document.createElement('canvas'), g = c.getContext('2d'), f = `${bold ? 700 : 500} ${px}px Archivo, "PingFang SC", "Noto Sans SC", system-ui, sans-serif`;
+      g.font = f; const w = Math.ceil(g.measureText(text).width) + 8; c.width = w; c.height = Math.ceil(px * 1.4);
+      g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 4, c.height / 2);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, toneMapped: false }));
+      s.renderOrder = 10; s.userData.k = c.width / c.height; return s;
+    }
+    const valSprites = new Array(15).fill(null);
+    function css(c) { return '#' + c.getHexString(THREE.SRGBColorSpace); }
+    function buildLabels() {
+      labels.forEach(s => { grp.remove(s); s.material.map.dispose(); s.material.dispose(); }); labels.length = 0;
+      const ink = css(PAL.ink), mute = css(PAL.mute);
+      KS.forEach((k, i) => { const s = sprite('k = ' + k, 44, mute); s.position.set(xOf(i), -.02, 1.62); s.scale.set(.2 * s.userData.k, .2, 1); s.center.set(.5, 1); grp.add(s); labels.push(s); });
+      ROWS.forEach((r, i) => { const s = sprite(T2(r[0], r[1]), 44, i === 2 ? css(PAL.heat) : ink, true); s.position.set(-2.62, .02, zOf(i)); s.scale.set(.2 * s.userData.k, .2, 1); s.center.set(1, .5); grp.add(s); labels.push(s); });
+      valSprites.fill(null);
+      for (let b = 0; b < 15; b++) { const r = b / 5 | 0, i = b % 5, s = sprite(DATA[nn][r][i].toFixed(DATA[nn][r][i] < .1 ? 3 : 2), 40, r === 2 ? css(PAL.heat) : ink, true); s.scale.set(.17 * s.userData.k, .17, 1); s.center.set(.5, 0); grp.add(s); labels.push(s); valSprites[b] = s; }
+    }
+    const readEl = $('p-read');
+    function read() {
+      if (hover < 0) {
+        const v = DATA[nn][0][4];
+        readEl.innerHTML = T2(`At k = 256 a uniform random guesser already solves <b>${(v * 100).toFixed(1)}%</b> of the ${nn}-number problems. Hover a bar to read it.`,
+          `k = 256 时，均匀随机猜测已能解出 <b>${(v * 100).toFixed(1)}%</b> 的 ${nn} 数题目。悬停在柱子上可查看数值。`);
+      } else {
+        const r = hover / 5 | 0, i = hover % 5;
+        readEl.innerHTML = T2(`${ROWS[r][0]}, ${nn} numbers: pass@${KS[i]} = <b>${DATA[nn][r][i].toFixed(3)}</b>`, `${ROWS[r][1]}，${nn} 数题目：pass@${KS[i]} = <b>${DATA[nn][r][i].toFixed(3)}</b>`);
+      }
+    }
+    function setN(n) { nn = n; stage.querySelectorAll('[data-nn]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.nn === n))); buildLabels(); read(); }
+    stage.querySelectorAll('[data-nn]').forEach(b => b.addEventListener('click', () => setN(+b.dataset.nn)));
+    addEventListener('hf-lang', () => { buildLabels(); read(); });
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    let built = false;
+    return addScene({
+      key: 'passk', stage, scene, cam, ground: 'paper', size: 3.2,
+      fit(r) { fitPersp(cam, r, r.width < r.height * .8 ? 3.1 : 3.5, new THREE.Vector3(.85, .7, 1.5), new THREE.Vector3(-.75, .7, 0)); },
+      tick(dt, T) {
+        const P = this.ptr;
+        if (!built) { setN(4); built = true; }
+        let hv = -1;
+        if (P.inside) { ndc.set(P.nx, -P.ny); ray.setFromCamera(ndc, cam); const hit = ray.intersectObject(bars); if (hit.length) hv = hit[0].instanceId; }
+        if (hv !== hover) { hover = hv; read(); }
+        for (let b = 0; b < 15; b++) {
+          const r = b / 5 | 0, i = b % 5;
+          h[b] = REDUCE ? DATA[nn][r][i] : lerp(h[b], DATA[nn][r][i], ease(dt, 5 + i));
+          M4.compose(V.set(xOf(i), 0, zOf(r)), Q, Sc.set(1, Math.max(.004, h[b] * HMAX), 1)); bars.setMatrixAt(b, M4);
+          bars.setColorAt(b, cT.copy(cols[r]).lerp(cHi, b === hover ? .55 : 0));
+          if (valSprites[b]) valSprites[b].position.set(xOf(i), h[b] * HMAX + .05, zOf(r));
+        }
+        bars.instanceMatrix.needsUpdate = true; bars.instanceColor.needsUpdate = true;
+        grp.rotation.y = lerp(grp.rotation.y, (REDUCE ? 0 : Math.sin(T * .2) * .08) + (P.inside ? P.nx * .08 : 0), ease(dt, 3));
+        stage.style.cursor = hover >= 0 ? 'pointer' : '';
+      },
+      colors() {
+        cols[0].copy(PAL.mute).lerp(PAL.paper, .25); cols[1].copy(PAL.ink); cols[2].copy(PAL.heat); cHi.copy(PAL.gold);
+        grid.material.color.copy(PAL.mute); if (built) buildLabels();
+      },
+      sample(n) {
+        grp.updateWorldMatrix(true, true);
+        const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), rnd = rng(19);
+        const tot = DATA[nn].flat().reduce((a, b) => a + b, 0);
+        for (let q = 0; q < n; q++) {
+          let u = rnd() * tot, b = 0; for (; b < 14; b++) { u -= DATA[nn][b / 5 | 0][b % 5]; if (u <= 0) break; }
+          const r = b / 5 | 0, i = b % 5, hh = DATA[nn][r][i] * HMAX;
+          v.set(xOf(i) + (rnd() - .5) * BW, rnd() * hh, zOf(r) + (rnd() - .5) * BW); grp.localToWorld(v); p.set([v.x, v.y, v.z], q * 3);
+          c.set([cols[r].r, cols[r].g, cols[r].b], q * 3);
+        }
+        return { p, c };
+      }
+    });
+  })();
+
+  // ======================================================================
   // TRANSITIONS — particles lift off one scene's object and land on the next.
   // Each pair has its own idea: image → patches, screen → cursor paths, tasks → time lanes.
   // ======================================================================
   const TN = 7000;
   const tScene = new THREE.Scene(), tCam = new THREE.Camera();
-  const PAIRS = [[hero, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']], [vision, agents, 1, ['screenshot → actions', '截图 → 动作']], [agents, forecast, 2, ['tasks → time series', '任务 → 时间序列']]];
+  const PAIRS = [
+    [hero, clinical, 0, ['text → tokens', '文本 → 词元']],
+    [clinical, agents, 1, ['answers → actions', '回答 → 动作']],
+    [agents, passk, 2, ['tasks → pass@k', '任务 → pass@k']],
+    [passk, vision, 0, ['image → 14 px patches', '图像 → 14 像素图块']],
+    [vision, forecast, 2, ['heatmap → time series', '热图 → 时间序列']]];
   const capEl = document.createElement('p');
   capEl.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;padding:6px 14px;border-radius:999px;background:var(--heat);color:#fff;font:600 14px/1.3 var(--f);pointer-events:none;opacity:0;white-space:nowrap';
   capEl.setAttribute('aria-hidden', 'true'); document.body.append(capEl);
