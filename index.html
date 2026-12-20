@@ -1914,7 +1914,156 @@ function start() {
     }
   }
 
-  function applyColors() { readPalette(); scenes.forEach(s => s.colors && s.colors()); rebuildTransitions(); }
+  // ======================================================================
+  // BACKGROUND — a field of mono glyphs. A diagonal decoding wave sweeps across
+  // every few seconds; behind it, terms from the section underneath settle in the
+  // accent colour, then dissolve. The field shimmers as a slow gradient, scrambles
+  // around the pointer and fades out around text and controls.
+  // ======================================================================
+  const backdrop = (() => {
+    const CH = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~×÷−→ƒ·';
+    const AC = 12, AR = Math.ceil(CH.length / AC), CS = 64;
+    const atlas = document.createElement('canvas'); atlas.width = AC * CS; atlas.height = AR * CS;
+    { const g = atlas.getContext('2d'); g.fillStyle = '#fff'; g.font = '500 50px "JetBrains Mono", ui-monospace, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      [...CH].forEach((c, i) => g.fillText(c, (i % AC) * CS + CS / 2, Math.floor(i / AC) * CS + CS / 2 + 2)); }
+    const tex = new THREE.CanvasTexture(atlas); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    const IDX = {}; [...CH].forEach((c, i) => IDX[c] = i);
+    const POOL = '01<>/\\{}[]=+-*#%:;.×÷−'.split('').map(c => IDX[c]);
+    const pick = () => POOL[Math.random() * POOL.length | 0];
+    const VOCAB = {
+      home: ['HANCEN FAN', 'AI APPLICATIONS', 'NEW YORK', 'COLUMBIA', 'ƒ/1.4', 'ISO 100'],
+      clinical: ['RoPE', 'GQA', 'RMSNorm', 'SwiGLU', 'LoRA', 'GRPO', 'BF16', 'next-token', '1.5B', 'F1'],
+      agents: ['click', 'drag', 'pass@1', 'pass@5', '70.5', 'ICLR 2027', 'screenshot', '4,000 tasks'],
+      passk: ['pass@k', '2 9 30 44 → 37', '(44−30)×2+9', 'G = 8', 'Qwen3-0.6B', 'k = 256'],
+      vision: ['DINOv2', 'Dice 0.823', 'MAE', 'mask', 'heatmap', 'MVTec AD'],
+      forecasting: ['RV', '5m', '15m', '30m', 'Ridge', 'Lasso', 'XGBoost', 'walk-forward'],
+      index: ['CV', 'Columbia', 'UW–Madison', 'SICT'], contact: ['github.com/AnsonFan', 'New York']
+    };
+    const NS = 8;
+    const U = {
+      uAtlas: { value: tex }, uGrid: { value: new THREE.Vector2(AC, AR) }, uSize: { value: 16 }, uPx: { value: 1 }, uH: { value: 1 },
+      uSec: { value: Array.from({ length: NS }, () => new THREE.Vector4()) }, uCopy: { value: Array.from({ length: NS }, () => new THREE.Vector4()) },
+      uCtl: { value: Array.from({ length: NS }, () => new THREE.Vector4()) },
+      uOn: { value: new THREE.Color() }, uInk: { value: new THREE.Color() }, uHeat: { value: new THREE.Color() }
+    };
+    const mat = new THREE.ShaderMaterial({
+      uniforms: U, transparent: true, depthTest: false, depthWrite: false,
+      vertexShader: `attribute float aG,aB,aW; uniform float uSize,uPx; varying float vG,vB,vW;
+        void main(){ vG = aG; vB = aB; vW = aW; gl_Position = vec4(position.xy,0.,1.); gl_PointSize = uSize*uPx*1.22; }`,
+      fragmentShader: `uniform sampler2D uAtlas; uniform vec2 uGrid; uniform float uPx,uH; uniform vec4 uSec[${NS}],uCopy[${NS}],uCtl[${NS}]; uniform vec3 uOn,uInk,uHeat;
+        varying float vG,vB,vW;
+        float box(vec2 p, vec4 b){ vec2 d = max(b.xy - p, p - b.zw); return length(max(d,0.)) + min(max(d.x,d.y),0.); }
+        void main(){
+          vec2 cl = vec2(mod(vG,uGrid.x), floor(vG/uGrid.x));
+          float a = texture2D(uAtlas, vec2((cl.x + gl_PointCoord.x)/uGrid.x, 1. - (cl.y + gl_PointCoord.y)/uGrid.y)).a;
+          if (a < .02) discard;
+          vec2 px = vec2(gl_FragCoord.x/uPx, uH - gl_FragCoord.y/uPx);
+          float ground = -1., mask = 1.;
+          for (int i = 0; i < ${NS}; i++) {
+            vec4 s = uSec[i];
+            if (s.w > .5 && px.y >= s.x && px.y < s.y) { ground = s.z; mask = smoothstep(0., 150., box(px, uCopy[i])) * smoothstep(0., 50., box(px, uCtl[i])); }
+          }
+          if (ground < 0.) discard;
+          vec3 col = mix(mix(uInk, uOn, ground), uHeat, vW);
+          float alpha = a * (.07 + .42*vB + .8*vW) * mask;
+          if (alpha < .004) discard;
+          gl_FragColor = vec4(col, min(alpha, 1.));
+          #include <colorspace_fragment>
+        }`
+    });
+    const bScene = new THREE.Scene(), bCam = new THREE.Camera();
+    let cols = 0, rows = 0, N = 0, cell = 16, Wc = 0, Hc = 0, pts = null, aG, aB, aW;
+    function build(W, H) {
+      Wc = W; Hc = H; cell = W < 700 ? 14 : 16;
+      cols = Math.ceil(W / cell); rows = Math.ceil(H / cell); N = cols * rows;
+      const pos = new Float32Array(N * 3); aG = new Float32Array(N); aB = new Float32Array(N); aW = new Float32Array(N);
+      for (let k = 0; k < N; k++) { const c = k % cols, r = k / cols | 0; pos[k * 3] = ((c + .5) * cell) / W * 2 - 1; pos[k * 3 + 1] = 1 - ((r + .5) * cell) / H * 2; aG[k] = pick(); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      for (const [n, a] of [['aG', aG], ['aB', aB], ['aW', aW]]) geo.setAttribute(n, new THREE.BufferAttribute(a, 1).setUsage(THREE.DynamicDrawUsage));
+      if (pts) { bScene.remove(pts); pts.geometry.dispose(); }
+      pts = new THREE.Points(geo, mat); pts.frustumCulled = false; bScene.add(pts);
+      U.uSize.value = cell; words.length = 0;
+    }
+    const secs = [...document.querySelectorAll('section')].slice(0, NS);
+    const waves = [], words = [];
+    let waveT = 1.2;
+    const inBox = (x, y, b, pad) => x > b.left - pad && x < b.right + pad && y > b.top - pad && y < b.bottom + pad;
+    function spawnWave() {
+      const w = { x: -200, v: 300 + Math.random() * 140, w: 70 + Math.random() * 50, tilt: .45 };
+      waves.push(w);
+      // terms that settle behind this wave
+      for (let n = 0; n < (cols < 40 ? 3 : 6); n++) {
+        for (let tries = 0; tries < 12; tries++) {
+          const r = Math.random() * rows | 0, y = (r + .5) * cell;
+          const sec = secs.find(s => { const b = s.getBoundingClientRect(); return y >= b.top && y < b.bottom; });
+          if (!sec || y < 64) continue;
+          const list = VOCAB[sec.id] || VOCAB.home, word = list[Math.random() * list.length | 0];
+          const c0 = Math.random() * Math.max(1, cols - word.length - 1) | 0, x0 = c0 * cell, x1 = (c0 + word.length) * cell;
+          const cp = sec.querySelector('.copy') || sec.querySelector('.wrap'), ctl = sec.querySelector('.ctl');
+          const blocked = [cp, ctl].some(el => el && (inBox(x0, y, el.getBoundingClientRect(), 40) || inBox(x1, y, el.getBoundingClientRect(), 40)));
+          if (blocked || words.some(o => o.r === r && Math.abs(o.c0 - c0) < 24)) continue;
+          words.push({ r, c0, g: [...word].map(ch => IDX[ch] ?? IDX['·']), wave: w, x0, y, sid: sec.id, age: -1, hold: 2.6 + Math.random() * 1.5 });
+          break;
+        }
+      }
+    }
+    function sync() {
+      for (let i = 0; i < NS; i++) {
+        const s = secs[i], S = U.uSec.value[i], C = U.uCopy.value[i], K = U.uCtl.value[i];
+        if (!s) { S.set(0, 0, 0, 0); continue; }
+        const b = s.getBoundingClientRect(); S.set(b.top, b.bottom, s.dataset.ground === 'cob' ? 1 : 0, b.bottom > 0 && b.top < Hc ? 1 : 0);
+        const cp = s.querySelector('.copy') || s.querySelector('.wrap'), ctl = s.querySelector('.ctl');
+        if (cp) { const r = cp.getBoundingClientRect(); C.set(r.left, r.top, r.right, r.bottom); } else C.set(-1e5, -1e5, -1e5, -1e5);
+        if (ctl && ctl.offsetParent) { const r = ctl.getBoundingClientRect(); K.set(r.left, r.top, r.right, r.bottom); } else K.set(-1e5, -1e5, -1e5, -1e5);
+      }
+    }
+    return {
+      colors() { U.uOn.value.copy(PAL.white); U.uInk.value.copy(PAL.ink); U.uHeat.value.copy(PAL.heat); },
+      render(dt, T, W, H) {
+        if (W !== Wc || H !== Hc) build(W, H);
+        sync();
+        U.uPx.value = R.getPixelRatio(); U.uH.value = H;
+        if (!REDUCE) {
+          waveT -= dt; if (waveT <= 0) { spawnWave(); waveT = 4.2 + Math.random() * 2.2; }
+          for (const w of waves) w.x += w.v * dt;
+          while (waves.length && waves[0].x > W + H * .5 + 300) waves.shift();
+        }
+        const px = G.inWin ? G.cx : -1e4, py = G.inWin ? G.cy : -1e4, t1 = T * .12;
+        for (let r = 0; r < rows; r++) {
+          const y = (r + .5) * cell;
+          for (let c = 0; c < cols; c++) {
+            const k = r * cols + c, x = (c + .5) * cell;
+            const n = vnoise(c * .07 + t1, r * .1 - t1 * .7);
+            let e = 0;
+            for (const w of waves) { const d = (x - (w.x - y * w.tilt)) / w.w; if (d > -3 && d < 3) e = Math.max(e, Math.exp(-d * d)); }
+            const dp = Math.hypot(x - px, y - py); if (dp < 160) e = Math.max(e, Math.exp(-((dp / 85) ** 2)) * .9);
+            aB[k] = REDUCE ? n * n * .3 : n * n * .38 + e * .62;
+            if (!REDUCE && (e > .35 ? Math.random() < e * .3 : Math.random() < .0015)) aG[k] = pick();
+            if (aW[k] > 0) aW[k] = 0;
+          }
+        }
+        // settle terms once their wave has passed them, hold, then dissolve
+        for (let i = words.length - 1; i >= 0; i--) {
+          const o = words[i];
+          if (o.age < 0) { if (o.wave.x - o.y * o.wave.tilt > o.x0 + 20) o.age = 0; else continue; }
+          o.age += dt;
+          // the page scrolled and another section now sits under this term: let it dissolve
+          const under = secs.find(s => { const b = s.getBoundingClientRect(); return o.y >= b.top && o.y < b.bottom; });
+          if ((!under || under.id !== o.sid) && o.hold > o.age) o.hold = o.age;
+          const f = Math.min(1, o.age / .25) * (1 - sstep(o.hold, o.hold + .8, o.age));
+          if (o.r >= rows) { words.splice(i, 1); continue; }
+          o.g.forEach((g, j) => { const c = o.c0 + j; if (c >= cols) return; const k = o.r * cols + c; const show = o.age > j * .035; if (!show) return; aW[k] = f; if (f > .15) aG[k] = g; });
+          if (o.age > o.hold + .8) words.splice(i, 1);
+        }
+        const at = pts.geometry.attributes; at.aG.needsUpdate = at.aB.needsUpdate = at.aW.needsUpdate = true;
+        R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H);
+        R.render(bScene, bCam);
+      }
+    };
+  })();
+
+  function applyColors() { readPalette(); scenes.forEach(s => s.colors && s.colors()); backdrop.colors(); rebuildTransitions(); }
   new MutationObserver(applyColors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyColors);
 
@@ -1943,7 +2092,7 @@ function start() {
       const r = s.view.getBoundingClientRect(); s.rect = r; s.alpha = 1;
       if (r.width !== s.w || r.height !== s.h) { s.w = r.width; s.h = r.height; if (s.w > 2 && s.h > 2) s.fit(r); }
     }
-    if (!built) { scenes.forEach(s => s.colors && s.colors()); rebuildTransitions(); built = true; }
+    if (!built) { scenes.forEach(s => s.colors && s.colors()); backdrop.colors(); rebuildTransitions(); built = true; }
     if (vision.dirty) rebuildTransitions();
     let capText = '', capA = 0;
     for (const tr of trans) {
@@ -1960,6 +2109,7 @@ function start() {
     }
     capEl.style.opacity = capA.toFixed(2); if (capText && capEl.textContent !== capText) capEl.textContent = capText;
     R.setScissorTest(false); R.setViewport(0, 0, W, H); R.clear(); R.setScissorTest(true);
+    backdrop.render(dt, Tm, W, H);
     for (const s of scenes) {
       const r = s.rect;
       if (!(r.bottom > 0 && r.top < H && s.w > 2 && s.h > 2)) continue;
