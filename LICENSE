@@ -1,0 +1,26 @@
+Copyright (c) 2026 Hancen Fan
+https://ansonfan.github.io/
+
+The code, design, text and graphics in this repository are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0). Full legal text:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+In short:
+
+  Attribution    If you copy, adapt or build on any part of this work, you must
+                 credit "Hancen Fan (https://ansonfan.github.io/)", link to this
+                 licence, and say whether you made changes.
+
+  NonCommercial  You may not use this work, or anything adapted from it, for
+                 commercial purposes. Commercial use requires prior written
+                 permission from the author.
+
+The short summary above is for convenience; the legal text at the link governs.
+
+Third-party components keep their own licences and are not covered by this one:
+  three.js (MIT License)
+  Doto, JetBrains Mono, Space Grotesk, Noto Sans SC and Fusion Pixel fonts
+  (SIL Open Font License 1.1)
+
+resume.pdf is personal information and is not licensed for reuse.

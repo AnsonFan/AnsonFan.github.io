@@ -1,9 +1,22 @@
 <!DOCTYPE html>
+<!--
+  © 2026 Hancen Fan. All rights reserved except as licensed below.
+  The code, design, text and graphics of this site are licensed under
+  Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0):
+  https://creativecommons.org/licenses/by-nc/4.0/
+  You may copy and adapt them only for non-commercial purposes, and you must credit
+  "Hancen Fan — https://ansonfan.github.io/" and link to the licence.
+  Commercial use requires written permission from the author.
+  Third-party parts keep their own licences: three.js (MIT); Doto, JetBrains Mono,
+  Space Grotesk, Noto Sans SC and Fusion Pixel fonts (SIL Open Font License).
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hancen Fan</title>
+<meta name="copyright" content="© 2026 Hancen Fan. CC BY-NC 4.0: credit required, no commercial use.">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
 <meta name="description" content="Hancen Fan. AI applications: industrial vision, computer-use agents and financial time series. M.S. in Artificial Intelligence at Columbia University.">
 <link rel="canonical" href="https://ansonfan.github.io/">
 <meta property="og:type" content="website">
@@ -392,7 +405,7 @@ footer a{color:var(--on)}
       <div class="c-row"><span data-i18n="c.web">Website</span><a href="https://ansonfan.github.io/">ansonfan.github.io</a></div>
     </div>
   </div>
-  <footer><span data-i18n="c.foot">© 2026 Hancen Fan · New York, NY</span><a href="#home" data-i18n="c.top">Back to top ↑</a></footer>
+  <footer><span data-i18n="c.foot">© 2026 Hancen Fan · New York, NY</span><span class="lic"><span data-i18n="c.lic">Code and content licensed under</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener" target="_blank">CC BY-NC 4.0</a><span data-i18n="c.lic2">: credit required, no commercial use.</span></span><a href="#home" data-i18n="c.top">Back to top ↑</a></footer>
 </section>
 
 <style>
@@ -485,7 +498,7 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
     'nogl.f': '交互预测图需要 WebGL。',
     'i.h': '研究、项目、经历与教育', 'i.lede': '全部内容在一个列表里。点开一行查看详情和链接。',
     'c.h': '联系我', 'c.lede': '关于职位、研究或这个页面上的任何内容，都欢迎联系。现居纽约。',
-    'c.cv': '简历', 'c.web': '网站', 'c.copy': '复制', 'c.foot': '© 2026 Hancen Fan · 纽约', 'c.top': '回到顶部 ↑',
+    'c.cv': '简历', 'c.web': '网站', 'c.copy': '复制', 'c.foot': '© 2026 Hancen Fan · 纽约', 'c.lic': '代码与内容采用', 'c.lic2': ' 许可：使用须注明出处，禁止商用。', 'c.top': '回到顶部 ↑',
     'd.back': '← 返回',
     'm.h': '把 1.5B 语言模型<br>适配到临床文本',
     'm.lede': '在上海计算技术研究所，我参与训练了一个约 15 亿参数的医疗语言模型，服务于癌症检测研究。模型从通用 decoder-only 检查点出发（RoPE、GQA、RMSNorm、SwiGLU），按现有 GPU 资源选定基座；训练数据来自某公立医院提供的非公开数据集，并按患者分组划分，保证同一患者不会同时出现在训练和评测中。',
@@ -862,6 +875,8 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
 } }
 </script>
 <script type="module">
+// © 2026 Hancen Fan — https://ansonfan.github.io/ · CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/).
+// Reuse requires credit to the author and a link to the licence; commercial use is not permitted.
 import * as THREE from 'three';
 
 const root = document.documentElement;
