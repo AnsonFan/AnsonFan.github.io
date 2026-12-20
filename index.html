@@ -254,7 +254,7 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
       <p id="g8-msg"></p>
       <div class="btns"><button class="hot" id="g8-draw" data-i18n="p.draw">Draw 8 again</button><button id="g8-until" data-i18n="p.until">Draw until one hits</button></div>
     </div>
-    <p class="meta" data-i18n="p.meta">Course project · COMS 4705, Fall 2026 · 745 fixed evaluation problems · GRPO with 8 rollouts per prompt for 400 steps · <a href="https://github.com/X0X0X00/grpo-passk">Code ↗</a></p>
+    <p class="meta" data-i18n="p.meta">Columbia · 745 fixed evaluation problems · GRPO with 8 rollouts per prompt for 400 steps · <a href="https://github.com/X0X0X00/grpo-passk">Code ↗</a></p>
   </div>
   <div class="stage" id="st-passk" aria-label="3D bars of the exact pass@k reached by three guessers that never look at the target." data-i18n-aria="p.stage">
     <div class="view"></div>
@@ -287,7 +287,7 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
         <div class="bar now"><i style="--w:82.3%"><span data-i18n="v.b2">With DINOv2</span></i><b>0.823</b></div>
       </div>
     </div>
-    <p class="meta" data-i18n="v.meta">Team project and team results · COMS 4995 Deep Learning for Computer Vision, Columbia · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">Code and demo ↗</a></p>
+    <p class="meta" data-i18n="v.meta">Team project and team results · Columbia · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">Code and demo ↗</a></p>
   </div>
   <div class="stage" id="st-vision" aria-label="A 3D anomaly heatmap with a threshold plane cutting through it." data-i18n-aria="v.stage">
     <div class="view"></div>
@@ -324,7 +324,7 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
       <li data-i18n="f.s2"><b>Leave a gap</b>A buffer between training and validation keeps the target from leaking.</li>
       <li data-i18n="f.s3"><b>Hold out a stock</b>Leave-one-asset-out runs test new tickers.</li>
     </ol>
-    <p class="meta" data-i18n="f.meta">Team project · IEOR E4525, Fall 2026 · Data processing, features, training, evaluation and tests in one repository · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">Code and replication notes ↗</a></p>
+    <p class="meta" data-i18n="f.meta">Team project · Columbia · Data processing, features, training, evaluation and tests in one repository · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">Code and replication notes ↗</a></p>
   </div>
   <div class="stage" id="st-forecasting" aria-label="Seventeen ridgeline curves of intraday volatility with a sliding walk-forward window." data-i18n-aria="f.stage">
     <div class="view"></div>
@@ -335,7 +335,7 @@ input[type=range]{accent-color:var(--heat);width:min(260px,60vw);height:44px;fon
         <button id="h-30" data-h="30" data-i18n="f.h30" aria-pressed="false">30 min</button>
       </div>
       <p class="read" id="f-read">Train <b>9:30–11:30</b> · gap <b>15 min</b> · validate <b>11:45–12:45</b></p>
-      <p class="note" id="f-note">Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.</p>
+      <p class="note" id="f-note">Drag to move the window; click a curve to hold that stock out. Illustrative series, not project data.</p>
     </div>
     <p class="over nogl" data-i18n="nogl.f">The interactive forecast view needs WebGL.</p>
   </div>
@@ -466,7 +466,7 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
     'v.lede': 'Dinomaly Heatmap Refinement 研究工业异常检测系统能否进一步量化缺陷面积。团队使用冻结的 Dinomaly-B 异常热图与 DINOv2 特征，在 MVTec AD 的木材、瓷砖和金属螺母三个类别上，比较了阈值分割、面积回归和 CNN 掩膜细化。',
     'v.f1': '63 张留出测试图像上的面积平均绝对误差（百分点）', 'v.b1': '未加入 DINOv2 特征的 CNN', 'v.b2': '加入 DINOv2',
     'v.f2': '48 张缺陷图像上的平均 Dice', 'v.b3': '未加入 DINOv2 特征',
-    'v.meta': '团队项目，指标为团队结果 · COMS 4995 Deep Learning for Computer Vision，哥伦比亚大学 · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">代码与演示 ↗</a>',
+    'v.meta': '团队项目，指标为团队结果 · 哥伦比亚大学 · <a href="https://github.com/Young0109/Dinomaly-Heatmap-Refinement">代码与演示 ↗</a>',
     'v.wood': '木材', 'v.tile': '瓷砖', 'v.nut': '金属螺母', 'v.tau': '阈值',
     'v.note': '在曲面上上下拖动可调整阈值。样本曲面由浏览器生成，并非 MVTec AD 数据。',
     'nogl.v': '交互热图需要 WebGL。',
@@ -480,7 +480,7 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
     'f.h': '预测未来 5、15 和 30 分钟<br>的波动率',
     'f.lede': '使用 17 只美国股票的一分钟级成交与买卖报价数据。以历史波动率为基线，对比 Ridge、Lasso 和 XGBoost，分别做单资产训练和跨资产合并训练；另设一项分类任务，判断未来波动率是否会进入训练期分布的最高十分位。',
     'f.s1': '<b>按时间向前推进</b>验证始终在训练之后。', 'f.s2': '<b>留出间隔</b>训练与验证之间留一段缓冲，避免目标信息泄漏。', 'f.s3': '<b>留出一只股票</b>留一资产实验检验对新股票的泛化。',
-    'f.meta': '团队项目 · IEOR E4525，2026 年秋季 · 数据处理、特征、训练、评测与测试都在同一仓库 · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">代码与复现说明 ↗</a>',
+    'f.meta': '团队项目 · 哥伦比亚大学 · 数据处理、特征、训练、评测与测试都在同一仓库 · <a href="https://github.com/TeyeHanC/intraday-vol-forecast">代码与复现说明 ↗</a>',
     'f.h5': '5 分钟', 'f.h15': '15 分钟', 'f.h30': '30 分钟',
     'nogl.f': '交互预测图需要 WebGL。',
     'i.h': '研究、项目、经历与教育', 'i.lede': '全部内容在一个列表里。点开一行查看详情和链接。',
@@ -499,7 +499,7 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
     'p.h': '分清 GRPO<br>学到的能力和碰运气',
     'p.lede': 'GRPO Pass@k 研究 GRPO 会让 Qwen3-0.6B 在 Countdown 任务上发生什么变化：用给定数字和加减乘除凑出目标数。pass@k 只要 k 次采样中有一次正确就算解出，所以 k 很大时，单靠运气也能解出不少题。项目把每个模型都和随机猜测、以及完全不看目标数的模板猜测的精确 pass@k 作对照。',
     'p.gh': '一组 GRPO 采样（8 条回答），由均匀随机猜测生成', 'p.draw': '重新抽 8 条', 'p.until': '一直抽到命中',
-    'p.meta': '课程项目 · COMS 4705，2026 年秋季 · 745 道固定评测题 · GRPO 每个提示 8 条采样，训练 400 步 · <a href="https://github.com/X0X0X00/grpo-passk">代码 ↗</a>',
+    'p.meta': '哥伦比亚大学 · 745 道固定评测题 · GRPO 每个提示 8 条采样，训练 400 步 · <a href="https://github.com/X0X0X00/grpo-passk">代码 ↗</a>',
     'p.n3': '3 个数', 'p.n4': '4 个数',
     'p.note': '三种不看目标数的猜测方法在 745 道评测题上的精确 pass@k，数据来自项目仓库。', 'nogl.p': '交互 pass@k 图需要 WebGL。'
   };
@@ -541,36 +541,36 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
             '参与基准数据与标注分析，包括像素级及掩膜级定位。',
             '使用固定的 4,000 道题测试集，按类别分析 pass@k、提交行为与失败模式，并比较微调模型、未训练骨干模型和人工参考。',
             '论文已被 ICLR 2027 录用。团队结果：统一 9B 策略在监督微调后得到 70.5 macro pass@1 和 86.0 pass@5，强化学习把 pass@1 提升到 71.7；未训练骨干模型的 pass@1 为 11.4。'] } },
-      { id: 'grpo', when: 'Fall 2026', title: 'GRPO Pass@k', note: 'What GRPO changes, measured against luck', where: 'Columbia',
-        sub: 'Course project · COMS 4705',
+      { id: 'grpo', when: '2026', title: 'GRPO Pass@k', note: 'What GRPO changes, measured against luck', where: 'Columbia',
+        sub: 'Columbia',
         items: ['Studies what GRPO changes in Qwen3-0.6B on Countdown (combine the given numbers with + − × ÷ to reach a target), measured with pass@k against an exact random-guessing floor.',
           'Fixed evaluation set of 745 distinct problems (245 with three numbers, 500 with four), plus 716 target-swap twins that keep the numbers and change the target, to test whether a model reads the target.',
           'Exact nulls: a uniform guesser over every expression (192 for three numbers, 7,680 for four) and target-blind template guessers. The template “smallest − middle + largest” alone solves 30% of three-number problems, so large-k pass@k cannot separate ability from guessing without them.',
           'GRPO with TRL and vLLM: 8 rollouts per prompt for 400 steps, a strict verifier with exact fraction arithmetic, seed replicates, ablations and fixed decision rules for the confirmatory tests.'],
         links: ['grpo'],
-        zh: { when: '2026 年秋季', note: '用运气作对照衡量 GRPO 的效果', where: '哥伦比亚', sub: '课程项目 · COMS 4705',
+        zh: { when: '2026', note: '用运气作对照衡量 GRPO 的效果', where: '哥伦比亚', sub: '哥伦比亚大学',
           items: ['研究 GRPO 会让 Qwen3-0.6B 在 Countdown 任务（用给定数字和加减乘除凑出目标数）上发生什么变化，并以精确的随机猜测下限为对照衡量 pass@k。',
             '固定的 745 道不同评测题（245 道 3 个数、500 道 4 个数），另有 716 道“换目标”孪生题：数字不变、目标改变，用来检验模型是否真的读了目标数。',
             '精确的零假设对照：在所有表达式上均匀随机猜测（3 个数 192 个、4 个数 7,680 个），以及不看目标数的模板猜测。仅“最小 − 中间 + 最大”这一个模板就能解出 30% 的 3 数题目，没有这些对照，大 k 的 pass@k 无法区分能力与猜测。',
             '用 TRL 和 vLLM 做 GRPO：每个提示 8 条采样，训练 400 步；严格验证器使用精确分数运算；包含多随机种子重复、消融实验，以及验证性检验的固定判定规则。'] } },
       { id: 'dino', when: '2026', title: 'Dinomaly Heatmap Refinement', note: 'Defect detection and area estimation', where: 'Columbia',
-        sub: 'Team project · COMS 4995 Deep Learning for Computer Vision',
+        sub: 'Team project · Columbia',
         items: ['Asks whether an industrial anomaly-detection system can also quantify defect area. Using frozen Dinomaly-B anomaly heatmaps and DINOv2 features on the wood, tile and metal nut categories of MVTec AD, the team compared threshold segmentation, area regression and CNN mask refinement.',
           'On 63 held-out test images, adding DINOv2 features lowered the CNN\u2019s mean absolute area error from 2.857 to 1.319 percentage points. On the 48 defect images among them, mean Dice rose from 0.653 to 0.823.',
           'Includes an interactive inspection panel: adjust the pixel threshold, view defect regions, compare predicted masks, export measurements and review samples by confidence.'],
         links: ['dino'],
-        zh: { note: '工业视觉缺陷检测与面积估计', where: '哥伦比亚', sub: '团队项目 · COMS 4995 Deep Learning for Computer Vision',
+        zh: { note: '工业视觉缺陷检测与面积估计', where: '哥伦比亚', sub: '团队项目 · 哥伦比亚大学',
           items: ['研究工业异常检测系统能否进一步量化缺陷面积。使用冻结的 Dinomaly-B 异常热图与 DINOv2 特征，在 MVTec AD 的木材、瓷砖和金属螺母三个类别上比较阈值分割、面积回归和 CNN 掩膜细化。',
             '在 63 张留出测试图像上，加入 DINOv2 特征后，CNN 的面积平均绝对误差从 2.857 降至 1.319 个百分点。在其中 48 张缺陷图像上，平均 Dice 从 0.653 提升至 0.823。',
             '项目包含交互式检查面板，可调整像素阈值、查看缺陷区域、对比预测掩膜、导出测量结果，并按置信度复核样本。'] } },
-      { id: 'vol', when: 'Fall 2026', title: 'Intraday Volatility Forecasting', note: 'Financial time series', where: 'Columbia',
-        sub: 'Team project · IEOR E4525',
+      { id: 'vol', when: '2026', title: 'Intraday Volatility Forecasting', note: 'Financial time series', where: 'Columbia',
+        sub: 'Team project · Columbia',
         items: ['Uses one-minute trades and bid–ask quotes for 17 US stocks to forecast realized volatility over the next 5, 15 and 30 minutes.',
           'Compares a historical-volatility baseline with Ridge, Lasso and XGBoost, trained per asset and pooled across assets. A separate classification task predicts whether future volatility will enter the top decile of the training-period distribution.',
           'Validated walk-forward in time with a gap between training and validation; leave-one-asset-out runs test generalization across stocks.',
           'The repository covers data processing, feature construction, model training, evaluation, experiment scripts and tests.'],
         links: ['vol'],
-        zh: { when: '2026 年秋季', title: '日内波动率预测', note: '金融时间序列', where: '哥伦比亚', sub: '团队项目 · IEOR E4525',
+        zh: { when: '2026', title: '日内波动率预测', note: '金融时间序列', where: '哥伦比亚', sub: '团队项目 · 哥伦比亚大学',
           items: ['使用 17 只美国股票的一分钟级成交和买卖报价数据，预测未来 5、15、30 分钟的已实现波动率。',
             '比较历史波动率基线、Ridge、Lasso 和 XGBoost，并比较单资产训练与跨资产合并训练。另设一项分类任务，判断未来波动率是否进入训练期分布的最高十分位。',
             '使用按时间向前推进的滚动验证，并在训练和验证之间留出间隔；通过留一资产实验考察跨股票泛化。',
@@ -779,12 +779,11 @@ nav .links a{font-size:13.5px}#lang{font-size:13.5px}
       const seg = st.querySelector('.seg'); if (!seg) return null;
       const pl = { st, seg, btns: [...seg.querySelectorAll('button')], vis: false, hold: 0, t: 0 };
       new IntersectionObserver(es => { pl.vis = es[0].intersectionRatio > .4; }, { threshold: [0, .4, .8] }).observe(st);
-      st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pl.hold = Infinity; });
-      st.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') pl.hold = performance.now() + 2500; });
-      st.addEventListener('focusin', () => { pl.hold = Infinity; });
-      st.addEventListener('focusout', () => { pl.hold = performance.now() + 2500; });
-      st.addEventListener('pointerdown', () => { pl.hold = Math.max(pl.hold, performance.now() + 12000); });
-      seg.addEventListener('click', e => { if (e.isTrusted) { pl.hold = performance.now() + 15000; pl.t = 0; } });
+      // Hovering never pauses autoplay. A click on the graphic or one of its controls (or a key press on a control)
+      // pauses it, and it picks up again 15 s after the last such interaction.
+      const pause = () => { pl.hold = performance.now() + 15000; pl.t = 0; };
+      st.addEventListener('pointerdown', pause);
+      st.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key.startsWith('Arrow')) pause(); });
       return pl;
     }).filter(Boolean);
     let last = performance.now();
@@ -1147,7 +1146,7 @@ function start() {
     const afAng = [2.55, 1.2, 0.1, -0.8, -2.35];
     const AFF = [2, 2.8, 4, 5.6, 8];                    // aperture chosen for each project's focal length
     const tmp = new THREE.Vector3();
-    let afHot = -1, afAuto = 0, afT = 0, lastHot = -2;
+    let afHot = -1, afAuto = 0, afT = 0, lastHot = -2, holdT = -1;
     afs.forEach((b, i) => {
       b.addEventListener('pointerenter', () => afHot = i); b.addEventListener('pointerleave', () => { if (afHot === i) afHot = -1; });
       b.addEventListener('focus', () => afHot = i); b.addEventListener('blur', () => { if (afHot === i) afHot = -1; });
@@ -1164,7 +1163,8 @@ function start() {
       tick(dt, T) {
         const P = this.ptr;
         // which project is in focus: the hovered focus point, else autoplay steps through them
-        if (afHot < 0 && !P.down && !REDUCE) { afT += dt; if (afT > 3.4) { afT = 0; afAuto = (afAuto + 1) % afs.length; } }
+        if (P.down || P.click) holdT = T + 15;
+        if (afHot < 0 && T > holdT && !REDUCE) { afT += dt; if (afT > 3.4) { afT = 0; afAuto = (afAuto + 1) % afs.length; } }
         const hot = afHot >= 0 ? afHot : afAuto;
         if (hot !== lastHot) { if (lastHot !== -2 && !REDUCE) { st.err = .38; st.ev = 0; } lastHot = hot; }
         // focus pull: zoom to the project's focal length; focus hunts (an underdamped spring) and locks
@@ -1175,8 +1175,7 @@ function start() {
         // aperture: the project's stop, or the pointer's distance from the lens while it explores the stage
         tmp.set(0, 0, 0); lens.localToWorld(tmp); tmp.project(cam);
         const lx = (tmp.x + 1) / 2, ly = (1 - tmp.y) / 2;
-        let fT = AFF[hot];
-        if (P.inside && afHot < 0 && !P.down) { const d = Math.hypot((P.x - lx) * cam.aspect, P.y - ly); fT = Math.exp(lerp(Math.log(1.4), Math.log(16), sstep(.1, .62, d))); }
+        const fT = AFF[hot];
         st.f = Math.exp(lerp(Math.log(st.f), Math.log(fT), ease(dt, 4)));
         setIris(.765 * 1.4 / st.f);
         setRays(front.position.z - .03, SZ + st.err * 1.6);
@@ -1327,7 +1326,7 @@ function start() {
       tick(dt, T) {
         const P = this.ptr;
         if (P.down) { st.yaw += .006 * P.dx; if (P.dy) setTau(U.uTau.value - P.dy * .004); }
-        if (stage.dataset.auto === 'on' && !P.inside) { st.sw = (st.sw || 0) + dt; const t = Math.round((.5 + .26 * Math.sin(st.sw * 1.25)) * 100) / 100; if (t !== U.uTau.value) setTau(t); }
+        if (stage.dataset.auto === 'on' && !P.down) { st.sw = (st.sw || 0) + dt; const t = Math.round((.5 + .26 * Math.sin(st.sw * 1.25)) * 100) / 100; if (t !== U.uTau.value) setTau(t); }
         const sway = REDUCE ? 0 : Math.sin(T * .25) * .22;
         grp.rotation.y = lerp(grp.rotation.y, sway + st.yaw + (P.inside && !P.down ? P.nx * .12 : 0), ease(dt, 4));
         const y = U.uTau.value * HGT; plane.position.y = y; frame.position.y = y;
@@ -1571,7 +1570,7 @@ function start() {
     setH(15);
     function setNote() {
       const h = U.uHold.value;
-      noteEl.textContent = h < 0 ? T2('Hover to move the window; click a curve to hold that stock out. Illustrative series, not project data.', '悬停可移动窗口；点击一条曲线可把这只股票留出。示意数据，并非项目数据。')
+      noteEl.textContent = h < 0 ? T2('Drag to move the window; click a curve to hold that stock out. Illustrative series, not project data.', '拖动可移动窗口；点击一条曲线可把这只股票留出。示意数据，并非项目数据。')
         : T2(`Stock ${h + 1} is held out; the model trains on the other 16. Click it again to put it back. Illustrative series, not project data.`, `第 ${h + 1} 只股票已留出，模型用其余 16 只训练。再次点击可放回。示意数据，并非项目数据。`);
     }
     setNote();
@@ -1584,12 +1583,12 @@ function start() {
         const P = this.ptr;
         grp.rotation.y = lerp(grp.rotation.y, REDUCE ? 0 : Math.sin(Tm * .18) * .06, ease(dt, 2));
         grp.updateMatrixWorld(true);
-        if (P.inside) {
+        if (P.down) {
           v3.set(X0, 0, 0); grp.localToWorld(v3); v3.project(cam); const sx0 = (v3.x + 1) / 2;
           v3.set(X1, 0, 0); grp.localToWorld(v3); v3.project(cam); const sx1 = (v3.x + 1) / 2;
           const tIdx = (P.x - sx0) / (sx1 - sx0) * (T - 1) - (TRAIN + horizon + VAL) / 2;
           start = lerp(start, clamp(tIdx, 0, maxStart()), ease(dt, 8)); autoT = 0;
-        } else if (!REDUCE) {
+        } else if (!REDUCE && stage.dataset.auto === 'on') {
           autoT += dt; const stepTo = Math.min(Math.floor(autoT / 2.2) * VAL % (maxStart() + VAL), maxStart());
           if (stepTo < start - 1) start = stepTo; else start = lerp(start, stepTo, ease(dt, 3));
         }
@@ -1852,7 +1851,7 @@ function start() {
         if (!built) { setN(4); built = true; }
         let hv = -1;
         if (P.inside) { ndc.set(P.nx, -P.ny); ray.setFromCamera(ndc, cam); const hit = ray.intersectObject(bars); if (hit.length) hv = hit[0].instanceId; }
-        else if (stage.dataset.auto === 'on') { autoH += dt; hv = Math.floor(autoH / 1.0) % 5; } else autoH = 0;
+        if (hv < 0 && stage.dataset.auto === 'on') { autoH += dt; hv = Math.floor(autoH / 1.0) % 5; } else if (hv < 0) autoH = 0;
         if (hv !== hover) { hover = hv; read(); }
         for (let b = 0; b < 15; b++) {
           const r = b / 5 | 0, i = b % 5;
